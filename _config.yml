@@ -1,4 +1,4 @@
-title: Dr. Nemari courses
+title: Engineering with Dr. Nemari
 description: University-style courses in computer science and engineering, 20 lectures × 90 minutes each, free on YouTube.
 url: https://alnemari-m.github.io
 baseurl: /dr-nemari-courses
@@ -7,4 +7,33 @@ plugins: [jekyll-relative-links, jekyll-readme-index, jekyll-titles-from-heading
 titles_from_headings: { strip_title: true }
 relative_links: { enabled: true, collections: false }
 exclude: [LICENSE]
-defaults: [{ scope: { path: "" }, values: { layout: default } }]
+defaults:
+  - { scope: { path: "" }, values: { layout: default } }
+  - { scope: { path: "data-structures-and-algorithms" }, values: { layout: default, track: "Foundations", track_img: "/assets/tracks/foundations.jpg" } }
+  - { scope: { path: "mathematics-for-machine-learning" }, values: { layout: default, track: "Foundations", track_img: "/assets/tracks/foundations.jpg" } }
+  - { scope: { path: "digital-logic-design" }, values: { layout: default, track: "Digital design and hardware", track_img: "/assets/tracks/digital-hardware.jpg" } }
+  - { scope: { path: "digital-system-design" }, values: { layout: default, track: "Digital design and hardware", track_img: "/assets/tracks/digital-hardware.jpg" } }
+  - { scope: { path: "computer-architecture" }, values: { layout: default, track: "Digital design and hardware", track_img: "/assets/tracks/digital-hardware.jpg" } }
+  - { scope: { path: "advanced-computer-architecture" }, values: { layout: default, track: "Digital design and hardware", track_img: "/assets/tracks/digital-hardware.jpg" } }
+  - { scope: { path: "vlsi-design" }, values: { layout: default, track: "Digital design and hardware", track_img: "/assets/tracks/digital-hardware.jpg" } }
+  - { scope: { path: "ai-hardware-accelerators" }, values: { layout: default, track: "Digital design and hardware", track_img: "/assets/tracks/digital-hardware.jpg" } }
+  - { scope: { path: "fpga-design" }, values: { layout: default, track: "Digital design and hardware", track_img: "/assets/tracks/digital-hardware.jpg" } }
+  - { scope: { path: "embedded-system-design" }, values: { layout: default, track: "Embedded systems and edge", track_img: "/assets/tracks/embedded-edge.jpg" } }
+  - { scope: { path: "embedded-systems-programming" }, values: { layout: default, track: "Embedded systems and edge", track_img: "/assets/tracks/embedded-edge.jpg" } }
+  - { scope: { path: "edge-ai" }, values: { layout: default, track: "Embedded systems and edge", track_img: "/assets/tracks/embedded-edge.jpg" } }
+  - { scope: { path: "digital-signal-processing" }, values: { layout: default, track: "Embedded systems and edge", track_img: "/assets/tracks/embedded-edge.jpg" } }
+  - { scope: { path: "hardware-and-embedded-security" }, values: { layout: default, track: "Embedded systems and edge", track_img: "/assets/tracks/embedded-edge.jpg" } }
+  - { scope: { path: "computer-systems" }, values: { layout: default, track: "Systems and compilers", track_img: "/assets/tracks/systems-compilers.jpg" } }
+  - { scope: { path: "operating-systems" }, values: { layout: default, track: "Systems and compilers", track_img: "/assets/tracks/systems-compilers.jpg" } }
+  - { scope: { path: "computer-networks" }, values: { layout: default, track: "Systems and compilers", track_img: "/assets/tracks/systems-compilers.jpg" } }
+  - { scope: { path: "parallel-and-gpu-programming" }, values: { layout: default, track: "Systems and compilers", track_img: "/assets/tracks/systems-compilers.jpg" } }
+  - { scope: { path: "distributed-systems" }, values: { layout: default, track: "Systems and compilers", track_img: "/assets/tracks/systems-compilers.jpg" } }
+  - { scope: { path: "compiler-construction" }, values: { layout: default, track: "Systems and compilers", track_img: "/assets/tracks/systems-compilers.jpg" } }
+  - { scope: { path: "compilers-for-machine-learning" }, values: { layout: default, track: "Systems and compilers", track_img: "/assets/tracks/systems-compilers.jpg" } }
+  - { scope: { path: "machine-learning" }, values: { layout: default, track: "Machine learning and AI", track_img: "/assets/tracks/machine-learning.jpg" } }
+  - { scope: { path: "deep-learning" }, values: { layout: default, track: "Machine learning and AI", track_img: "/assets/tracks/machine-learning.jpg" } }
+  - { scope: { path: "reinforcement-learning" }, values: { layout: default, track: "Machine learning and AI", track_img: "/assets/tracks/machine-learning.jpg" } }
+  - { scope: { path: "computer-vision" }, values: { layout: default, track: "Machine learning and AI", track_img: "/assets/tracks/machine-learning.jpg" } }
+  - { scope: { path: "llms-from-scratch" }, values: { layout: default, track: "Machine learning and AI", track_img: "/assets/tracks/machine-learning.jpg" } }
+  - { scope: { path: "llm-engineering" }, values: { layout: default, track: "Machine learning and AI", track_img: "/assets/tracks/machine-learning.jpg" } }
+  - { scope: { path: "modern-software-engineering-and-programming" }, values: { layout: default, track: "Software engineering", track_img: "/assets/tracks/software-engineering.jpg" } }

@@ -1,35 +1,70 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {% seo %}
+<meta name="theme-color" content="#0E1117">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-:root{--ink:#211B2C;--chalk:#F4F4EE;--green:#2F4A3A;--line:#D9D7CE;--soft:#574F63}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--chalk);color:var(--ink);font:17px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:var(--green);color:var(--chalk)}
-header .in,main,footer{max-width:860px;margin:0 auto;padding:0 22px}
-header .in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;font-weight:700}
-header a{color:var(--chalk);text-decoration:none}header nav a{font-weight:500;opacity:.85;margin-inline-start:18px}
-.cover{display:block;width:100%;max-height:340px;object-fit:cover;object-position:50% 34%}
-main{padding-block:28px 40px}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:.2em 0 .5em}
-h2{font-size:24px;margin:1.8em 0 .5em;padding-top:.6em;border-top:2px solid var(--ink)}
-h3{font-size:19px;margin:1.4em 0 .3em}
-a{color:var(--green);text-underline-offset:3px}a:hover{color:var(--ink)}
+/* the dark board of the course videos: bg #0E1117, ink #ECEAE4, amber = look here */
+:root{--bg:#0E1117;--panel:#161B24;--line:#2A3140;--ink:#ECEAE4;--body:#D9D7D0;--muted:#8B94A5;--amber:#F5B83D;--cyan:#4CC9F0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--body);font:17px/1.7 "IBM Plex Sans",system-ui,sans-serif}
+.in{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px}
+header.top a{color:var(--ink);text-decoration:none}.brand{font-weight:700;letter-spacing:-.01em}
+header.top nav a{color:var(--muted);font-size:15px;margin-inline-start:20px}header.top nav a:hover{color:var(--ink)}
+.hero{border-bottom:1px solid var(--line)}
+.hero .in{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;padding-top:36px}
+.hero img{display:block;width:100%;height:auto}
+.hero .txt{padding-bottom:48px}
+.kicker{margin:0 0 12px;color:var(--amber);font:600 13px/1.4 "IBM Plex Sans";letter-spacing:.1em;text-transform:uppercase}
+.hero h1{margin:0 0 14px;color:var(--ink);font:700 clamp(36px,5vw,60px)/1.05 "IBM Plex Sans";letter-spacing:-.02em}
+.hero p.lead{margin:0;font-size:19px;color:var(--body)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btns a{padding:11px 18px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btns a:first-child{background:var(--amber);border-color:var(--amber);color:var(--bg)}
+.trackimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border:1px solid var(--line);border-radius:12px;margin:26px 0 6px}
+main{max-width:860px;margin:0 auto;padding:28px 22px 48px}
+main.home h1:first-child{display:none}
+.crumb{font-size:15px;margin:0}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--amber)}
+.tracktag{display:inline-block;margin:4px 0 0;color:var(--amber);font:600 13px/1.4 "IBM Plex Sans";letter-spacing:.08em;text-transform:uppercase}
+h1{color:var(--ink);font:700 clamp(32px,5vw,48px)/1.1 "IBM Plex Sans";letter-spacing:-.02em;margin:.25em 0 .5em}
+h2{color:var(--ink);font-size:24px;line-height:1.3;margin:2em 0 .6em;padding-top:.7em;border-top:1px solid var(--line)}
+h2::before{content:"";display:inline-block;width:10px;height:10px;margin-inline-end:10px;background:var(--amber);border-radius:2px;vertical-align:.12em}
+h3{color:var(--ink);font-size:19px;margin:1.5em 0 .3em}
+strong{color:var(--ink)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+main img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:1em 0;display:block;overflow-x:auto}
-th,td{text-align:start;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
-th{border-bottom:2px solid var(--ink);white-space:nowrap}
-tbody tr:nth-child(even){background:rgba(47,74,58,.05)}
-td:first-child{font-variant-numeric:tabular-nums;font-weight:700}
-code{font-size:.9em;background:#E9E8E0;padding:1px 5px;border-radius:4px}
-hr{border:0;border-top:1px solid var(--line);margin:2em 0}
-footer{color:var(--soft);font-size:14px;padding-block:22px 40px;border-top:1px solid var(--line)}
+th,td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--ink);border-bottom:2px solid var(--line);white-space:nowrap;font-weight:600}
+tbody tr:hover{background:var(--panel)}
+td:first-child{font:600 14px/1.7 "JetBrains Mono",monospace;color:var(--amber)}
+code{font:.88em "JetBrains Mono",monospace;background:var(--panel);border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--ink)}
+hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+ul{padding-inline-start:1.2em}li::marker{color:var(--amber)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer .in{padding-top:22px;padding-bottom:40px}
+footer a{color:var(--muted)}
+@media (max-width:760px){.hero .in{grid-template-columns:1fr}.hero img{order:2;max-width:440px;margin:0 auto}.hero .txt{padding-bottom:8px}header.top nav a{margin-inline-start:14px}}
 </style></head>
 <body>
-<header><div class="in"><a href="{{ site.baseurl }}/">Dr. Nemari · Courses</a>
+<header class="top"><div class="in"><a class="brand" href="{{ site.baseurl }}/">Engineering with Dr.&nbsp;Nemari</a>
 <nav><a href="https://www.youtube.com/@mohammedalnemari7225">YouTube</a><a href="https://nawahmedia.com/channels/dr-nemari/">نواة</a><a href="https://github.com/alnemari-m/dr-nemari-courses">GitHub</a></nav></div></header>
-{% if page.url == "/" %}<img class="cover" src="{{ site.baseurl }}/assets/cover.jpg" alt="">{% endif %}
-<main>{% unless page.url == "/" %}<p><a href="{{ site.baseurl }}/">← All courses</a></p>{% endunless %}
+{% if page.url == "/" %}
+<section class="hero"><div class="in">
+<img src="{{ site.baseurl }}/assets/family.webp" alt="The teacher and his family as paper-cut puppets" width="840" height="640">
+<div class="txt"><p class="kicker">From the math to the metal.</p><h1>Engineering with Dr.&nbsp;Nemari</h1>
+<p class="lead">28 university-style courses in computer science and engineering, in English, free on YouTube. One idea per video, with the whole family in the room.</p>
+<div class="btns"><a href="https://www.youtube.com/@mohammedalnemari7225">Watch on YouTube</a><a href="#suggested-learning-path">Where to start</a></div></div>
+</div></section>
+<main class="home">{{ content }}</main>
+{% else %}
+<main><p class="crumb"><a href="{{ site.baseurl }}/">← All courses</a></p>
+{% if page.track_img %}<img class="trackimg" src="{{ site.baseurl }}{{ page.track_img }}" alt="">{% endif %}
+{% if page.track %}<p class="tracktag">{{ page.track }}</p>{% endif %}
 <h1>{{ page.title }}</h1>
 {{ content }}</main>
-<footer>Dr. Mohammed Alnemari · CC BY-NC-SA 4.0 · <a href="https://github.com/alnemari-m/dr-nemari-courses/edit/main/{{ page.path }}">Suggest a fix</a></footer>
+{% endif %}
+<footer><div class="in">Dr. Mohammed Alnemari · CC BY-NC-SA 4.0 · <a href="https://github.com/alnemari-m/dr-nemari-courses/edit/main/{{ page.path }}">Suggest a fix</a></div></footer>
 </body></html>

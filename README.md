@@ -1,4 +1,4 @@
-# Dr. Nemari: Courses in Computer Science and Engineering
+# Engineering with Dr. Nemari
 
 Dr. Mohammed Alnemari teaches 28 university-style courses in English, from digital logic and algorithms to machine learning systems.\
 His academic work focuses on computer engineering and edge AI, including TinyML.\
@@ -17,12 +17,16 @@ Start with [Data Structures and Algorithms](./data-structures-and-algorithms/) f
 
 ## Foundations
 
+![Foundations](assets/tracks/foundations.jpg)
+
 | Course | Description |
 | --- | --- |
 | [Data Structures and Algorithms](./data-structures-and-algorithms/) | Arrays to graphs, sorting and searching, recursion, dynamic programming, analysing cost. |
 | [Mathematics for Machine Learning](./mathematics-for-machine-learning/) | Linear algebra, calculus, probability and optimization: the maths every ML course assumes. |
 
 ## Digital design and hardware
+
+![Digital design and hardware](assets/tracks/digital-hardware.jpg)
 
 | Course | Description |
 | --- | --- |
@@ -36,6 +40,8 @@ Start with [Data Structures and Algorithms](./data-structures-and-algorithms/) f
 
 ## Embedded systems and edge
 
+![Embedded systems and edge](assets/tracks/embedded-edge.jpg)
+
 | Course | Description |
 | --- | --- |
 | [Embedded System Design](./embedded-system-design/) | Microcontrollers, sensors and actuators, real-time constraints, power, hardware-software co-design. |
@@ -45,6 +51,8 @@ Start with [Data Structures and Algorithms](./data-structures-and-algorithms/) f
 | [Hardware and Embedded Security](./hardware-and-embedded-security/) | Side channels, fault attacks, secure boot, trusted execution, attacking and defending real devices. |
 
 ## Systems and compilers
+
+![Systems and compilers](assets/tracks/systems-compilers.jpg)
 
 | Course | Description |
 | --- | --- |
@@ -58,6 +66,8 @@ Start with [Data Structures and Algorithms](./data-structures-and-algorithms/) f
 
 ## Machine learning and AI
 
+![Machine learning and AI](assets/tracks/machine-learning.jpg)
+
 | Course | Description |
 | --- | --- |
 | [Machine Learning](./machine-learning/) | Supervised and unsupervised learning, linear models to ensembles, generalization and evaluation. |
@@ -68,6 +78,8 @@ Start with [Data Structures and Algorithms](./data-structures-and-algorithms/) f
 | [LLM Engineering](./llm-engineering/) | Serving and scaling LLMs: retrieval, agents, evaluation, inference optimization, production systems. |
 
 ## Software engineering
+
+![Software engineering](assets/tracks/software-engineering.jpg)
 
 | Course | Description |
 | --- | --- |
