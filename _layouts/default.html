@@ -58,6 +58,13 @@ footer a{color:var(--muted)}
 .try button:disabled,.try input:disabled{opacity:.5;cursor:default}
 .try-msg{margin:.3em 0 0;color:var(--muted);font-size:15px}.try-msg.ok{color:#7BD88F}.try-msg.no{color:var(--amber)}
 .try-ans{border-top:1px solid var(--line);margin-top:.8em;padding-top:.4em}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--ink)}
+.video{position:relative;aspect-ratio:16/9;margin:1.2em 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.video iframe,.video img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;border-radius:0}
+.video.soon p{position:absolute;inset-inline:0;inset-block-end:0;margin:0;padding:14px 18px;background:rgba(14,17,23,.82);color:var(--ink);font-weight:600}
+.part .try{margin:1em 0}.note{color:var(--muted);font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:2.4em;padding-top:1em;border-top:1px solid var(--line)}
+.pn a{font-weight:600;text-decoration:none}
 .katex{color:var(--ink);font-size:1.02em}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -75,18 +82,27 @@ footer a{color:var(--muted)}
 <div class="btns"><a href="https://www.youtube.com/@DrNemari">Watch on YouTube</a><a href="#suggested-learning-path">Where to start</a></div></div>
 </div></section>
 <main class="home">{{ content }}</main>
+{% elsif page.part %}
+<main class="part"><p class="crumb"><a href="../">← {{ page.course }}</a></p>
+<p class="tracktag">{{ page.code }} · Lecture {{ page.lecture }}: {{ page.lecture_title }}</p>
+<h1>{{ page.title }}</h1>
+<p class="idea"><strong>The one idea.</strong> {{ page.idea }}</p>
+{% if page.youtube %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}" title="{{ page.title }}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+{% else %}<div class="video soon"><img src="{{ site.baseurl }}{{ page.track_img }}" alt=""><p>Video coming soon on <a href="https://www.youtube.com/@DrNemari">YouTube @DrNemari</a></p></div>{% endif %}
+<h2>Lesson summary</h2>
+{{ content }}
+<h2>Practice: {{ page.tries.size }} questions</h2>
+<p class="note">Five tries for each question. After the fifth, the answer opens with a full explanation.</p>
+{% for t in page.tries %}{% include try.html t=t %}{% endfor %}
+<nav class="pn">{% if page.prev %}<a href="{{ page.prev }}.html">← {{ page.prev }}</a>{% else %}<span></span>{% endif %}<a href="../">All videos</a>{% if page.next %}<a href="{{ page.next }}.html">{{ page.next }} →</a>{% else %}<span></span>{% endif %}</nav>
+</main>
 {% else %}
 <main><p class="crumb"><a href="{{ site.baseurl }}/">← All courses</a></p>
 {% if page.track_img %}<img class="trackimg" src="{{ site.baseurl }}{{ page.track_img }}" alt="">{% endif %}
 {% if page.track %}<p class="tracktag">{{ page.track }}</p>{% endif %}
 <h1>{{ page.title }}</h1>
 {% assign slug = page.dir | remove: "/" %}{% assign tries = site.data.tries[slug] %}{% if tries %}<section class="tries">
-{% for t in tries %}<div class="try" data-code="{{ t.code }}" data-num="{{ t.accept.num }}" data-tol="{{ t.accept.tol }}" data-text="{{ t.accept.text | jsonify | escape }}">
-<p class="try-code">{{ t.code }} · Try it</p><div class="try-q">{{ t.q | markdownify }}</div>
-<form><input aria-label="Your answer to {{ t.code }}" autocomplete="off" spellcheck="false" placeholder="Your answer"><button>Check</button></form>
-<p class="try-msg" aria-live="polite">You have 5 tries. After that the answer appears, with the full explanation.</p>
-<div class="try-ans" hidden><p><strong>Answer: {{ t.answer }}</strong></p>{{ t.explain | markdownify }}</div></div>
-{% endfor %}</section>{% endif %}
+{% for t in tries %}{% include try.html t=t %}{% endfor %}</section>{% endif %}
 {{ content }}</main>
 {% endif %}
 <footer><div class="in">Dr. Mohammed Alnemari · CC BY-NC-SA 4.0 · <a href="https://github.com/alnemari-m/dr-nemari-courses/edit/main/{{ page.path }}">Suggest a fix</a></div></footer>

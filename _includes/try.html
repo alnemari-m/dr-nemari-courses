@@ -1,0 +1,5 @@
+<div class="try" data-code="{{ include.t.code }}" data-num="{{ include.t.accept.num }}" data-tol="{{ include.t.accept.tol }}" data-text="{{ include.t.accept.text | jsonify | escape }}">
+<p class="try-code">{{ include.t.code }} · Try it</p><div class="try-q">{{ include.t.q | markdownify }}</div>
+<form><input aria-label="Your answer to {{ include.t.code }}" autocomplete="off" spellcheck="false" placeholder="Your answer"><button>Check</button></form>
+<p class="try-msg" aria-live="polite">You have 5 tries. After that the answer appears, with the full explanation.</p>
+<div class="try-ans" hidden><p><strong>Answer: {{ include.t.answer }}</strong></p>{{ include.t.explain | markdownify }}</div></div>
