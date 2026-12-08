@@ -1,0 +1,125 @@
+- code: ML-01.4
+  q: |
+    A house-price memorizer gets all six training sales exactly right and predicts $300$ thousand dollars for any size it has never seen. Three homes of unseen sizes in the same town sell for $195$, $285$, and $435$ thousand dollars. Using these sales to estimate the memorizer's error on another sale from the same population, what mean absolute error would you report, in whole thousands of dollars?
+  answer: "85"
+  accept:
+    num: 85
+    tol: 0
+  explain: |
+    The memorizer quotes the same price for all three homes. On the first sale it asks $300-195=105$ thousand dollars too much. On the second it asks $300-285=15$ thousand too much. On the third it asks $435-300=135$ thousand too little. Mean absolute error counts the size of each miss, so the last sale adds another $135$ to the total. The three misses average $(105+15+135)/3=85$ thousand dollars.
+
+    A tempting answer is about $28.33$. That comes from dividing the total error by nine after including the six training sales. Those six zeros are easy for a lookup table to earn because the sale prices were already in the table. Mixing them into the average makes the memorizer look more accurate without giving it a single extra chance to predict an unseen sale.
+
+    The three test sales each gave the model the same job it will face when the next home comes on the market. Their average estimates a typical miss for comparable sales in this town, though any one sale could miss by more or less. A team evaluating a pricing model can set aside comparable sales before fitting the model and use their prices once to measure that error.
+
+- code: ML-03.1
+  q: |
+    Five taxi trips of $1,2,3,4,5$ kilometers cost $5,8,7,12,13$ dollars, respectively. You have fitted the per-kilometer rate at $2$ dollars and now need the base fare $b$ in $\widehat{\text{fare}}=2x+b$, where $x$ is distance in kilometers. What base fare minimizes the sum of squared fare residuals on these five trips, in dollars to the nearest cent?
+  answer: "3.00"
+  accept:
+    num: 3
+    tol: 0.005
+  explain: |
+    First take out the part of each fare explained by distance. The first trip leaves $5-2(1)=3$ dollars for the base fare. The second leaves $8-2(2)=4$. Doing the same for the last three gives $1$, $4$, and $3$. The model has to use one base fare for every ride, so least squares fits a single number to those five remaining amounts. Their mean is $(3+4+1+4+3)/5=3$ dollars.
+
+    You can check why the mean wins. With a base fare of $3$, the predicted fares are $5,7,9,11,13$. Subtract those from the actual fares and the residuals are $0,1,-2,1,0$. They sum to zero and their squares sum to $6$. If you raise the base fare by $d$ dollars, every residual falls by $d$. Expanding the five new squares gives $6+5d^2$ because the terms proportional to the old residuals sum to zero. Moving the base fare in either direction raises the cost.
+
+    A common answer is $9$, the average fare paid. That includes the distance charge. The average trip was $3$ kilometers, so $6$ of that average fare is already accounted for. The same calculation lets a delivery service estimate a fixed pickup charge once it has fitted its rate per kilometer.
+
+- code: ML-04.1
+  q: |
+    The eight-house model gives size, location, garden, and odd house number weights of $60,40,10,5$ thousand dollars, respectively. For these features, ridge divides each fitted weight by $1+\lambda$, while lasso moves each weight toward zero by $\lambda/2$ and stops at zero. How many of the four weights are still nonzero with ridge at $\lambda=0.25$ but become exactly zero with lasso at $\lambda=20$? Give a whole number of weights.
+  answer: "2"
+  accept:
+    num: 2
+    tol: 0
+  explain: |
+    Start both fits from the original four weights. For ridge, the divisor is $1+0.25=1.25$. Dividing gives $48$ for size, $32$ for location, $8$ for garden, and $4$ for odd house number. Every feature can still change the predicted price. An odd house number, for example, still makes a contribution even after its weight has shrunk.
+
+    For lasso, the distance each weight can move toward zero is $20/2=10$. Size ends at $50$ and location at $30$. Garden starts at $10$ and lands exactly on zero. Odd house number starts at $5$ and reaches zero after moving just five units. It stays there. Counting garden and odd house number gives **two weights**. An answer of one usually means you dropped the weight below the cutoff and kept the one equal to it. Subtracting ten from ten shows why garden drops out too.
+
+    The difference comes from how the penalties treat small weights. As a weight gets close to zero, the pull from ridge's squared penalty gets weaker. Lasso's absolute-value penalty keeps pulling with the same strength right up to zero. In a house-price model, a zero garden weight means that changing the garden entry alone leaves the quoted price unchanged.
+
+- code: ML-05.2
+  q: |
+    A taxi model predicts fare as the per-kilometer rate times distance plus a base fee, and both coefficients start at zero. On the four training trips, the loss gradient is $(-19,-12)$ in the order (per-kilometer rate, base fee). After one gradient descent step with learning rate $0.1$, what fare does the model predict for a $2$-kilometer trip, in dollars to the nearest cent?
+  answer: "5.00"
+  accept:
+    num: 5
+    tol: 0.005
+  explain: |
+    Use the two slopes at the starting point. The slope for the per-kilometer rate is $-19$, so its new value is $0-0.1(-19)=1.90$ dollars per kilometer. The base fee has its own slope, $-12$, so it becomes $0-0.1(-12)=1.20$ dollars. Both updates use the gradient measured before either coefficient moved.
+
+    Now price the ride with those updated coefficients. Two kilometers contribute $2(1.90)=3.80$ dollars. The passenger also pays the base fee once, bringing the prediction to $3.80+1.20=5.00$ dollars. An answer of $3.80$ leaves the base fee at its starting value. That would make sense if training had kept the fee fixed at zero, but here the second component of the gradient tells us how to update it.
+
+    The signs give a way to check the arithmetic. At the start the model quotes zero for every trip, even though every passenger paid a positive fare. Increasing either coefficient a little reduces the loss there, which is why both slopes are negative. Subtracting those slopes moves both coefficients up, by amounts set by the learning rate. When a neural network trains, it can use the same update to adjust a whole layer's weights and biases from one batch of examples.
+
+- code: ML-06.1
+  q: |
+    At $5$ study hours the model gives even odds of passing, and each extra hour adds $1$ to the natural log of the passing odds. Ravi studied $5.5$ hours. If his predicted odds of passing are $x$ to $1$, what is the unitless number $x$ to two decimal places?
+  answer: "1.65"
+  accept:
+    num: 1.65
+    tol: 0.005
+  explain: |
+    Even odds mean that passing and failing are equally likely. Their probabilities have a ratio of $1$, whose natural logarithm is $0$. Ravi studied half an hour beyond that point. With a weight of $1$ per hour, the extra study time adds $1(5.5-5)=0.5$ to the log odds. To get back to odds, undo the natural logarithm by raising $e$ to that power. The ratio is $e^{0.5}=1.64872\ldots$, so the model gives Ravi odds of **1.65 to 1**.
+
+    The same calculation explains how to read a logistic regression weight. Equal increases in study time add equal amounts to the score. On the odds scale those additions become multiplications. Two successive half-hour increases each multiply the odds by $e^{0.5}$, giving a factor of $e$ for a full hour, wherever that hour begins.
+
+    A common answer is $0.62$, Ravi's predicted probability of passing. To get that number, divide the passing share by the combined passing and failing shares, $1.64872/(1.64872+1)$. The question asks for the passing share divided by the failing share alone. A spam classifier also uses logistic regression weights this way to describe how a feature changes the odds that a message is spam.
+
+- code: ML-06.3
+  q: |
+    Dee passed, although the model gave her a $1/16$ chance of passing. Suppose it cuts her chance to $1/32$ and keeps the predictions for Noor, Omar, and Tess unchanged. By how much does the mean binary cross-entropy over all four students increase, in bits per student to two decimal places?
+  answer: "0.25"
+  accept:
+    num: 0.25
+    tol: 0.005
+  explain: |
+    Since Dee passed, score the probability assigned to passing. Her original cross-entropy is $-\log_2(1/16)=4$ bits, because it takes four halvings to get from one to a sixteenth. The revised prediction takes one more halving, so her loss becomes $-\log_2(1/32)=5$ bits. The other three students contribute exactly what they did before. The total therefore rises by one bit, which raises the mean by $(5-4)/4=0.25$ bits per student.
+
+    One bit is a tempting answer because it correctly describes what happened on Dee's row. The reported mean shares that increase across all four rows. You can work out the change without knowing the other three loss values because each appears in both totals and cancels when you subtract them.
+
+    Now score those same two predictions with squared error. Dee's target is $1$, so her squared error moves from $(1-1/16)^2$ to $(1-1/32)^2$, roughly $0.88$ to $0.94$. It can only approach $1$ as her predicted chance falls toward zero. Cross-entropy adds a full bit on every halving, however many times you repeat it. In a classifier trained with cross-entropy, predicting an ever smaller probability for the observed class keeps increasing the training loss.
+
+- code: ML-12.4
+  q: |
+    A camera takes ten noisy photos of a thrown ball, and the photo at $t=5$ records a height of $23$. A degree-$9$ polynomial fits every recorded height exactly. If a second camera captured the same instant without wobble, it would record the height on the true path $h(t)=9t-t^2$. By how many height units would the degree-$9$ prediction miss that clean reading, to the nearest whole unit?
+  answer: "3"
+  accept:
+    num: 3
+    tol: 0
+  explain: |
+    Start with what each camera measures at the same instant. The degree-$9$ curve goes through every training photo, so at $t=5$ its prediction must be $23$. The clean camera follows the parabola and reads $9(5)-5^2=45-25=20$. The fitted curve is three height units above that reading. You can work this out without finding any of its ten coefficients because the training photo fixes the curve's value at that time.
+
+    Zero is a tempting answer. It is the degree-$9$ curve's error against the original photo, and it would be correct if you graded the curve against that photo again. The clean camera lets you see what the perfect training score included. Three units of apparent height came from wobble, and the curve reproduced all three.
+
+    Flexibility matters in both directions here. The best straight line through the ten photos sits flat at height $12$, so it misses the rise and fall of the throw. The degree-$2$ fit can capture that bend. The degree-$9$ fit has enough freedom to follow individual measurement errors, even changing its predictions between frames to do so. When training a ball tracker on video, engineers can evaluate predicted positions against independently measured frames to see how much camera noise the tracker has learned.
+
+- code: ML-14.1
+  q: |
+    At a threshold of $0.5$, the disease test flags $4$ of the clinic's $5$ sick patients and $1$ of its $5$ healthy patients. Apply those same within-group rates to a screening population with $10$ sick people and $990$ healthy people. What precision should you expect in screening, expressed as a percentage to two decimal places?
+  answer: "3.88"
+  accept:
+    num: 3.88
+    tol: 0.005
+  explain: |
+    Count who will appear on the list of positive results. Among sick people, the test flags four out of five, so it flags $(4/5)\times10=8$ true cases. Among healthy people, it flags one out of five, so $(1/5)\times990=198$ healthy people also appear on the list. That gives $8+198=206$ positive results. Precision is the share of that list who actually have the disease, so the expected precision is $100\times8/206=3.88$ percent after rounding.
+
+    The tempting answer of $80$ percent comes from a real feature of the clinic example. Four of its five flagged patients were sick, giving $80$ percent precision there. In screening, eight of the ten sick people are flagged, so $80$ percent still describes recall. Its denominator is everyone with the disease. Precision uses everyone with a positive result, and that group now includes many more false alarms.
+
+    The point on the ROC curve stays at a false positive rate of $0.2$ and a true positive rate of $0.8$. Both rates describe what happens *within* a group. Prevalence determines how large each group is before either rate is applied. A team evaluating a screening classifier can use local prevalence to estimate how many flagged cases will need follow-up for each true case it finds.
+
+- code: ML-16.1
+  q: |
+    The shop's nine customer profiles use visits per month and items per visit, and their current total squared distance to their assigned centroids (inertia) is $16.5$. Gil is at $(7,2)$ and is assigned to the amber centroid at $(5.5,3.5)$. He now switches to the green centroid at $(8.5,2)$ while every centroid and every other assignment stays fixed. What is the new inertia, in squared coordinate units to two decimal places?
+  answer: "14.25"
+  accept:
+    num: 14.25
+    tol: 0.005
+  explain: |
+    Only Gil's contribution changes when he switches groups. His old centroid differs from his profile by $1.5$ visits per month in one coordinate and $1.5$ items per visit in the other. His old squared distance was $(7-5.5)^2+(2-3.5)^2=4.50$. At the green centroid his items per visit match exactly. His new squared distance is $(7-8.5)^2+(2-2)^2=2.25$.
+
+    The total of $16.50$ already includes Gil's old contribution. Remove it to get $16.50-4.50=12.00$ for the other eight customers, then add his new contribution to get $12.00+2.25=14.25$. An answer of $2.25$ accounts for Gil alone. It tells you how much he contributes now, but the other eight customers still contribute their share to the shop's total.
+
+    This is why k-means can make the assignment one customer at a time. With the centroids fixed, each customer can lower their own term by moving to a closer centroid, independently of the other customers. In the next step, the algorithm moves each centroid to the mean of its assigned profiles, which minimizes the sum of their squared distances for that assignment. In image compression, the same two steps can group similar pixel colors and choose one representative color for each group.

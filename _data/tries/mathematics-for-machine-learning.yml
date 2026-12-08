@@ -1,0 +1,139 @@
+- code: MML-01.1
+  q: |
+    For movie night, Ana and Ben average their stars for each film. Ana's row is $(5,4,1,2,3)$ in the order Alien, Jaws, Titanic, Frozen, Shrek, but Ben sends his row as $(2,5,4,1,3)$ in the order Titanic, Jaws, Alien, Frozen, Shrek. When the app builds their average rating vector in Ana's film order, what goes in the third slot? Enter the rating in stars to one decimal place.
+  answer: "1.5"
+  accept:
+    num: 1.5
+    tol: 0
+  explain: |
+    Read the film name above the third slot in the finished vector. The app uses Ana's order, so that slot belongs to Titanic. Ana gave Titanic $1$ star. In Ben's message, Titanic is the first film listed, so his rating for it is $2$ stars. Together they gave Titanic $1+2=3$ stars across two ratings. The entry for their average is $3/2=1.5$ stars.
+
+    A coordinate gets its meaning from the film assigned to it. You can put Ben's whole row into Ana's order by looking up each title in turn. Alien gets $4$, Jaws gets $5$, Titanic gets $2$, Frozen gets $1$, and Shrek gets $3$. Now the two third entries describe the same film, so you can average them directly. Changing the order of the films is harmless when each rating travels with its title.
+
+    An answer of $2.5$ stars comes from averaging the two numbers that happened to arrive third. That pairs Ana's $1$ for Titanic with Ben's $4$ for Alien. The result looks like a perfectly plausible star rating, which makes this mistake easy to miss. A movie recommender uses a shared film-to-column mapping so it can compare two viewers' opinions of the same titles.
+
+- code: MML-01.3
+  q: |
+    In the order Echo, Pulse, Velvet, Static, Mia's play counts are $(4,2,2,1)$ and Leo's are $(2,4,1,2)$. Their dot-product score is $20$ before Leo plays Echo one more time. What dot-product score will the app show after that play? Enter the exact whole-number score.
+  answer: "24"
+  accept:
+    num: 24
+    tol: 0
+  explain: |
+    Only Echo's contribution changes when Leo presses play. Before that play, Mia's $4$ and Leo's $2$ contributed $4\times2=8$ to the score. Leo now has $3$ plays of Echo, so the contribution becomes $4\times3=12$. You can update the old score by taking out the old Echo term and putting in the new one. That gives $20-8+12=24$.
+
+    To check from scratch, line up the two playlists by song title. Pulse contributes $2\times4=8$, Velvet contributes $2\times1=2$, and Static contributes $1\times2=2$. Add those three terms to Echo's new contribution and you get $12+8+2+2=24$. Each product counts how many pairs you could make using one of Mia's plays and one of Leo's plays of the same song. The sum counts those pairs across the playlist.
+
+    It's tempting to enter $21$ because Leo added one play to a playlist that previously scored $20$. But that new play can pair with **each** of Mia's four Echo plays, so it adds four to the score. A play of a song Mia had never played would add zero. A music recommender can use this dot product to find listeners whose play histories overlap heavily on the same tracks.
+
+- code: MML-02.1
+  q: |
+    On the $4$-by-$3$ photo, a quarter turn counterclockwise about the origin takes the top-right corner from $(4,3)$ to $(-3,4)$. The sun starts at $(3,2)$, with right and up positive. When the same rotation is applied to the sun, what is its new $x$-coordinate in pixels? Enter a signed integer.
+  answer: "-2"
+  accept:
+    num: -2
+    tol: 0
+  explain: |
+    Think of the sun's starting position as directions from the origin. Walk three pixels right and two pixels up. After a counterclockwise quarter turn, each rightward step points up, and each upward step points left. The three steps now carry you three pixels up. The other two carry you two pixels left. The sun therefore lands at $(-2,3)$, and its horizontal coordinate is $-2$ pixels.
+
+    Those two rotated directions are the columns of the rotation matrix. The first column is $(0,1)$ and the second is $(-1,0)$. To find the sun's horizontal coordinate, take the horizontal part of each column and weight it by the corresponding starting coordinate. That gives $0\times3+(-1)\times2=-2$. The same row applied to the corner gives $0\times4+(-1)\times3=-3$, as the question predicts.
+
+    An answer of $-4$ comes from noticing that the corner moved seven pixels left and moving the sun seven pixels left too. Sliding every point by the corner's displacement would move the origin as well. A rotation about the origin keeps it fixed, turning each position vector through the same angle. When training an image detector on rotated photos, the same rotation can carry marked object corners to their new positions.
+
+- code: MML-02.3
+  q: |
+    Mia listens to $2$ hours of rock, $0$ of jazz and $1$ of pop, so her genre vector is $(r,j,p)=(2,0,1)$. The first layer computes energy $E=2r+p$ and calm $C=2j+p$, the second computes workout $2E-C$ and study $2C-E$, and the third adds workout and study for the song Mix. The app replaces the three layers with the matrix product $W_3W_2W_1$. What score will it give Mia for Mix, in whole score points?
+  answer: "6"
+  accept:
+    num: 6
+    tol: 0
+  explain: |
+    Start at the Mix output and work back to the genre hours. Mix adds the workout and study scores, so its formula is $(2E-C)+(2C-E)$. Collect the energy terms and you have one copy of $E$. Collect the calm terms and you have one copy of $C$. Substituting their formulas gives $(2r+p)+(2j+p)=2r+2j+2p$. You've just built the Mix row of the product matrix. Its three weights are $(2,2,2)$ in rock, jazz, pop order. Applied to Mia, that row gives $2\times2+2\times0+2\times1=6$ points.
+
+    You can check by following Mia through the original layers. Her genre hours give energy $5$ and calm $1$. Workout is then $2\times5-1=9$, and study is $2\times1-5=-3$. An answer of $9$ stops at workout. Blaze takes that score directly, but Mix also includes the study score, which brings its total down to $9+(-3)=6$.
+
+    Each layer takes weighted sums of the previous layer's outputs. Substituting one weighted sum into the next leaves a weighted sum of the original inputs. Matrix multiplication collects those weights for every song at once, with $W_1$ acting first on the listener's column. A recommender serving many listeners can precompute the product of consecutive linear layers and reuse the resulting song rows for each listener.
+
+- code: MML-09.1
+  q: |
+    Suppose Nora measures her sponge cake's height and finds a local slope of $2$ millimetres per degree Celsius at $170^\circ\mathrm{C}$. She sets the oven to $170^\circ\mathrm{C}$, but it runs hot and reaches $172^\circ\mathrm{C}$. Using the derivative at her intended setting, what increase in cake height should she predict? Enter the estimate to the nearest whole millimetre.
+  answer: "4"
+  accept:
+    num: 4
+    tol: 0
+  explain: |
+    First find how far the oven missed its setting. The actual temperature minus the intended temperature is $172-170=2$ degrees Celsius. The height derivative at the starting setting is $2$ millimetres per degree Celsius. Multiply the temperature change by that rate to get a predicted increase of $2\times2=4$ millimetres. That is enough to answer the question even though Nora hasn't told us how tall the cake was at the intended setting.
+
+    Picture a graph with oven temperature across the bottom and cake height up the side. Draw the tangent line to the height curve at $170^\circ\mathrm{C}$. On that line, going one degree to the right takes you two millimetres up. Going two degrees takes you four millimetres up. The actual height curve can bend as the temperature changes, so following the tangent gives a local estimate. Nora used the same reasoning for her taster's score in the video, where the slope was measured in score points per degree.
+
+    Entering $2$ copies the value of the derivative and skips the size of the oven error. The units reveal the missing factor because multiplying millimetres per degree by degrees gives millimetres. During training, a model can use the derivative of its loss with respect to one weight to estimate how a small change in that weight will affect the loss.
+
+- code: MML-09.2
+  q: |
+    At the hiker's spot on the foggy hill, $3$ steps east and $1$ step north of the lodge, the local slopes are $3$ height units per map step east and $4$ per map step north. She points in the direction of steepest ascent and marks a spot one horizontal map step from her boots in that direction. How far north of her boots is the spot? Enter the northward distance in map steps to one decimal place.
+  answer: "0.8"
+  accept:
+    num: 0.8
+    tol: 0
+  explain: |
+    Put the two slopes in map order, east first and north second. They give the gradient $(3,4)$ at the hiker's boots. To face straight uphill she points along that arrow. Its length on the map is $\sqrt{3^2+4^2}=5$. She wants to mark one step in that direction, so she divides both components by $5$. The resulting step is $(3/5,4/5)=(0.6,0.8)$. Its northward part is $0.8$ map steps.
+
+    Why head partly east when the north slope is larger? For a unit heading $(u,v)$, the local rate of climb is $3u+4v$. Walking due north gives a rate of $4$. Along the gradient the rate is $3(0.6)+4(0.8)=5$. Turning away from the gradient through an angle $\theta$ gives a rate of $5\cos\theta$, which reaches its maximum when she faces along the arrow. This describes the slope where she stands. Farther up the hill she can measure the slopes again and get a different heading.
+
+    An answer of $4$ copies the north component of the full gradient arrow. Its tip is five map steps away, and the question places the mark just one step away. In machine learning, gradient descent uses the opposite direction to move model weights toward lower loss, with the learning rate controlling the size of the move.
+
+- code: MML-10.1
+  q: |
+    Gears A, B and C have $24$, $8$ and $4$ teeth respectively, with A driving B and B driving C. Take forward as positive for all three gears and turn A backward by $0.1$ turn. What signed rotation will C make, in turns? Enter the number to one decimal place.
+  answer: "-0.6"
+  accept:
+    num: -0.6
+    tol: 0
+  explain: |
+    At the first mesh, one full turn of A moves $24$ teeth past B. Gear B has only $8$ teeth, so it makes $24/8=3$ turns for every turn of A. Meshed gears rotate in opposite directions, giving a signed rate of $-3$. The input here is $-0.1$ turn. Multiply by the first rate and B moves $(-3)(-0.1)=0.3$ turn forward.
+
+    Now use B's movement as the input to the second mesh. Gear C makes $8/4=2$ turns per turn of B and reverses direction again. Its movement is $(-2)(0.3)=-0.6$ turn. In chain-rule language, the sensitivity of C to A is the sensitivity of C to B times the sensitivity of B to A. The product $(-2)(-3)=6$ tells you that C turns six times as far as A in the same direction. Multiplying by the signed input gives the same result in one step.
+
+    An answer of $+0.6$ accounts for the size of both gear ratios but loses the backward direction of the original input. Two reversals bring the output back to whichever direction A started in. During backpropagation, a neural network similarly multiplies local derivatives along a path to find how a change in a weight affects the loss.
+
+- code: MML-13.4
+  q: |
+    At work, $40$ of the last $1000$ emails were spam and $960$ were normal mail, or ham. The word “free” appears in $60\%$ of spam emails and $5\%$ of ham emails. When the filter sees “free” in a new work email, what are the updated spam-to-ham odds? Enter the number of spam emails per ham email to one decimal place.
+  answer: "0.5"
+  accept:
+    num: 0.5
+    tol: 0
+  explain: |
+    Before reading the email, the filter has $40$ spam messages for every $960$ ham messages. Its prior spam-to-ham odds are $40/960=1/24$. Now compare how often the two groups use “free.” The likelihood ratio is $0.60/0.05=12$, so seeing that word multiplies the odds by $12$. The updated odds are $(1/24)\times12=1/2$, or $0.5$ spam emails per ham email.
+
+    You can see why multiplication works by following the messages that survive the word check. Of the $40$ spam emails, $40\times0.60=24$ contain “free.” Of the $960$ ham emails, $960\times0.05=48$ contain it. Taking the ratio of those new counts gives $24/48$. Compared with the original ratio, the numerator has been multiplied by $0.60$ and the denominator by $0.05$. That changes the odds by exactly the likelihood ratio. Even with such a strong clue, ordinary messages containing “free” still outnumber spam messages containing it in this work inbox.
+
+    A tempting answer is about $0.33$. That comes from dividing $24$ by all $72$ messages containing “free,” which gives the probability of spam. The denominator for spam-to-ham odds counts only the $48$ ham messages. A naive Bayes spam filter uses learned word likelihoods to update the odds as it scores evidence in a message.
+
+- code: MML-14.1
+  q: |
+    Class A has two students at each of five heights ($147$, $149$, $150$, $151$ and $153$ centimetres), and its population variance is $4\ \mathrm{cm}^2$. Class B has the same mean of $150$ centimetres, but each of its ten heights is three times as far from the mean as the corresponding height in class A. What population variance should you predict for class B? Enter the exact number in square centimetres.
+  answer: "36"
+  accept:
+    num: 36
+    tol: 0
+  explain: |
+    Take a student who stands $147$ centimetres tall in class A. That height is $3$ centimetres from the mean. Its contribution to the sum of squared distances is $3^2=9$. The corresponding height in class B is $9$ centimetres from the mean, so its contribution is $9^2=81$. Tripling the distance multiplied its square by nine. The same calculation applies to every student, including someone at the mean, whose contribution stays zero.
+
+    Variance is the average of those squared distances. Both classes have ten students, so multiplying every squared distance by nine also multiplies their average by nine. Starting from class A's variance gives $9\times4=36$ square centimetres for class B. To check directly, four students in class B are $9$ centimetres from the mean, four are $3$ centimetres away, and two are at the mean. Their squared distances sum to $4\times81+4\times9+2\times0=360$. Dividing by all ten students gives $36$ again.
+
+    A prediction of $12$ comes from tripling the variance along with the distances. That skips the squaring step. The measure that does triple is the standard deviation, which goes from $\sqrt{4}=2$ to $\sqrt{36}=6$ centimetres. When preparing data for machine learning, standardizing a height feature uses its standard deviation to express each height's distance above or below the mean on a common scale.
+
+- code: MML-16.4
+  q: |
+    In the word game, Zara picks cat, dog, owl and fox with true probabilities $p=(1/2,1/4,1/8,1/8)$ in that order. You plan for a fox-loving player and assign the same words probabilities $q=(1/8,1/8,1/4,1/2)$. Each secret word $w$ costs you $-\log_2 q(w)$ bits. What average cost per word should you predict over many rounds with Zara, in bits per word to three decimal places?
+  answer: "2.625"
+  accept:
+    num: 2.625
+    tol: 0
+  explain: |
+    Start with your prediction for cat. You assigned it probability $1/8$, so its cost is $\log_2 8=3$ bits. Dog gets the same cost. Owl costs $\log_2 4=2$ bits, and fox costs $\log_2 2=1$ bit. In this particular game those costs match a yes-or-no plan. Ask about fox first, then owl if needed, and finally ask about cat to tell cat and dog apart.
+
+    Now count the cost for eight rounds played in exactly Zara's usual proportions. Four cats cost $4\times3=12$ bits. Two dogs cost $2\times3=6$, one owl costs $2$, and one fox costs $1$. The total is $21$ bits across eight words, or $21/8=2.625$ bits per word. This weighted average is the cross-entropy. Your prediction $q$ determines the bill for each word, and Zara's distribution $p$ determines how often you pay it.
+
+    The answer $2.25$ comes from averaging the four costs equally. That would fit a player who picked each word a quarter of the time. Zara picks the expensive cat in half her rounds. Matching her habits would give costs of $1,2,3,3$ bits and an average of $1.75$ bits, her entropy and the minimum possible cross-entropy. Language models learn from the same calculation when they assign probabilities to the next token and incur the log cost of the token that actually appears.

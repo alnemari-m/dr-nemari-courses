@@ -11,6 +11,7 @@ His academic work focuses on computer engineering and edge AI, including TinyML.
 - **Codes.** Every course has a short code, and every video a number: `EDGE-09.2` is Edge AI, lecture 9, video 2. The playlist for each course runs in this order.
 - **The family in the room.** The lessons are drawn on a black board with paper-cut characters. Malak asks the simple "why?" or guesses before the answer. Rory, the practical engineer, asks whether it fits on real hardware. Aziz reacts when it clicks. Dr. Nemari explains, works the example and closes with the recap.
 - **Recurring moments.** *Predict the next step* (pause and guess before the board moves), *Where it breaks* (the tempting shortcut and why it fails), and *Budget box* (bytes, cycles, gates or FLOPs, counted).
+- **Try it.** Under each released video on the course page is one problem to solve. You type your answer and get five tries; after the fifth, the answer opens by itself with a full step-by-step explanation and the usual wrong answer explained.
 - **Free.** Videos on YouTube, syllabi, labs and readings here, under CC BY-NC-SA 4.0.
 
 ## Suggested learning path

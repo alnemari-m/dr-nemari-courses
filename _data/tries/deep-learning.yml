@@ -1,0 +1,167 @@
+- code: DL-01.1
+  q: |
+    On pass two, the smart lamp's AND perceptron has weights $(w_{\rm dark},w_{\rm home})=(0.75,0.5)$ and bias $b=-0.5$ when it sees $(1,0)$. It fires when $z=w^\top x+b>0$, and updates by $w\leftarrow w+0.25(t-y)x$ and $b\leftarrow b+0.25(t-y)$, where $t$ is the target and $y$ is the prediction. After learning from $(1,0)$, what score $z$ will it compute for the very next pair, $(1,1)$? Give the exact unitless decimal.
+  answer: "0.25"
+  accept:
+    num: 0.25
+    tol: 0
+  explain: |
+    It is dark, but nobody is home. The target for $(1,0)$ is therefore $0$. With the current weights the lamp computes $0.75(1)+0.5(0)-0.5=0.25$. That score is positive, so the lamp turns on and the error is $t-y=0-1=-1$.
+
+    The dark sensor was active on this mistake. Its weight falls by $0.25$ to $0.5$. The home sensor read zero, so its weight changes by $0.25(-1)(0)=0$ and stays at $0.5$. The bias applies on every example and drops to $-0.75$. Now both sensors read one. The new score is $0.5(1)+0.5(1)-0.75=0.25$, so the lamp correctly turns on when someone is home in the dark.
+
+    A tempting answer is $0.75$. That is what the *old* weights and bias would give for $(1,1)$. The perceptron learns after each example, so the correction already counts on the next prediction. You can see what it achieved by trying either sensor alone. Each now contributes only $0.5$ against a bias of $-0.75$, leaving the score below zero. Together they contribute enough to cross the threshold. An online linear classifier uses this same timing when it learns from one labeled example before scoring the next.
+
+- code: DL-01.2
+  q: |
+    In the hallway light, the OR hidden unit fires when $x_1+x_2>0.5$, and the AND hidden unit fires when $x_1+x_2>1.5$. Each outputs $1$ when it fires and $0$ otherwise. Both switches start up at $(1,1)$, then you flip the first one down to get $(0,1)$. What exact, unitless score $z=h_{\rm OR}-h_{\rm AND}-0.5$ reaches the output step after the flip?
+  answer: "0.5"
+  accept:
+    num: 0.5
+    tol: 0
+  explain: |
+    After the flip, the input sum is $0+1=1$. It clears the OR threshold of $0.5$, so the first hidden unit sends a $1$. It falls short of the AND threshold of $1.5$, so the second sends a $0$. The output unit receives these two signals and computes $1-0-0.5=0.5$. That positive score turns the light on. An answer of $1$ gives the lamp's final state, one step beyond the score the question asks for.
+
+    Trace the other corners to see what the hidden layer buys you. With both switches down, neither unit fires. With both up, both fire and their contributions cancel. Flipping either single switch up produces the same hidden pair $(1,0)$, so a single threshold on the hidden signals recognizes both ways to turn the light on.
+
+    On the original switch diagram the two on corners sit at opposite ends of a diagonal. The line segment joining them has the same midpoint as the segment joining the two off corners. A straight boundary cannot put those segments on opposite sides. Another hidden-layer solution gives one detector to each on corner, then combines their outputs with OR. In an image classifier, hidden units can likewise detect different patterns that all count as evidence for the same class.
+
+- code: DL-01.3
+  q: |
+    Set $x=-1$ in the video's neuron $z=2x+1$, then pass $z$ through the four activations. The sigmoid, tanh, and ReLU boxes read about $0.27$, $-0.76$, and $0$. What unitless value goes in the GELU box, to two decimal places, given $\operatorname{GELU}(z)=z\Phi(z)$ and $\Phi(-1)\approx0.1587$?
+  answer: "-0.16"
+  accept:
+    num: -0.16
+    tol: 0.005
+  explain: |
+    First find the number that all four functions receive. The weighted input is $2(-1)=-2$, and the bias adds one, giving $z=-1$. For GELU, the bell curve supplies a multiplier. At $-1$, about $15.87\%$ of a standard normal distribution lies to the left, so the multiplier is $0.1587$. Multiply the signed input by that fraction to get $(-1)(0.1587)=-0.1587$, which rounds to $-0.16$.
+
+    The other three readings tell you how differently a neuron can pass along the very same signal. Sigmoid gives $1/(1+e^1)\approx0.27$, a small positive number even though the input was negative. Tanh is centered on zero, and here its output is about $-0.76$. ReLU takes the larger of zero and its input, so its output is exactly zero. GELU passes through a small fraction of the negative input. The fraction is positive, so the result keeps the input's sign.
+
+    Zero is an easy answer to get if you remember the shape of ReLU and apply its rule to GELU. At this particular input, replacing one activation with the other would erase the small negative value that the next layer receives. Transformer feed-forward layers that use GELU pass these graded signals on to their next matrix multiplication.
+
+- code: DL-01.4
+  q: |
+    The small digit recognizer gives a handwritten $3$ the raw scores $(1,-1,0)$ for digits $(3,5,8)$, respectively. After softmax, what cross-entropy loss will it record for this image? Use the natural logarithm, keep full precision until the end, and give the loss in nats to two decimal places.
+  answer: "0.41"
+  accept:
+    num: 0.41
+    tol: 0.005
+  explain: |
+    Start with the label on the image. It tells you to use the first score, $1$, for the numerator of the softmax probability. All three digits compete for probability, so all three scores enter the denominator. Exponentiating gives $e^1$, $e^{-1}$, and $e^0=1$. Their sum is about $4.08616$, and the share for digit $3$ is $p_3=e^1/(e^1+e^{-1}+1)\approx0.66524$.
+
+    Cross-entropy for this one labeled image is $-\ln p_3$. Using the unrounded probability gives about $0.40761$, which rounds to **0.41 nats**. A common answer is $0.67$. That is the rounded probability at the end of softmax. There is still one operation left to turn it into a loss. If you take the logarithm of the rounded $0.67$, you get $0.40$ to two places, which is why it helps to keep the full calculator result.
+
+    The one-hot label gives weight one to the log probability of the correct digit and zero to the other two log probabilities. The other scores still matter because raising either would take probability away from the $3$. Even a correct top prediction has a training cost when some probability goes to rival digits. A handwriting recognizer can average these per-image losses across a training batch to guide its next weight update.
+
+- code: DL-02.2
+  q: |
+    In a fresh PyTorch forward pass, $y=wx+b$ with $w=3$, $x=2$, $b=1$, and target $t=10$. A Python conditional sets $L=(y-t)^2$ if $y>5$ and $L=|y-t|$ otherwise. Starting with an empty gradient buffer for the trainable weight $w$, what exact unitless integer will appear in `w.grad` after one call to `L.backward()`?
+  answer: "-12"
+  accept:
+    num: -12
+    tol: 0
+  explain: |
+    Follow the Python program in execution order. The multiply produces $3\times2=6$, the addition makes $y=7$, and the test $7>5$ succeeds. Python executes the square branch. The subtraction on that branch gives $7-10=-3$, and squaring gives a loss of $9$. The absolute-value operation in the other branch never runs on this pass.
+
+    Now follow the recorded operations backward. Squaring a value $u$ has slope $2u$, so the gradient arriving at the subtraction is $2(-3)=-6$. The derivative of $y-t$ with respect to $y$ is one. Adding the bias also passes the gradient straight through. Finally, changing $w$ by a small amount changes the product $wx$ by $x=2$ times that amount. The weight therefore receives $(-6)(2)=-12$. Its negative sign makes sense because increasing the weight a little would move the prediction toward ten.
+
+    An answer of $-14$ includes an extra $-2$, the gradient the absolute loss *would* have contributed through this weight. Writing two expressions in the source code does not give the loss two paths. PyTorch records differentiable operations as they execute, and only one loss expression ran. This lets a model choose a different computation for another input and still get gradients for the operations it used on that pass.
+
+- code: DL-03.1
+  q: |
+    The two-layer network takes $x=2$ and computes $h_1=\operatorname{ReLU}(w_1x)$ and $h_2=\operatorname{ReLU}(w_2x)$ with $w_1=1$ and $w_2=-1$. Its output is $\hat y=2h_1+h_2+1$, and its loss is $L=(\hat y-4)^2$. What exact, unitless integer does backpropagation give for $\partial L/\partial w_1$ on this example?
+  answer: "8"
+  accept:
+    num: 8
+    tol: 0
+  explain: |
+    Work forward once so you know the slope at each operation. The two hidden sums are $1(2)=2$ and $(-1)(2)=-2$. ReLU keeps the first and sets the second to zero. The output is $2(2)+0+1=5$, one above the target. Squaring that error gives a loss of one, and the slope of the loss with respect to the prediction is $2(5-4)=2$.
+
+    Follow the path back to $w_1$. The output places weight two on $h_1$, so the gradient arriving at $h_1$ is $2\times2=4$. The first ReLU was on its positive side, where its slope is one. The gradient at its input is still four. Finally, that input was $w_1x$. A small change in $w_1$ is multiplied by $x=2$, giving $\partial L/\partial w_1=4\times2=8$.
+
+    Four is a tempting answer because it is a real gradient in this calculation. Stopping there leaves out the last multiplication on the way to the requested weight. When a value affects the loss along several paths, you multiply the slopes along each path and add the results. Here only the first hidden unit uses $w_1$, so its path supplies the entire derivative. Training software uses these local products and sums to compute gradients for all the weights in one backward pass.
+
+- code: DL-06.1
+  q: |
+    The network started with every weight and bias zero and is training on $(1,2)$ with target $1$ for the second time. Both hidden sums are still zero (sigmoid slope $0.25$), both output weights are now $0.25$, and the prediction is $0.75$. Using half the squared error and learning rate $0.5$, what value will **each** hidden unit's weight on the second input have after this update? Give the unitless value to three decimal places.
+  answer: "0.016"
+  accept:
+    num: 0.016
+    tol: 0.0005
+  explain: |
+    On the first pass each hidden unit produced $\operatorname{sigmoid}(0)=0.5$. Its outgoing weight was zero, so no gradient reached its incoming weights. Both outgoing weights nevertheless learned from those identical hidden outputs and reached $0.25$ together. The incoming weight we are about to update is therefore still zero, but it now has a path back from the loss with a nonzero slope.
+
+    For half the squared error, the slope at the prediction is just the error, $0.75-1=-0.25$. Follow it back through either outgoing weight to get $(-0.25)(0.25)=-0.0625$. Multiply by the sigmoid slope $0.25$, then by the second input, $2$. The gradient for the requested weight is $-0.03125$. Gradient descent subtracts the gradient times the learning rate, giving $0-0.5(-0.03125)=0.015625$, or $0.016$ to three decimal places.
+
+    Zero is a tempting answer if you carry the first pass's gradient into the second pass. The outgoing weights have changed, so a training signal can now reach the hidden units. What persists is the equality between the two units. They see the same inputs, have the same slopes, and receive the same update, so they keep learning the same feature. Neural networks commonly initialize weights randomly to give different hidden units a chance to specialize.
+
+- code: DL-06.3
+  q: |
+    A unit gradient enters the top of the fifty-layer stack, and each layer multiplies it by $0.9$ on the way back. After all fifty multiplications, what percentage of the original gradient reaches the bottom? Enter the percentage to two decimal places.
+  answer: "0.52"
+  accept:
+    num: 0.52
+    tol: 0.005
+  explain: |
+    Start with the incoming gradient of one. One layer passes back $0.9$, two pass back $0.9\times0.9=0.81$, and three pass back $0.729$. Each layer acts on what reached it from the layer above. Continuing through all fifty gives $0.9^{50}\approx0.00515378$. Because the starting gradient was one, this number is also the fraction that survives. Multiply by one hundred to express it as a percentage, giving $0.515378\%$, or **0.52%**.
+
+    An answer of $90\%$ describes the fraction passed back by one layer. The bottom layer receives ninety percent of a signal that has already shrunk forty-nine times. The opposite effect happens with the video's factor of $1.1$. Fifty multiplications then produce about $117.39$ times the starting gradient. A small difference in each multiplier can mean orders of magnitude of difference by the time the signal reaches the bottom.
+
+    In this one-neuron stack, the multiplier is a weight times the activation's local slope. In a wider layer the local derivatives form a matrix called a Jacobian, so different directions can shrink or grow by different amounts. Engineers monitor gradient norms at several depths during training to see whether early layers are receiving enough signal to learn.
+
+- code: DL-08.2
+  q: |
+    During training, neuron 1 gives $93,99,101,107$ on four photos, and batch normalization gives the first photo a value of $-1.4$. The last photo is replaced by one that gives $99$, while the first photo still gives $93$. Using the population variance of the new batch, with $\epsilon=0$, scale $1$, and shift $0$, what unitless value will batch normalization now give the first photo at neuron 1? Round to two decimal places.
+  answer: "-1.67"
+  accept:
+    num: -1.67
+    tol: 0.005
+  explain: |
+    Put the four current readings for neuron one in a column. They are $93,99,101,99$, with mean $(93+99+101+99)/4=98$. Their distances from that mean, keeping the signs, are $-5,1,3,1$. Square those distances and average over all four photos to get the population variance $(25+1+9+1)/4=9$. Its square root is $3$, so the first photo is five units below the new mean in a batch with a standard deviation of three. Its normalized value is $(93-98)/3=-5/3\approx-1.67$.
+
+    The tempting answer is the old value, $-1.40$. The first photo has exactly the same pixels and still produces $93$ at this neuron. But its old reference values, a mean of $100$ and a standard deviation of $5$, belonged to the batch containing $107$. Training-time batch normalization puts each photo on a scale that its batch-mates help set.
+
+    Layer normalization on the same network takes its readings from a different place. The first photo's own row contains $93,81,109,97$, with mean $95$ and standard deviation $10$. Its first normalized value would stay at $(93-95)/10=-0.20$ through the swap. A Transformer uses layer normalization across a token's features, so that normalization step can be computed independently of the other examples in the batch.
+
+- code: DL-08.3
+  q: |
+    A gradient of $1$ arrives at the output of three scalar ResNet blocks in a row. Each block computes $y=x+F(x)$, and the residual branch has local slope $F'(x)=0.5$ in every block. What gradient reaches the input of the first block? Give the exact unitless decimal.
+  answer: "3.375"
+  accept:
+    num: 3.375
+    tol: 0
+  explain: |
+    Look at the last block first. A small increase in its input reaches the addition twice. The shortcut copies the entire increase, giving a slope of one. The residual branch contributes another half of the increase, giving a slope of $0.5$. Because the block adds its two outputs, its total slope is $1+0.5=1.5$. The incoming gradient of one therefore becomes $1.5$ at the last block's input. Going back through the middle block gives $2.25$, and going back through the first gives $3.375$.
+
+    You can check the result by tracing paths through the stack. One path takes all three shortcuts and contributes $1$. Three paths take exactly one residual branch and contribute $3(0.5)=1.5$ together. Three take two residual branches and contribute $3(0.5^2)=0.75$ together. The path through all three residual branches contributes $0.5^3=0.125$. The full sum is $1+1.5+0.75+0.125=3.375$.
+
+    The common answer $0.125$ counts only that last path, as if the shortcut wires had been removed. Even if a residual branch has a slope of zero, the identity shortcut still carries its gradient contribution across that block. This direct route lets the early layers of a deep ResNet receive a training signal even when individual residual branches contribute very little.
+
+- code: DL-09.1
+  q: |
+    The first four columns in the top three rows of the cat image are $\begin{pmatrix}0&1&0&0\\0&1&1&0\\0&1&1&1\end{pmatrix}$, and every row of the filter is $(-1,0,1)$. The top-left window scored $2$. Slide the filter one pixel right, keeping its orientation. What exact, unitless integer goes in the second cell of the feature map's top row, before ReLU?
+  answer: "-2"
+  accept:
+    num: -2
+    tol: 0
+  explain: |
+    Keep the same three image rows and take columns two through four. Reading across, the patch now contains $(1,0,0)$, $(1,1,0)$, and $(1,1,1)$. Lay the same filter row $(-1,0,1)$ over each. The middle pixel always gets weight zero, so the arithmetic in a row boils down to the right pixel minus the left pixel. The three rows contribute $0-1=-1$, $0-1=-1$, and $1-1=0$. Adding them gives $-2$, which belongs one cell to the right of the first score.
+
+    It is easy to predict another $+2$ because the weights are shared and the windows overlap. The weights do stay fixed, but they now sit over different pixels. The left column of the new patch contains three bright pixels, and the right contains only one. A negative response tells you which way the brightness changes across this part of the ear. A later ReLU would turn that response into zero, but the raw feature map still records its sign.
+
+    On the full eight-pixel-wide image there are $8-3+1=6$ horizontal placements without padding, each with its own output position. A convolutional image classifier learns one set of nine weights for this filter and can use it to detect the same local pattern anywhere it fits in the image.
+
+- code: DL-09.4
+  q: |
+    In the network for a $32\times32$ face photo, a filter, a pool, and a second filter have produced cells whose receptive fields are each $8$ original pixels wide. Neighboring cells have centers $2$ original pixels apart. For an interior cell of the next $2\times2$ max pool with stride $2$, how wide is its receptive field in the original photo? Give the exact side length in pixels.
+  answer: "10"
+  accept:
+    num: 10
+    tol: 0
+  explain: |
+    Pick the two neighboring cells across the top of the pooling window. The first can see a strip eight original pixels wide. The second sees an equally wide strip shifted two pixels to the right. If the first covers columns one through eight, the second covers columns three through ten. The pooled cell can respond to evidence anywhere in their union, which is ten pixels wide. The pair of cells below extends the view the same way vertically, giving a ten-by-ten receptive field.
+
+    An answer of sixteen pixels comes from putting two eight-pixel strips end to end. They actually overlap in six columns. Only two columns are new, so the width grows by two. Max pooling returns just the largest of four responses on a particular photo, but any one of those responses could become the largest if the input changed. That is why all four patches count toward the receptive field.
+
+    The pooling stride also means neighboring *outputs* of this pool are now four original pixels apart. A later three-by-three filter would widen the view to $10+2(4)=18$ pixels. In a face classifier, this growing view lets later filters combine nearby strokes into corners and then draw on several corners and curves to recognize a feature such as an eye.
