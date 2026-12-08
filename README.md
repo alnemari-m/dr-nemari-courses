@@ -4,7 +4,7 @@ Dr. Mohammed Alnemari teaches 28 university-style courses in English, from digit
 His academic work focuses on computer engineering and edge AI, including TinyML.\
 Each course comprises 30 hours of instruction in 20 × 90-minute lectures, free on YouTube.
 
-[Watch the Dr. Nemari channel on YouTube](https://www.youtube.com/@mohammedalnemari7225)
+[Watch Engineering with Dr. Nemari on YouTube](https://www.youtube.com/@DrNemari)
 
 ## Suggested learning path
 

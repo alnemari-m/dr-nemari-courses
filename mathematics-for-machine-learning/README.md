@@ -4,7 +4,7 @@ For students preparing to read machine learning derivations, this course connect
 
 20 lectures × 90 minutes · 30 hours · English · Track: Foundations
 
-Taught by [Dr. Mohammed Alnemari](https://www.youtube.com/@mohammedalnemari7225).
+Taught by [Dr. Mohammed Alnemari](https://www.youtube.com/@DrNemari).
 
 ## Prerequisites
 
@@ -59,4 +59,4 @@ Videos are published on the channel as each lecture is released.
 
 ---
 
-Part of Engineering with Dr. Nemari · YouTube: @mohammedalnemari7225 · nawahmedia.com/channels/dr-nemari/
+Part of Engineering with Dr. Nemari · YouTube: @DrNemari · nawahmedia.com/channels/dr-nemari/
