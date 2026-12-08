@@ -9,78 +9,208 @@ idea: Subtracting equal-width operands yields a zero result exactly when their b
 youtube: ''
 prev: DLD-10.2
 next: DLD-10.4
-tries:
-- code: Question 1 of 5
-  q: 'A parcel reader subtracts a four-bit reference from a four-bit tag and uses the zero flag to detect a match. For three test pairs (tag, reference), $(0,8)$, $(5,5)$ and $(9,1)$ in decimal, a probe shows $000$ on the lowest three result wires every time. For how many pairs should the four-bit zero flag be 1?
+lab:
+- type: guess
+  prompt: |
+    A four-bit parcel reader subtracts a reference from a tag. The probe on the **lowest three** result
+    wires reads $000$. The fourth probe lead is still in your hand. Can you tell whether the tag matches?
+  options:
+  - |
+    Yes. Three zero wires already prove a match.
+  - |
+    Only if I also know the final carry.
+  - |
+    I need to probe the fourth result wire.
+  reveal: |
+    Try two tags against a reference of one. A tag of one gives a difference of zero, so the four wires
+    show $0000$. A tag of nine gives a difference of eight and the wires show $1000$. The three attached
+    leads read exactly the same in both experiments. The spare lead distinguishes them immediately. Only
+    the first tag matches the reference.
 
-    '
-  answer: '1'
-  accept:
-    num: 1
-  explain: 'The probe is missing the result wire with weight eight. Work out all four bits for each pair before deciding whether the flag is set. For the first parcel, $0-8$ gives negative eight. Its four-bit result is $1000$, which agrees with the three low zeros on the probe. The remaining high bit keeps the zero flag low.
+    Checking final carry also leaves these two tags tied. In four bits the inverse of one is fourteen. The
+    adder that performs subtraction forms one plus fourteen plus one on the first trial and nine plus
+    fourteen plus one on the second. Both totals reach sixteen and raise carry. Only the first leaves all
+    four result wires low. The zero flag joins all four result wires with OR and inverts that signal, so
+    one high anywhere in the word rules out a match.
+- type: choice
+  prompt: |
+    A lock subtracts its five-bit key $11111$ from each trial code. Pick the trial on which you expect the
+    zero flag to light.
+  options:
+  - |
+    Trial 1 with code $01111$.
+  - |
+    Trial 2 with code $11110$.
+  - |
+    Trial 3 with code $11111$.
+  - |
+    Trial 4 with code $10000$.
+  correct: 2
+  explain: |
+    Read the lock as an equality tester. For the first trial the leftmost bit differs from the key, so
+    subtracting the key cannot leave a zero word. In the second trial the lowest bit differs and the same
+    reasoning applies. The third code agrees with the key at every position. Subtracting it leaves five
+    zero bits and raises the flag. The fourth code has four low zeros where the key has ones, so the flag
+    drops again.
 
-
-    The second subtraction is $5-5=0$, so its four result wires read $0000$ and the flag goes high. The last subtraction is $9-1=8$. This gives $1000$ again and leaves the flag low. Only the middle pair raises the flag, for a count of **1**. Answering 3 treats the three wires on the probe as if they showed the whole result.
-
-
-    There is a quick check that uses the original tags. A four-bit subtraction keeps the remainder after wrapping in steps of sixteen. To leave zero, the difference must be zero or another multiple of sixteen. Two unsigned four-bit values can differ by at most fifteen, so equal inputs are the only way to leave four zeros. Only the two fives match here. In a parcel reader, the ALU can supply an equality signal by checking every wire of the subtraction result for zero.
-
-    '
-- code: Question 2 of 5
-  q: 'A lock subtracts its five-bit key code $11111$ from each trial code. Trials 1 through 4 supply $01111$, $11110$, $11111$, $10000$, respectively. Which trial raises the zero flag? Enter the decimal trial number.
-
-    '
-  answer: '3'
-  accept:
-    num: 3
-  explain: 'Read the lock as an equality tester. For the first trial the leftmost bit differs from the key, so subtracting the key cannot leave a zero word. In the second trial the lowest bit differs and the same reasoning applies. The third code agrees with the key at every position. Subtracting it leaves five zero bits and raises the flag. The fourth code has four low zeros where the key has ones, so the flag drops again.
-
-
-    You can verify trial **3** by translating the codes into unsigned numbers. The trial values are fifteen, thirty, thirty-one and sixteen, while the key is thirty-one. Only the third subtraction gives zero. In particular, trial two leaves a difference of negative one, represented by $11111$ at this width. Seeing the key pattern again on the result wires might look promising, but the flag circuit tests the result against an all-zero word.
-
-    '
-- code: Question 3 of 5
-  q: 'One device describes its five-bit tag as unsigned decimal $29$. Another describes its five-bit tag as signed two''s complement $-3$. The tags go directly to the inputs of a five-bit subtractor. What is its zero flag? Enter exactly one bit.
-
-    '
-  answer: '1'
-  accept:
-    text:
+    You can verify trial **3** by translating the codes into unsigned numbers. The trial values are
+    fifteen, thirty, thirty-one and sixteen, while the key is thirty-one. Only the third subtraction gives
+    zero. In particular, trial two leaves a difference of negative one, represented by $11111$ at this
+    width. Seeing the key pattern again on the result wires might look promising, but the flag circuit
+    tests the result against an all-zero word.
+- type: grid
+  prompt: |
+    The parcel reader subtracts reference from tag in four bits. The detector shown takes the top result
+    bit and the OR of the three low bits (**AnyLow**). For each parcel, restore the missing top probe
+    reading and set the zero flag. Count the flags you raise.
+  circuit:
+    inputs:
+    - Top
+    - AnyLow
+    gates:
+    - id: any
+      type: OR
+      in:
+      - Top
+      - AnyLow
+    - id: z
+      type: NOT
+      in:
+      - any
+    outputs:
+      Z: z
+  head:
+  - Tag (decimal)
+  - Reference (decimal)
+  - Low three bits
+  - Top bit
+  - Z
+  rows:
+  - - '0'
+    - '8'
+    - '000'
+    - '?'
+    - '?'
+  - - '5'
+    - '5'
+    - '000'
+    - '?'
+    - '?'
+  - - '9'
     - '1'
-    - '0b1'
-    - 0B1
-  explain: 'Write the unsigned tag using five place weights. Twenty-nine uses sixteen, eight, four and one, giving $11101$. For the signed tag, start with positive three, $00011$. Flipping all five bits and adding one gives $11101$ again. The two devices put exactly the same levels on their five wires. Subtracting those two words clears every result bit, so the zero flag is $1$.
+    - '000'
+    - '?'
+    - '?'
+  values: '01'
+  answer: '100110'
+  explain: |
+    The probe is missing the result wire with weight eight. Work out all four bits for each pair before
+    deciding whether the flag is set. For the first parcel, $0-8$ gives negative eight. Its four-bit
+    result is $1000$, which agrees with the three low zeros on the probe. The remaining high bit keeps the
+    zero flag low.
 
+    The second subtraction is $5-5=0$, so its four result wires read $0000$ and the flag goes high. The
+    last subtraction is $9-1=8$. This gives $1000$ again and leaves the flag low. Only the middle pair
+    raises the flag, for a count of **1**. Answering 3 treats the three wires on the probe as if they
+    showed the whole result.
 
-    You can also check the signed label directly on the unsigned device''s pattern. Treat the high bit as weight negative sixteen and add eight, four and one for the other set bits. The signed value comes to negative three. Predicting a low flag because twenty-nine and negative three are different integers would assume that the subtractor sees the printed labels. It receives just the two fixed-width words, and an equality test on those words uses every bit exactly as supplied.
+    There is a quick check that uses the original tags. A four-bit subtraction keeps the remainder after
+    wrapping in steps of sixteen. To leave zero, the difference must be zero or another multiple of
+    sixteen. Two unsigned four-bit values can differ by at most fifteen, so equal inputs are the only way
+    to leave four zeros. Only the two fives match here. In a parcel reader, the ALU can supply an equality
+    signal by checking every wire of the subtraction result for zero.
+- type: grid
+  prompt: |
+    One device labels its five-bit tag unsigned $29$. Another labels its tag signed $-3$ in two's
+    complement. Set the five physical wires for each label. In the last cell set the flag for subtracting
+    one tag from the other.
+  head:
+  - Device label
+  - Bit 4
+  - Bit 3
+  - Bit 2
+  - Bit 1
+  - Bit 0
+  - Z for the pair
+  rows:
+  - - Unsigned 29
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - —
+  - - Signed −3
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+  values: '01'
+  answer: '11101111011'
+  explain: |
+    Write the unsigned tag using five place weights. Twenty-nine uses sixteen, eight, four and one, giving
+    $11101$. For the signed tag, start with positive three, $00011$. Flipping all five bits and adding one
+    gives $11101$ again. The two devices put exactly the same levels on their five wires. Subtracting
+    those two words clears every result bit, so the zero flag is $1$.
 
-    '
-- code: Question 4 of 5
-  q: 'An eight-bit subtractor feeds a zero detector built only from two-input OR gates followed by one inverter. Combine the eight result wires into one OR output before the inverter. What is the minimum number of two-input OR gates required? Enter a decimal gate count, excluding the inverter.
-
-    '
+    You can also check the signed label directly on the unsigned device's pattern. Treat the high bit as
+    weight negative sixteen and add eight, four and one for the other set bits. The signed value comes to
+    negative three. Predicting a low flag because twenty-nine and negative three are different integers
+    would assume that the subtractor sees the printed labels. It receives just the two fixed-width words,
+    and an equality test on those words uses every bit exactly as supplied.
+- type: input
+  prompt: |
+    Build the detector for an eight-bit difference word. Combine all eight result wires using only
+    two-input OR gates, then invert the final signal once. What is the minimum number of **OR gates**?
+    Exclude the inverter.
   answer: '7'
   accept:
     num: 7
-  explain: 'Pair the eight result wires and OR each pair. That uses four gates and leaves four signals, each telling you whether either of its original wires is high. Combine those signals in pairs with two more OR gates. The remaining two signals now cover four result bits each. One final OR combines them into the signal that says at least one of the eight bits is high. This construction uses $4+2+1=7$ OR gates.
+  explain: |
+    Pair the eight result wires and OR each pair. That uses four gates and leaves four signals, each
+    telling you whether either of its original wires is high. Combine those signals in pairs with two more
+    OR gates. The remaining two signals now cover four result bits each. One final OR combines them into
+    the signal that says at least one of the eight bits is high. This construction uses $4+2+1=7$ OR
+    gates.
 
-
-    To see why that is the minimum, start with eight separate signals to combine. A two-input gate can reduce the number of separate groups by at most one. Going from eight groups to one takes at least seven such combinations. The inverter then raises the zero flag when the combined signal is low. Including it gives eight physical gates in the complete detector, but the requested count includes only the **7** OR gates.
-
-    '
-- code: Question 5 of 5
-  q: 'A four-bit equality tester holds $A=0110$ and tries every four-bit $B$ once. It computes $A+\overline{B}+1$ but mistakenly reports a match whenever the final carry is high. How many trials report a match for unequal words? Enter a decimal trial count.
-
-    '
+    To see why that is the minimum, start with eight separate signals to combine. A two-input gate can
+    reduce the number of separate groups by at most one. Going from eight groups to one takes at least
+    seven such combinations. The inverter then raises the zero flag when the combined signal is low.
+    Including it gives eight physical gates in the complete detector, but the requested count includes
+    only the **7** OR gates.
+- type: input
+  prompt: |
+    A faulty equality tester raises “match” whenever $A+\overline{B}+1$ has a final carry. Hold the
+    four-bit word $A=0110$ and try each four-bit $B$ once. How many **unequal** trials does it report as
+    matches?
   answer: '6'
   accept:
     num: 6
-  explain: 'Read the inputs as unsigned so you can track the carry at the boundary of the four-bit word. The inverse of a four-bit value $B$ has value $15-B$. The adder''s full total is therefore $6+(15-B)+1=22-B$. A final carry appears when this total reaches sixteen or more. That happens for the seven values of $B$ from zero through six inclusive.
+  explain: |
+    Read the inputs as unsigned so you can track the carry at the boundary of the four-bit word. The
+    inverse of a four-bit value $B$ has value $15-B$. The adder's full total is therefore
+    $6+(15-B)+1=22-B$. A final carry appears when this total reaches sixteen or more. That happens for the
+    seven values of $B$ from zero through six inclusive.
 
-
-    Now separate actual matches from false ones. For $B=6$ the full total is sixteen, the stored difference is zero and the reported match happens to be correct. For $B=0$ through $5$ the result wires hold six down to one. All six differences are nonzero even though the carry is high. The number of false matches is **6**. An answer of seven counts every raised carry, including the successful equality test. For $B$ above six there is no carry and the faulty tester reports no match.
-
-    '
+    Now separate actual matches from false ones. For $B=6$ the full total is sixteen, the stored
+    difference is zero and the reported match happens to be correct. For $B=0$ through $5$ the result
+    wires hold six down to one. All six differences are nonzero even though the carry is high. The number
+    of false matches is **6**. An answer of seven counts every raised carry, including the successful
+    equality test. For $B$ above six there is no carry and the faulty tester reports no match.
+- type: explain
+  prompt: |
+    A technician wants to move the lock's match lead from the zero flag to final carry. Pick two trials,
+    one equal and one unequal, to show what would go wrong. Explain why checking every difference bit
+    works even when the subtraction wraps.
+  rubric:
+  - |
+    I worked two same-width examples with equal carry readings and different match decisions.
+  - |
+    I described how OR followed by inversion checks every stored result bit.
+  - |
+    I used the word width to explain why two distinct codes cannot differ by a whole wrap.
 ---
 
 If an ALU already has a subtractor, how can you use it to tell whether two codes match? Put one code on each operand input, select subtraction and look at the whole result word. Subtracting a value from itself clears every result bit. A circuit that recognizes this one pattern can report equality on a single wire.
