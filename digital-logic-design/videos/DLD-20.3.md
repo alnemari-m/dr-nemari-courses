@@ -1,28 +1,28 @@
 ---
-title: Tracing two overlapping matches
-part: true
-code: DLD-20.3
-course: Digital Logic Design
-lecture: 20
-lecture_title: A sequence detector
-idea: In a Mealy detector, sampling 10101 produces a match on the third and fifth samples because the occurrences share a one.
-youtube: ''
-prev: DLD-20.2
-next: DLD-20.4
-lab:
-- type: guess
-  prompt: |
+'title': 'Tracing two overlapping matches'
+'part': true
+'code': 'DLD-20.3'
+'course': 'Digital Logic Design'
+'lecture': 20
+'lecture_title': 'A sequence detector'
+'idea': 'In a Mealy detector, sampling 10101 produces a match on the third and fifth samples because the occurrences share a one.'
+'youtube': ''
+'prev': 'DLD-20.2'
+'next': 'DLD-20.4'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A logic analyzer records one column per rising edge. The input columns read `10101`, earliest
     on the left. An overlapping Mealy detector starts empty and reports a hit on the sample that
     completes `101`. Predict the five match bits before filling a trace.
-  options:
+  'options':
   - |
     `00100`
   - |
     `00010`
   - |
     `00101`
-  reveal: |
+  'reveal': |
     Hold a three-column window over the start of the input. It takes until column 3 for the window
     to contain a complete marker, so write the first one in column 3. Slide the window one place to
     the right. Columns 2 through 4 read `010` and produce zero. Slide once more. Columns 3 through
@@ -33,24 +33,24 @@ lab:
     sample 3 and the zero from sample 4. The one arriving now supplies the missing bit. Delaying
     the report by a column would move a Mealy result away from the input that produced it. Ending
     the search at the first hit would lose the start in column 3 that the second window uses.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A trace begins with the detector already in Ten, remembering `10`. The next two samples are
     both one. Fill the sampled match bits, starting with the first visible edge.
-  head:
-  - Visible edge
-  - Input
-  - Match
-  rows:
+  'head':
+  - 'Visible edge'
+  - 'Input'
+  - 'Match'
+  'rows':
   - - '1'
     - '1'
     - '?'
   - - '2'
     - '1'
     - '?'
-  values: '01'
-  answer: '10'
-  explain: |
+  'values': '01'
+  'answer': '10'
+  'explain': |
     Carry the stated prefix into the first visible column. The stored `10` and the incoming one
     together form `101`, so the match bit in that column is one. The detector keeps the completing
     one as a possible new start. When the next one arrives, the two latest bits are now `11`. The
@@ -61,15 +61,15 @@ lab:
     suffix and the two new bits give `1011`. Its windows ending on the observed samples are `101`
     and `011`. An answer of `00` treats the start of the visible trace as a reset. Hiding the
     earlier columns from view does not erase the prefix that the circuit already holds.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A receiver starts with an empty `101` detector and reads `010101` left to right, one bit on
     each rising edge. The first edge is at 5 ns and the clock period is 10 ns. At what time does an
     edge sample the second match? Give a whole number of nanoseconds.
-  answer: '55'
-  accept:
-    num: 55
-  explain: |
+  'answer': '55'
+  'accept':
+    'num': 55
+  'explain': |
     Number the six sampled bits from one. Sample 1 is zero. Samples 2, 3 and 4 contain the first
     `101`, so the first match occurs on sample 4. Its final one starts a new attempt. Sample 5
     supplies the middle zero and sample 6 supplies the completing one. The edge for sample 6 is
@@ -79,16 +79,16 @@ lab:
     35, 45 and 55 ns. The first marker spans the edges from 15 to 35 ns and the second spans those
     from 35 to 55 ns. An answer of 65 ns counts six full periods after the initial edge. The
     receiver has already sampled the first of its six bits at the initial 5 ns mark.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A test jack feeds `01010` and then `110101` to an overlapping Mealy detector for `101`, one bit
     per rising edge, left to right with no gap. The detector starts with no bits matched, and a
     counter starting at zero adds one on each sample that completes the marker. What decimal value
     does the counter hold after all eleven samples?
-  answer: '4'
-  accept:
-    num: 4
-  explain: |
+  'answer': '4'
+  'accept':
+    'num': 4
+  'explain': |
     Join the two printed groups to make `01010110101` and number the bits from 1 through 11. The
     leading zero cannot start a marker. The one at sample 2 starts a match, sample 3 supplies the
     zero, and sample 4 completes `101`. Count one hit and keep the final one as a possible
@@ -105,17 +105,17 @@ lab:
     Crossing out the last one loses the matches starting at 4 and 9. A hardware event counter
     driven by the detector's match output can count each completion even when two events share a
     sampled bit.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A detector starts empty. The analyzer records input `10110101` and reports match bits
     `00100110`. Fill the expected match column for an overlapping `101` detector. Compare the
     columns from the top to locate the first bad report.
-  head:
-  - Sample
-  - Input
-  - Reported
-  - Expected
-  rows:
+  'head':
+  - 'Sample'
+  - 'Input'
+  - 'Reported'
+  - 'Expected'
+  'rows':
   - - '1'
     - '1'
     - '0'
@@ -148,9 +148,9 @@ lab:
     - '1'
     - '0'
     - '?'
-  values: '01'
-  answer: '00100101'
-  explain: |
+  'values': '01'
+  'answer': '00100101'
+  'explain': |
     Check the report from left to right so a later error cannot hide the first one. The first two
     samples have too little history to finish a marker. Sample 3 completes `101`, matching the
     first reported high. Sample 4 is another one following the completed marker, so it starts a new
@@ -161,16 +161,16 @@ lab:
     position is impossible. For a full check, the markers end at 3, 6 and 8, giving the expected
     row `00100101`. An answer of eight catches the missing high at the very end. It overlooks the
     extra high one sample earlier, on the zero that only prepares the final match.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A trace from reset has lost two input readings. The match row is reliable. Restore the two
     blank input cells so every match bit agrees with an overlapping `101` detector that signals on
     the completing edge.
-  head:
-  - Sample
-  - Input
-  - Match
-  rows:
+  'head':
+  - 'Sample'
+  - 'Input'
+  - 'Match'
+  'rows':
   - - '1'
     - '1'
     - '0'
@@ -192,9 +192,9 @@ lab:
   - - '7'
     - '1'
     - '1'
-  values: '01'
-  answer: '11'
-  explain: |
+  'values': '01'
+  'answer': '11'
+  'explain': |
     Start with the high match bit at sample 3. The first two visible input bits are `10`, and only
     a one can complete the marker. That fixes the first missing bit at one. Now inspect sample 5,
     where the visible input is also one. If sample 4 were zero, samples 3 through 5 would be `101`.
@@ -205,11 +205,11 @@ lab:
     each finish a marker. The three windows ending between those hits are `011`, `111` and `110`,
     which all give zero. Trying `10` in the gap preserves the two reported hits but inserts an
     extra one between them. Low entries in a match trace constrain the missing data as well.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     Walk a partner through `10101` from reset with one sample per edge. Explain how to place the
     two highs on the match trace and what the trace tells you about the signal between edges.
-  rubric:
+  'rubric':
   - |
     I paired each completing input with the prefix held before its edge.
   - |

@@ -1,28 +1,28 @@
 ---
-title: Dividing with a clock enable
-part: true
-code: DLD-16.3
-course: Digital Logic Design
-lecture: 16
-lecture_title: Counters and dividers
-idea: A modulo-N counter advancing every clock can enable a downstream register once every N clocks at terminal count.
-youtube: ''
-prev: DLD-16.2
-next: DLD-16.4
-lab:
-- type: guess
-  prompt: |
+'title': 'Dividing with a clock enable'
+'part': true
+'code': 'DLD-16.3'
+'course': 'Digital Logic Design'
+'lecture': 16
+'lecture_title': 'Counters and dividers'
+'idea': 'A modulo-N counter advancing every clock can enable a downstream register once every N clocks at terminal count.'
+'youtube': ''
+'prev': 'DLD-16.2'
+'next': 'DLD-16.4'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A display reads 4. It shares a rising-edge clock with a counter cycling through 0, 1, 2. The display
     loads only when the counter shows 2. One edge takes the counter from 1 to 2 with data 3. The following
     edge takes it from 2 to 0 with data 7. What will the display show after each edge?
-  options:
+  'options':
   - |
     3, then 3
   - |
     4, then 7
   - |
     3, then 7
-  reveal: |
+  'reveal': |
     Look at the count just to the left of the first edge. It is one, so the display's load enable is low
     when the clock rises. The display keeps four even though three is available on its data pins. After
     this edge the counter holds two, the terminal value. That raises the enable in time for the following
@@ -33,15 +33,15 @@ lab:
     at two before another enabled load. This makes the display update once every three clock periods.
     Predicting that it captures three on the first edge uses the count that appears after that edge. A
     register makes its decision using the signals already present when its clock rises.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     Place the cursor at an enabled load at time 0. A free-running modulo-five counter wraps on that edge
     and its terminal level enables a recorder on the shared clock. Each period lasts 8 ns. Mark the
     recorder's next five clock edges with 1 for a load and 0 for a hold. Read the time of the next load.
-  head:
-  - Time (ns)
-  - Recorder loads?
-  rows:
+  'head':
+  - 'Time (ns)'
+  - 'Recorder loads?'
+  'rows':
   - - '8'
     - '?'
   - - '16'
@@ -52,9 +52,9 @@ lab:
     - '?'
   - - '40'
     - '?'
-  values: '01'
-  answer: '00001'
-  explain: |
+  'values': '01'
+  'answer': '00001'
+  'explain': |
     Pick an edge that loads the recorder. Just before that edge the counter holds four, so the terminal
     decoder enables the load. That same edge returns the counter to zero. The counts just before the next
     four edges are zero, one, two and three. The fifth edge after the chosen load sees four again and loads
@@ -64,15 +64,15 @@ lab:
     8, 16, 24, 32 and 40 ns. At 32 ns the counter reaches four, making enable available for the capture at
     40 ns. An answer of 32 ns counts the four intervening edges that do no loading. The interval between
     loads includes one more period from the last of those edges to the next capture.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     Set the four switches on a terminal decoder so a distance display will load every 48 ns. Its zero-based
     counter takes one step every 4 ns and wraps on the enabled display load. Set the binary code of the
     *last stored count*, highest weight first.
-  width: 4
-  answer: '1011'
-  show: unsigned
-  explain: |
+  'width': 4
+  'answer': '1011'
+  'show': 'unsigned'
+  'explain': |
     Divide the required interval by the source period. There are $48/4=12$ clock periods between successive
     loads. Since the counter takes one step per period, it needs twelve states in each trip around its
     cycle. Label the first state zero and count out twelve labels. The last label is eleven, so the decoder
@@ -83,15 +83,15 @@ lab:
     count. Twelve periods have elapsed since the previous load, as required. Answering twelve would give
     the decoder one extra state to wait for. A zero-based counter with twelve as its last value visits
     thirteen states and spaces the loads by $13\times4=52$ ns.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A scrolling sign loads a new column on a rising edge whenever its modulo-six counter holds 5
     immediately before that edge. The counter increments on every rising edge and holds 2 just before edge
     1. On which numbered edge does the sign load its third new column?
-  answer: '16'
-  accept:
-    num: 16
-  explain: |
+  'answer': '16'
+  'accept':
+    'num': 16
+  'explain': |
     Give each edge a column on paper and write the count that is available just before it. Edges 1, 2 and 3
     see the values 2, 3 and 4. Edge 3 advances the stored count to 5, so the enable is high going into edge
     4. Edge 4 is the first time the sign loads a column. That same edge takes the counter back to zero.
@@ -105,16 +105,16 @@ lab:
     sample together, so a value produced by the counter becomes available to the sign for the following
     edge. A display can use this enable to move its image once every six clocks while all its registers
     share the same clock wire.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A modulo-eight counter advances every $5\,\text{ns}$. Its decoder drives a high enable exactly while
     the stored count is 7. Treat transitions as instantaneous. Measure from just after a wrap to just after
     the third following wrap. For how many whole nanoseconds in total is the enable high during this
     interval?
-  answer: '15'
-  accept:
-    num: 15
-  explain: |
+  'answer': '15'
+  'accept':
+    'num': 15
+  'explain': |
     Start at zero just after the first wrap. In the next full cycle the counter spends one clock period at
     each value from zero through seven. Only the period at seven makes the decoder high. It begins on the
     edge that enters seven and ends on the edge that takes seven back to zero. That contributes five
@@ -125,31 +125,31 @@ lab:
     is high for one of every eight equal count intervals, and one eighth of 120 ns is 15 ns. An answer of
     60 ns treats the enable as a square wave with equal high and low times. Its high duration comes from
     the single decoded state in each eight-state cycle.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A modulo-four counter holds 2 before edge 1. On every rising edge it advances, and a sampler records
     the data bit only if the count just before that edge is terminal. The trace is folded into rows. Read
     the data left to right, one bit per edge. Fill the single bit the sampler kept from each row.
-  head:
-  - Edges in time order
-  - Data at those edges
-  - Recorded bit
-  rows:
-  - - 1–4
+  'head':
+  - 'Edges in time order'
+  - 'Data at those edges'
+  - 'Recorded bit'
+  'rows':
+  - - '1–4'
     - '1100'
     - '?'
-  - - 5–8
+  - - '5–8'
     - '1001'
     - '?'
-  - - 9–12
+  - - '9–12'
     - '1100'
     - '?'
-  - - 13–14
+  - - '13–14'
     - '10'
     - '?'
-  values: '01'
-  answer: '1010'
-  explain: |
+  'values': '01'
+  'answer': '1010'
+  'explain': |
     The counts just before the first four edges are two, three, zero and one. Three enables the sampler, so
     the first data capture belongs to edge two. The same sequence repeats every four edges. Continuing the
     list gives capture edges two, six, ten and fourteen. Look up the data only at those edges. It is high
@@ -160,12 +160,12 @@ lab:
     it still includes its capture. An answer of `1111` would come from reading the data on edges one, five,
     nine and thirteen. Those are the edges that put three into the counter. The sampler uses the enable
     produced by that three on the following edge.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A teammate put the display's capture marker on the edge that first *produces* terminal count. Use the
     display that cycles with counts 0, 1 and 2 to place the marker correctly. Then explain how to predict
     the time of the next capture.
-  rubric:
+  'rubric':
   - |
     I gave the counts immediately before and after the edge that enters 2.
   - |

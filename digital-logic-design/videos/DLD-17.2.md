@@ -1,29 +1,29 @@
 ---
-title: Reading a Moore output
-part: true
-code: DLD-17.2
-course: Digital Logic Design
-lecture: 17
-lecture_title: Finite-state models
-idea: A Moore state diagram labels each state with its output because the current state alone determines that output.
-youtube: ''
-prev: DLD-17.1
-next: DLD-17.3
-lab:
-- type: guess
-  prompt: |
+'title': 'Reading a Moore output'
+'part': true
+'code': 'DLD-17.2'
+'course': 'Digital Logic Design'
+'lecture': 17
+'lecture_title': 'Finite-state models'
+'idea': 'A Moore state diagram labels each state with its output because the current state alone determines that output.'
+'youtube': ''
+'prev': 'DLD-17.1'
+'next': 'DLD-17.3'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A label printer is in `Turn/10`. The two command bits drive the motor and print head, in
     that order. An index sensor rises halfway between clock edges and selects the arrow to
     `Print/01`. The state register changes only on rising edges. What will the two probes show
     just before the next edge?
-  options:
+  'options':
   - |
     `01` because the sensor has selected Print.
   - |
     `10` because the register still holds Turn.
   - |
     `11` because the head can start while the motor finishes turning.
-  reveal: |
+  'reveal': |
     Freeze the clock as the index sensor rises and put a finger on the circle the register
     occupies. It is Turn. Read the two digits beside that name. They put one on the motor wire
     and zero on the head wire, so the probes still show `10`. Holding the clock there gives the
@@ -34,15 +34,15 @@ lab:
     Predicting that word as soon as the sensor rises starts the head half a cycle early. A
     Moore controller assigns a whole output word to each state, so you can read both wires even
     with the input trace covered once you know the occupied circle.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     A bag sealer is in `Hold/10`. On its diagram the command bits are clamp then heater, with
     one meaning on. Your bench switches are labeled in the opposite order, **heater on the
     left, clamp on the right**. Set them to reproduce the sealer's command.
-  width: 2
-  answer: '01'
-  show: none
-  explain: |
+  'width': 2
+  'answer': '01'
+  'show': 'none'
+  'explain': |
     Read the word on the diagram before touching the bench. Its first digit is one and belongs
     to the clamp. Its second digit is zero and belongs to the heater. Holding the sealer in
     this state therefore calls for the clamp alone. On the bench the heater owns the left
@@ -54,17 +54,17 @@ lab:
     Simply copying the printed digits from left to right onto the switches would energize the
     heater while leaving the clamp open. Naming each actuator before setting its switch keeps
     the same command meaningful across two different connector layouts.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A cabinet's Moore fan controller commands one fan on in Quiet, two in Cool and three in
     Boost. It starts in Quiet, where a warm reading at a rising edge takes it to Cool. That
     edge samples warm, then halfway to the next edge the reading changes to hot, which will
     take Cool to Boost when sampled. Once the hot reading has settled and before the next edge,
     how many fans does the controller command on?
-  answer: '2'
-  accept:
-    num: 2
-  explain: |
+  'answer': '2'
+  'accept':
+    'num': 2
+  'explain': |
     Place a pencil on Quiet to represent the state stored before the first edge. When that edge
     samples warm, follow the warm arrow once and put the pencil on Cool. The output attached to
     Cool commands two fans on. Now move along the time axis to the instant the sensor changes
@@ -81,33 +81,33 @@ lab:
     Three fans will be called for once an edge actually places the controller in Boost. A
     cabinet fan controller can use this arrangement to keep a command steady through sensor
     changes between clock edges.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A copier marks its busy lamp `Ready/0`, `Read/1`, `Write/1` and `Done/0`. Probe once at
     startup and once after each rising edge settles. Fill the lamp trace from top to bottom.
-  head:
-  - Observation
-  - Stored state
-  - Busy
-  rows:
-  - - Startup
-    - Ready
+  'head':
+  - 'Observation'
+  - 'Stored state'
+  - 'Busy'
+  'rows':
+  - - 'Startup'
+    - 'Ready'
     - '?'
-  - - Edge 1
-    - Read
+  - - 'Edge 1'
+    - 'Read'
     - '?'
-  - - Edge 2
-    - Write
+  - - 'Edge 2'
+    - 'Write'
     - '?'
-  - - Edge 3
-    - Write
+  - - 'Edge 3'
+    - 'Write'
     - '?'
-  - - Edge 4
-    - Done
+  - - 'Edge 4'
+    - 'Done'
     - '?'
-  values: '01'
-  answer: '01110'
-  explain: |
+  'values': '01'
+  'answer': '01110'
+  'explain': |
     Make space for five readings and put Ready above the first space. Its label fills that
     space with zero. At the first edge the copier enters Read, which supplies a one. The second
     edge changes the state to Write. Look up Write separately even though its lamp also reads
@@ -119,41 +119,41 @@ lab:
     The change from Read to Write leaves it lit throughout. An answer of `01100` turns the lamp
     off on the repeated visit to Write. The lamp indicates occupancy of a busy state on every
     reading, including a second reading in the same state.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A scanner labels its cover release `Park/1` and `Sweep/0`. A technician logged four settled
     readings below. Reconstruct the release bit in the last column. Compare it with the logged
     value to find the faulty row.
-  head:
-  - Row
-  - State
-  - Request
-  - Logged
-  - Your release
-  rows:
+  'head':
+  - 'Row'
+  - 'State'
+  - 'Request'
+  - 'Logged'
+  - 'Your release'
+  'rows':
   - - '1'
-    - Park
+    - 'Park'
     - '0'
     - '1'
     - '?'
   - - '2'
-    - Sweep
+    - 'Sweep'
     - '1'
     - '0'
     - '?'
   - - '3'
-    - Park
+    - 'Park'
     - '1'
     - '0'
     - '?'
   - - '4'
-    - Sweep
+    - 'Sweep'
     - '0'
     - '0'
     - '?'
-  values: '01'
-  answer: '1010'
-  explain: |
+  'values': '01'
+  'answer': '1010'
+  'explain': |
     Cover the request column while you reconstruct the release column. In row 1 the register
     holds Park, so the cover can be released and the recorded one agrees. Row 2 names Sweep,
     whose release bit is zero. Row 3 again names Park, so its release entry should be one. Row
@@ -165,17 +165,17 @@ lab:
     which claim is wrong. It is tempting to accept row 3 on the grounds that a request might
     start a sweep. Even if it does select that next move, the row explicitly records Park as
     the stored state at the observation time.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A camera's Moore shutter is open in Expose and Hold, closed in Dark. Dark goes to Expose on
     1 and stays on 0. Expose always goes to Hold. Hold goes to Dark on 0 and stays on 1.
     Starting in Dark, rising edges at 6, 12, 18, 24 and 30 ns sample `11001` from left to
     right. Assume zero delay. During the observation from 9 to 34 ns, for how many whole
     nanoseconds is the shutter open? Enter a decimal duration in ns.
-  answer: '13'
-  accept:
-    num: 13
-  explain: |
+  'answer': '13'
+  'accept':
+    'num': 13
+  'explain': |
     The one at 6 ns moves the camera into Expose and opens the shutter. At 12 ns the state
     changes to Hold. Both labels call for an open shutter, so this edge lies inside one
     continuous exposure. The zero at 18 ns takes Hold to Dark and closes the shutter. The next
@@ -187,12 +187,12 @@ lab:
     ns. As a check, the full observation lasts 25 ns and the only closed stretch inside it
     lasts 12 ns. An answer of 16 includes the three nanoseconds from 6 to 9 when the shutter
     was already open but the observation had yet to begin.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     The copier's busy lamp stays lit as its register moves from Read to Write. A technician
     suspects the register never moved. Explain what the lamp can tell them, and use the
     printer's index sensor to explain when to take a second reading.
-  rubric:
+  'rubric':
   - |
     I read the busy bit from each occupied copier state and explained how a state change can
     leave the lamp steady.

@@ -1,27 +1,27 @@
 ---
-title: Testing equality with the zero flag
-part: true
-code: DLD-10.3
-course: Digital Logic Design
-lecture: 10
-lecture_title: An arithmetic logic unit
-idea: Subtracting equal-width operands yields a zero result exactly when their bit patterns match.
-youtube: ''
-prev: DLD-10.2
-next: DLD-10.4
-lab:
-- type: guess
-  prompt: |
+'title': 'Testing equality with the zero flag'
+'part': true
+'code': 'DLD-10.3'
+'course': 'Digital Logic Design'
+'lecture': 10
+'lecture_title': 'An arithmetic logic unit'
+'idea': 'Subtracting equal-width operands yields a zero result exactly when their bit patterns match.'
+'youtube': ''
+'prev': 'DLD-10.2'
+'next': 'DLD-10.4'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A four-bit parcel reader subtracts a reference from a tag. The probe on the **lowest three** result
     wires reads $000$. The fourth probe lead is still in your hand. Can you tell whether the tag matches?
-  options:
+  'options':
   - |
     Yes. Three zero wires already prove a match.
   - |
     Only if I also know the final carry.
   - |
     I need to probe the fourth result wire.
-  reveal: |
+  'reveal': |
     Try two tags against a reference of one. A tag of one gives a difference of zero, so the four wires
     show $0000$. A tag of nine gives a difference of eight and the wires show $1000$. The three attached
     leads read exactly the same in both experiments. The spare lead distinguishes them immediately. Only
@@ -32,11 +32,11 @@ lab:
     fourteen plus one on the second. Both totals reach sixteen and raise carry. Only the first leaves all
     four result wires low. The zero flag joins all four result wires with OR and inverts that signal, so
     one high anywhere in the word rules out a match.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A lock subtracts its five-bit key $11111$ from each trial code. Pick the trial on which you expect the
     zero flag to light.
-  options:
+  'options':
   - |
     Trial 1 with code $01111$.
   - |
@@ -45,8 +45,8 @@ lab:
     Trial 3 with code $11111$.
   - |
     Trial 4 with code $10000$.
-  correct: 2
-  explain: |
+  'correct': 2
+  'explain': |
     Read the lock as an equality tester. For the first trial the leftmost bit differs from the key, so
     subtracting the key cannot leave a zero word. In the second trial the lowest bit differs and the same
     reasoning applies. The third code agrees with the key at every position. Subtracting it leaves five
@@ -58,34 +58,34 @@ lab:
     zero. In particular, trial two leaves a difference of negative one, represented by $11111$ at this
     width. Seeing the key pattern again on the result wires might look promising, but the flag circuit
     tests the result against an all-zero word.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     The parcel reader subtracts reference from tag in four bits. The detector shown takes the top result
     bit and the OR of the three low bits (**AnyLow**). For each parcel, restore the missing top probe
     reading and set the zero flag. Count the flags you raise.
-  circuit:
-    inputs:
-    - Top
-    - AnyLow
-    gates:
-    - id: any
-      type: OR
-      in:
-      - Top
-      - AnyLow
-    - id: z
-      type: NOT
-      in:
-      - any
-    outputs:
-      Z: z
-  head:
-  - Tag (decimal)
-  - Reference (decimal)
-  - Low three bits
-  - Top bit
-  - Z
-  rows:
+  'circuit':
+    'inputs':
+    - 'Top'
+    - 'AnyLow'
+    'gates':
+    - 'id': 'any'
+      'type': 'OR'
+      'in':
+      - 'Top'
+      - 'AnyLow'
+    - 'id': 'z'
+      'type': 'NOT'
+      'in':
+      - 'any'
+    'outputs':
+      'Z': 'z'
+  'head':
+  - 'Tag (decimal)'
+  - 'Reference (decimal)'
+  - 'Low three bits'
+  - 'Top bit'
+  - 'Z'
+  'rows':
   - - '0'
     - '8'
     - '000'
@@ -101,9 +101,9 @@ lab:
     - '000'
     - '?'
     - '?'
-  values: '01'
-  answer: '100110'
-  explain: |
+  'values': '01'
+  'answer': '100110'
+  'explain': |
     The probe is missing the result wire with weight eight. Work out all four bits for each pair before
     deciding whether the flag is set. For the first parcel, $0-8$ gives negative eight. Its four-bit
     result is $1000$, which agrees with the three low zeros on the probe. The remaining high bit keeps the
@@ -119,37 +119,37 @@ lab:
     sixteen. Two unsigned four-bit values can differ by at most fifteen, so equal inputs are the only way
     to leave four zeros. Only the two fives match here. In a parcel reader, the ALU can supply an equality
     signal by checking every wire of the subtraction result for zero.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     One device labels its five-bit tag unsigned $29$. Another labels its tag signed $-3$ in two's
     complement. Set the five physical wires for each label. In the last cell set the flag for subtracting
     one tag from the other.
-  head:
-  - Device label
-  - Bit 4
-  - Bit 3
-  - Bit 2
-  - Bit 1
-  - Bit 0
-  - Z for the pair
-  rows:
-  - - Unsigned 29
+  'head':
+  - 'Device label'
+  - 'Bit 4'
+  - 'Bit 3'
+  - 'Bit 2'
+  - 'Bit 1'
+  - 'Bit 0'
+  - 'Z for the pair'
+  'rows':
+  - - 'Unsigned 29'
     - '?'
     - '?'
     - '?'
     - '?'
     - '?'
-    - —
-  - - Signed −3
+    - '—'
+  - - 'Signed −3'
     - '?'
     - '?'
     - '?'
     - '?'
     - '?'
     - '?'
-  values: '01'
-  answer: '11101111011'
-  explain: |
+  'values': '01'
+  'answer': '11101111011'
+  'explain': |
     Write the unsigned tag using five place weights. Twenty-nine uses sixteen, eight, four and one, giving
     $11101$. For the signed tag, start with positive three, $00011$. Flipping all five bits and adding one
     gives $11101$ again. The two devices put exactly the same levels on their five wires. Subtracting
@@ -160,15 +160,15 @@ lab:
     negative three. Predicting a low flag because twenty-nine and negative three are different integers
     would assume that the subtractor sees the printed labels. It receives just the two fixed-width words,
     and an equality test on those words uses every bit exactly as supplied.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     Build the detector for an eight-bit difference word. Combine all eight result wires using only
     two-input OR gates, then invert the final signal once. What is the minimum number of **OR gates**?
     Exclude the inverter.
-  answer: '7'
-  accept:
-    num: 7
-  explain: |
+  'answer': '7'
+  'accept':
+    'num': 7
+  'explain': |
     Pair the eight result wires and OR each pair. That uses four gates and leaves four signals, each
     telling you whether either of its original wires is high. Combine those signals in pairs with two more
     OR gates. The remaining two signals now cover four result bits each. One final OR combines them into
@@ -180,15 +180,15 @@ lab:
     seven such combinations. The inverter then raises the zero flag when the combined signal is low.
     Including it gives eight physical gates in the complete detector, but the requested count includes
     only the **7** OR gates.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A faulty equality tester raises “match” whenever $A+\overline{B}+1$ has a final carry. Hold the
     four-bit word $A=0110$ and try each four-bit $B$ once. How many **unequal** trials does it report as
     matches?
-  answer: '6'
-  accept:
-    num: 6
-  explain: |
+  'answer': '6'
+  'accept':
+    'num': 6
+  'explain': |
     Read the inputs as unsigned so you can track the carry at the boundary of the four-bit word. The
     inverse of a four-bit value $B$ has value $15-B$. The adder's full total is therefore
     $6+(15-B)+1=22-B$. A final carry appears when this total reaches sixteen or more. That happens for the
@@ -199,12 +199,12 @@ lab:
     wires hold six down to one. All six differences are nonzero even though the carry is high. The number
     of false matches is **6**. An answer of seven counts every raised carry, including the successful
     equality test. For $B$ above six there is no carry and the faulty tester reports no match.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A technician wants to move the lock's match lead from the zero flag to final carry. Pick two trials,
     one equal and one unequal, to show what would go wrong. Explain why checking every difference bit
     works even when the subtraction wraps.
-  rubric:
+  'rubric':
   - |
     I worked two same-width examples with equal carry readings and different match decisions.
   - |

@@ -1,27 +1,27 @@
 ---
-title: Applying a bitwise operation
-part: true
-code: DLD-10.2
-course: Digital Logic Design
-lecture: 10
-lecture_title: An arithmetic logic unit
-idea: A bitwise ALU operation computes each result bit from the corresponding operand bits independently.
-youtube: ''
-prev: DLD-10.1
-next: DLD-10.3
-lab:
-- type: guess
-  prompt: |
+'title': 'Applying a bitwise operation'
+'part': true
+'code': 'DLD-10.2'
+'course': 'Digital Logic Design'
+'lecture': 10
+'lecture_title': 'An arithmetic logic unit'
+'idea': 'A bitwise ALU operation computes each result bit from the corresponding operand bits independently.'
+'youtube': ''
+'prev': 'DLD-10.1'
+'next': 'DLD-10.3'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     Two neighboring lamps read $01$. Send the panel an OR request of $01$, asking it to light the right
     lamp again. Predict the pair of lamps after the request.
-  options:
+  'options':
   - |
     They show $10$. The two ones carry into the next position.
   - |
     They show $00$. The repeated request toggles the lit lamp off.
   - |
     They show $01$. The right lamp stays lit.
-  reveal: |
+  'reveal': |
     Look at the right lamp first. Its old value is one and its request bit is one. OR asks whether either
     input is high. The answer is yes, so the right lamp stays lit. At the left lamp both inputs are low.
     Nothing in the right lamp's circuit feeds into that decision, so the left lamp stays dark. Together
@@ -32,14 +32,14 @@ lab:
     adder, where a pair of ones creates a carry wire into the next column. Predicting $00$ treats the
     request as a toggle. An XOR mask can do that, but an OR request sets a selected lamp even when the
     lamp is already on.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     Five rooms currently show $01001$. Apply bitwise OR with the requests $00111$. Set the five lamps to
     the word the panel will actually display.
-  width: 5
-  answer: '01111'
-  show: none
-  explain: |
+  'width': 5
+  'answer': '01111'
+  'show': 'none'
+  'explain': |
     Start with the three rightmost positions, where the request word has ones. OR gives a one whenever
     either of its inputs is one. Each of those three lamps must therefore light. One was already lit in
     the original word, and asking to set it again leaves it lit. For the two positions on the left the
@@ -51,29 +51,29 @@ lab:
     still drives just one lamp. Adding the words arithmetically would give sixteen and put a one in the
     leftmost position. Neither input requested that lamp, and a bitwise OR cannot move a one from another
     position to turn it on.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     The pump panel ANDs the running word $101101$ with the inspection mask $011110$. Each row is one pump.
     Fill the inspection lamps using the gate shown, then add the weights of the lamps you lit to read the
     output in decimal.
-  circuit:
-    inputs:
-    - Running
-    - Due
-    gates:
-    - id: lit
-      type: AND
-      in:
-      - Running
-      - Due
-    outputs:
-      Lamp: lit
-  head:
-  - Weight
-  - Running
-  - Due
-  - Lamp
-  rows:
+  'circuit':
+    'inputs':
+    - 'Running'
+    - 'Due'
+    'gates':
+    - 'id': 'lit'
+      'type': 'AND'
+      'in':
+      - 'Running'
+      - 'Due'
+    'outputs':
+      'Lamp': 'lit'
+  'head':
+  - 'Weight'
+  - 'Running'
+  - 'Due'
+  - 'Lamp'
+  'rows':
   - - '32'
     - '1'
     - '0'
@@ -98,9 +98,9 @@ lab:
     - '1'
     - '0'
     - '?'
-  values: '01'
-  answer: '001100'
-  explain: |
+  'values': '01'
+  'answer': '001100'
+  'explain': |
     Line up the six positions so that both bits for the same pump sit in the same column. Starting at the
     left, the first column has a running pump that is outside the inspection mask, giving zero. The next
     column has a pump due for inspection that is stopped, also giving zero. In each of the next two
@@ -115,14 +115,14 @@ lab:
     keeps a one in each surviving pump's original position. AND evaluates each column independently, so no
     result bit moves or sends a carry into its neighbor. A pump controller can use the resulting word to
     light a separate inspection lamp for each running pump that needs attention.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     Two six-channel readings are $101101$ and $111000$. Use XOR to locate the switches that changed. How
     many channels changed, counting either direction?
-  answer: '3'
-  accept:
-    num: 3
-  explain: |
+  'answer': '3'
+  'accept':
+    'num': 3
+  'explain': |
     Compare the readings from left to right. The first switch stays high. The second moves from zero to
     one, while the third stays high. The fourth moves from one to zero, the fifth stays low and the sixth
     moves from one to zero. This is exactly the work done by XOR. It writes a one for each pair of unequal
@@ -133,14 +133,14 @@ lab:
     the two readings gives a difference of only one. That method loses information because switches moving
     in opposite directions can cancel in a count. XOR keeps the decision for each switch in its original
     position until you count the changes.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     A display service tool can flip any of eight positions. Set its XOR **mask** so hexadecimal $96$
     becomes hexadecimal $39$. The readout shows your mask as two hex digits.
-  width: 8
-  answer: '10101111'
-  show: hex
-  explain: |
+  'width': 8
+  'answer': '10101111'
+  'show': 'hex'
+  'explain': |
     An XOR mask must carry a one at every position where the starting and target bits differ. Expand each
     hexadecimal digit into four bits so the columns line up. The high digit changes from $1001$ to $0011$.
     Its first and third bits from the left change, requiring mask bits $1010$. The low digit changes from
@@ -150,8 +150,8 @@ lab:
     **AF**. Check by applying the mask to the target. Each selected bit flips a second time, restoring the
     starting byte. Using the target digits themselves as the mask is tempting, but a target one only tells
     you the desired final state. If a bit already has that state, the mask must leave it alone.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A board should use one fixed two-input rule at every position on every reading. Two readings appear in
     the log. Which conclusion accounts for every column?
 
@@ -159,15 +159,15 @@ lab:
     | --- | --- | --- | --- |
     | First | $1100$ | $1010$ | $1000$ |
     | Second | $0110$ | $0011$ | $0111$ |
-  options:
+  'options':
   - |
     Yes. AND explains both readings.
   - |
     No. The same input pair gives different outputs in the two readings.
   - |
     Yes. OR explains both readings.
-  correct: 1
-  explain: |
+  'correct': 1
+  'explain': |
     Use the first reading to recover what the rule does. Its four input pairs, from left to right, are
     $11$, $10$, $01$ and $00$. The output is high for the first pair and low for the other three. Those
     are all the possibilities for two input bits, so the first reading completely determines the gate
@@ -179,12 +179,12 @@ lab:
     the first reading and one in the second position of the second reading. Accepting both because each
     word resembles a possible gate output would overlook that the board uses one fixed rule for both
     trials.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A panel technician adds two lamp words to find which switches changed. Give a two-bit counterexample
     and teach the technician how to choose a mask operation for detecting changes, setting lamps or
     keeping only selected lamps.
-  rubric:
+  'rubric':
   - |
     I worked a two-bit example where addition carries into a neighboring lamp.
   - |

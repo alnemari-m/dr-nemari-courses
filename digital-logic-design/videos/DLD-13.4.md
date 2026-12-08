@@ -1,28 +1,28 @@
 ---
-title: Tracing a pulse between edges
-part: true
-code: DLD-13.4
-course: Digital Logic Design
-lecture: 13
-lecture_title: Storing a bit
-idea: A data pulse entirely between sampling edges leaves the flip-flop’s stored bit unchanged when timing requirements are met.
-youtube: ''
-prev: DLD-13.3
-next: DLD-14.1
-lab:
-- type: guess
-  prompt: |
+'title': 'Tracing a pulse between edges'
+'part': true
+'code': 'DLD-13.4'
+'course': 'Digital Logic Design'
+'lecture': 13
+'lecture_title': 'Storing a bit'
+'idea': 'A data pulse entirely between sampling edges leaves the flip-flop’s stored bit unchanged when timing requirements are met.'
+'youtube': ''
+'prev': 'DLD-13.3'
+'next': 'DLD-14.1'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A paper sensor normally reads zero. A slip drives it high from 13 to 21 ns. A recorder starts at
     zero and its only rising sampling edges are at 10 and 24 ns, with setup and hold met. Predict
     the trace on the recorder's output pin.
-  options:
+  'options':
   - |
     It goes high when the paper arrives and low when it leaves.
   - |
     It stays low throughout.
   - |
     It goes high after the 24 ns edge to report that paper passed during the cycle.
-  reveal: |
+  'reveal': |
     The recorder's output stays low throughout. Draw one trace for an empty sensor and keep it low
     across both clock marks. Now draw a second trace which rises at 13 ns and falls at 21 ns. At the
     first sampling edge the slip has yet to arrive. At the second it has already left. Put a dot on
@@ -33,16 +33,16 @@ lab:
     Interpreting the second zero as proof that the sensor was clear for the entire cycle assumes the
     recorder remembers every excursion on its input. This device saves the level present at its
     active edge, which lets a pulse between edges pass unseen.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A cover sensor is normally high. It is sampled high at 10 ns and $Q$ has settled by 11 ns. The
     sensor goes low from 12 to 17 ns. The next sampling edge is at 20 ns and timing is met. Put one
     probe on $D$ and another on $Q$. Fill both readings at each time.
-  head:
-  - Time (ns)
-  - Sensor D
-  - Stored Q
-  rows:
+  'head':
+  - 'Time (ns)'
+  - 'Sensor D'
+  - 'Stored Q'
+  'rows':
   - - '11'
     - '?'
     - '?'
@@ -52,9 +52,9 @@ lab:
   - - '18'
     - '?'
     - '?'
-  values: '01'
-  answer: '110111'
-  explain: |
+  'values': '01'
+  'answer': '110111'
+  'explain': |
     At the time of the reading, the flip-flop has completed the capture made at ten nanoseconds. The
     data pin was high at that edge, so the stored bit is one. The low interval starts two
     nanoseconds after the edge. At fifteen nanoseconds the sensor is in the middle of that interval,
@@ -66,15 +66,15 @@ lab:
     nanoseconds. The question puts the probe on the output pin, where a temporary low between these
     edges leaves the stored high level undisturbed. The paired probe readings are therefore `11`,
     `01` and `11`.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A bicycle sensor is low except for high pulses from 2 to 7 ns, 13 to 23 ns, and 32 to 38 ns.
     Each row is a rising sampling edge and all samples meet setup and hold. Fill the sample column,
     then use it to count how many of the three pulses went unseen.
-  head:
-  - Rising edge (ns)
-  - Captured bit
-  rows:
+  'head':
+  - 'Rising edge (ns)'
+  - 'Captured bit'
+  'rows':
   - - '0'
     - '?'
   - - '10'
@@ -85,9 +85,9 @@ lab:
     - '?'
   - - '40'
     - '?'
-  values: '01'
-  answer: '00100'
-  explain: |
+  'values': '01'
+  'answer': '00100'
+  'explain': |
     Draw a vertical mark at each rising edge and shade the three intervals during which the sensor
     is high. For a pulse to leave a high sample, at least one mark must fall inside its shaded
     interval. The first pulse begins after the 0 ns edge and ends before the 10 ns edge. The data
@@ -104,16 +104,16 @@ lab:
     nanoseconds while continuing to store the zero it sampled earlier. Hardware tests for pulse
     inputs often vary the pulse position relative to the sampling clock to reveal exactly this kind
     of missed event.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A tester produces a high pulse from $15$ to $19\,\text{ns}$. It can delay both ends together by
     exactly $0,2,4$ or $6\,\text{ns}$. Which smallest available delay puts the data high at the
     $24\,\text{ns}$ rising edge? Setup and hold are each $0.5\,\text{ns}$. Enter the delay in whole
     nanoseconds.
-  answer: '6'
-  accept:
-    num: 6
-  explain: |
+  'answer': '6'
+  'accept':
+    'num': 6
+  'explain': |
     Sliding a pulse moves its start and end by the same amount. With no delay it has ended by
     nineteen nanoseconds. With two nanoseconds of delay it ends at twenty-one. With four it ends at
     twenty-three, still before the edge at twenty-four. With six nanoseconds of delay the pulse
@@ -125,21 +125,21 @@ lab:
     after twenty-four. Its original end at nineteen therefore has to move by at least five and a
     half nanoseconds. Six is the first available setting that can do that. Choosing four because the
     pulse is four nanoseconds wide confuses its width with how far its position must move.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A recorder samples zero, one, zero at 10, 20 and 30 ns. Data must be steady for 0.5 ns on each
     side of each edge. A technician says this proves the input was high for at least 10 ns. Select a
     single high pulse that disproves the claim while respecting all three captures. Assume the input
     is low outside the chosen pulse.
-  options:
+  'options':
   - |
     High from 15 to 25 ns
   - |
     High from 19 to 21 ns
   - |
     High from 19.75 to 21 ns
-  correct: 1
-  explain: |
+  'correct': 1
+  'explain': |
     A pulse from 19 to 21 ns gives the recorder the three reported bits. At 10 ns the line is still
     low. At 20 ns it has already been high for one nanosecond and will stay high for one more. That
     covers the half nanosecond required on each side. By 30 ns it has been low for nine nanoseconds.
@@ -150,17 +150,17 @@ lab:
     covers the middle edge, but it leaves only a quarter nanosecond for setup. The stored output can
     show one from one capture to the next even when the input was high for only a fraction of that
     time.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A pulse generator can start a high pulse on any whole-nanosecond tick. Its pulse lasts exactly
     $4\,\text{ns}$. The pulse must begin strictly after the rising edge at $40\,\text{ns}$ and end
     strictly before the next one at $54\,\text{ns}$. A gap of $1\,\text{ns}$ suffices for timing at
     either edge. How many distinct start ticks hide the whole pulse between these edges? Enter a
     decimal count.
-  answer: '9'
-  accept:
-    num: 9
-  explain: |
+  'answer': '9'
+  'accept':
+    'num': 9
+  'explain': |
     Find the first and last legal starts before counting. The first whole tick strictly after forty
     is forty-one. Starting there makes the pulse end at forty-five, safely inside the gap. At the
     other end, the last legal finish is fifty-three, one nanosecond before the next sample. Subtract
@@ -172,12 +172,12 @@ lab:
     run from forty-five through fifty-three, again giving nine choices. A tenth start at fifty would
     put the return to low exactly at fifty-four. That would violate the stated separation from the
     sampling edge, so it cannot count as a pulse safely hidden between samples.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A bicycle technician sees only zeros on a flip-flop's output and concludes the wheel sensor
     never pulsed. Give two possible sensor histories for rising edges at 0 and 10 ns. Point to one
     time a second probe could tell the histories apart. Allow 1 ns of setup and hold at each edge.
-  rubric:
+  'rubric':
   - |
     I gave one sensor trace that stays low and one with explicit pulse start and end times.
   - |

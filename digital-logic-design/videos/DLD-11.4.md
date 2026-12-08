@@ -1,28 +1,28 @@
 ---
-title: Holding a one through a transition
-part: true
-code: DLD-11.4
-course: Digital Logic Design
-lecture: 11
-lecture_title: Combinational timing
-idea: Adding the term BC to AB + (¬A)C keeps the output high while A changes with B and C both high.
-youtube: ''
-prev: DLD-11.3
-next: DLD-12.1
-lab:
-- type: guess
-  prompt: |
+'title': 'Holding a one through a transition'
+'part': true
+'code': 'DLD-11.4'
+'course': 'Digital Logic Design'
+'lecture': 11
+'lecture_title': 'Combinational timing'
+'idea': 'Adding the term BC to AB + (¬A)C keeps the output high while A changes with B and C both high.'
+'youtube': ''
+'prev': 'DLD-11.3'
+'next': 'DLD-12.1'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     Two commands B and C are both high. As selector A moves, the two paths in $AB+\overline{A}C$ may both go
     low briefly. You have one spare input on the final OR. Which wire would keep the output high through
     this handoff and still give the correct settled output on every switch setting?
-  options:
+  'options':
   - |
     A wire tied permanently high.
   - |
     A wire high when B and C are both high.
   - |
     A wire carrying B directly.
-  reveal: |
+  'reveal': |
     Try the wire that carries the product $BC$. With both commands already high, that wire carries a one
     before the selector moves. It still carries a one if both of the original paths briefly drop out. Even
     in that gap the OR sees a high input. The selector can finish moving at its own pace.
@@ -32,29 +32,29 @@ lab:
     selector already asks for a high. Now try a permanent one at the spare pin. With both commands low it
     lights the output by mistake. Wiring B directly has a subtler fault. Set B high, C low and select C.
     That spare wire would override the selected low.
-- type: circuit
-  mode: mystery
-  prompt: |
+- 'type': 'circuit'
+  'mode': 'mystery'
+  'prompt': |
     A supplier sends an unlabelled two-input gate for the spare socket. Test it before fitting it. Probe a
     pair where B and C differ, then probe both high. Which gate produced those two readings?
-  inputs:
-  - B
-  - C
-  gates:
-  - id: cover
-    type: AND
-    in:
-    - B
-    - C
-  outputs:
-    Extra: cover
-  probes: 2
-  options:
-  - AND
-  - OR
-  - XOR
-  answer: AND
-  explain: |
+  'inputs':
+  - 'B'
+  - 'C'
+  'gates':
+  - 'id': 'cover'
+    'type': 'AND'
+    'in':
+    - 'B'
+    - 'C'
+  'outputs':
+    'Extra': 'cover'
+  'probes': 2
+  'options':
+  - 'AND'
+  - 'OR'
+  - 'XOR'
+  'answer': 'AND'
+  'explain': |
     Start at the pair for which the selector can move between two high sources. At $B=C=1$ the spare gate
     must supply a steady one, including any moment when both selector-dependent paths supply zero. AND gives
     one on this pair. Examine the other three pairs. Each has a zero on at least one pin, so AND supplies
@@ -64,17 +64,17 @@ lab:
     with $B=0$ and $C=1$. If $A=1$ selects the zero on $B$, the extra OR would wrongly force the output
     high. XOR fails the very first test because its two inputs agree when both are high. Checking the three
     remaining pairs protects the function at the steady selector positions as well as during a change.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     Five aisle lights use $AB+\overline{A}C$ with a shared selector A. Each light has its own extra $BC$
     wire into its OR. The command pairs below have been steady for a long time. Mark **1** for each aisle
     where that extra wire alone guarantees a high through the selector change, and **0** elsewhere.
-  head:
-  - Aisle
-  - B
-  - C
-  - Protected by BC?
-  rows:
+  'head':
+  - 'Aisle'
+  - 'B'
+  - 'C'
+  - 'Protected by BC?'
+  'rows':
   - - '1'
     - '1'
     - '1'
@@ -95,9 +95,9 @@ lab:
     - '0'
     - '1'
     - '?'
-  values: '01'
-  answer: '10010'
-  explain: |
+  'values': '01'
+  'answer': '10010'
+  'explain': |
     Look for an OR input that can supply a one all the way through the selector change. The new AND gate
     reads only the two local signals, so once they have settled its output is independent of the selector.
     Aisle 1 has both local signals high and therefore supplies a one on the new wire. Aisles 2 and 3 each
@@ -112,49 +112,49 @@ lab:
     Counting four aisles would give credit whenever *either* local signal is high. The extra gate forms
     their product, which requires both. A lighting controller can use this extra term to keep its enable
     line continuously asserted while it switches between two active command sources.
-- type: circuit
-  mode: target
-  prompt: |
+- 'type': 'circuit'
+  'mode': 'target'
+  'prompt': |
     A technician tries wiring B directly to the spare pin. The first lamp shows the original
     $AB+\overline{A}C$. The second shows the result with B added to its final OR. Find a settled setting
     where the **original is low** and the **repair is high**. Read your three switches as the row number, A
     most significant.
-  inputs:
-  - A
-  - B
-  - C
-  gates:
-  - id: na
-    type: NOT
-    in:
-    - A
-  - id: p
-    type: AND
-    in:
-    - A
-    - B
-  - id: q
-    type: AND
-    in:
-    - na
-    - C
-  - id: f
-    type: OR
-    in:
-    - p
-    - q
-  - id: bad
-    type: OR
-    in:
-    - f
-    - B
-  outputs:
-    Original: f
-    Repair: bad
-  target:
-    Original: 0
-    Repair: 1
-  explain: |
+  'inputs':
+  - 'A'
+  - 'B'
+  - 'C'
+  'gates':
+  - 'id': 'na'
+    'type': 'NOT'
+    'in':
+    - 'A'
+  - 'id': 'p'
+    'type': 'AND'
+    'in':
+    - 'A'
+    - 'B'
+  - 'id': 'q'
+    'type': 'AND'
+    'in':
+    - 'na'
+    - 'C'
+  - 'id': 'f'
+    'type': 'OR'
+    'in':
+    - 'p'
+    - 'q'
+  - 'id': 'bad'
+    'type': 'OR'
+    'in':
+    - 'f'
+    - 'B'
+  'outputs':
+    'Original': 'f'
+    'Repair': 'bad'
+  'target':
+    'Original': 0
+    'Repair': 1
+  'explain': |
     Search for a row where the original output is low and the new wire is high. An extra input to an OR can
     only change a zero into a one. The new wire is $B$, so take $B=1$. If $A=1$, the original product $AB$
     already supplies a one and the repair makes no difference. That leaves $A=0$. In that selector position
@@ -164,15 +164,15 @@ lab:
     Choosing row three also puts a one on the new wire, but its $C$ input is one as well. The original
     output on that row was already high. The extra $C$ in the correct repair $BC$ excludes exactly the
     troublesome row when the selector chooses $C$.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     Three sealed circuits have separate outputs $F_i=A_iB+\overline{A_i}C$ and share B and C. Form $BC$
     once, then OR it into each accessible output separately. Only two-input AND and OR gates are available.
     One output wire may feed several gates. How many additional gates do you need?
-  answer: '4'
-  accept:
-    num: 4
-  explain: |
+  'answer': '4'
+  'accept':
+    'num': 4
+  'explain': |
     Start at the two shared inputs. One AND computes the product $BC$. Its output can feed three input pins,
     so you can run a copy of that wire to each of the existing circuits. Each protected output now needs one
     OR with its own $F_i$ on one pin and the shared product on the other. The parts list contains one AND
@@ -183,16 +183,16 @@ lab:
     the product has settled, the shared high covers every handoff. A count of six would build a separate AND
     for each output even though all three of those gates would read the same two input wires and produce the
     same value.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     Start settled at $A=0,B=0,C=1$. B rises at 20 ns and stays high. The extra $BC$ reaches high at the
     final OR within 6 ns. C stays high. When you raise A, the old $\overline{A}C$ wire holds high for at
     least 3 ns. You need the extra wire high for at least 1 ns before the old wire can begin to fall. What
     is the earliest whole-nanosecond time you may raise A?
-  answer: '24'
-  accept:
-    num: 24
-  explain: |
+  'answer': '24'
+  'accept':
+    'num': 24
+  'explain': |
     The old product initially supplies a one because $A$ is low and $C$ is high. The extra product starts
     low. When $B$ rises at 20 ns, the extra product can take until 26 ns to reach high at the OR. To
     guarantee one full nanosecond with both wires high, the earliest possible fall of the old product must
@@ -203,12 +203,12 @@ lab:
     the selector at 23 ns. The old wire could begin falling at 26 ns just as the new wire reaches high,
     giving zero guaranteed overlap. Waiting until 27 ns to move the selector would work, but it overlooks
     the three nanoseconds for which the old path is already guaranteed to hold.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     Someone wants to remove the $BC$ gate because the two circuits match on every settled truth-table row.
     Use one selector handoff to explain what that comparison misses. Tell them what has to be true about the
     extra wire before the handoff.
-  rubric:
+  'rubric':
   - |
     I checked what adding BC does when one command is low and when both are high.
   - |

@@ -1,25 +1,25 @@
 ---
-title: Correcting a signed comparison
-part: true
-code: DLD-10.4
-course: Digital Logic Design
-lecture: 10
-lecture_title: An arithmetic logic unit
-idea: After A − B, the result’s sign bit XOR the overflow flag tells whether signed A is less than signed B.
-youtube: ''
-prev: DLD-10.3
-next: DLD-11.1
-lab:
-- type: guess
-  prompt: |
+'title': 'Correcting a signed comparison'
+'part': true
+'code': 'DLD-10.4'
+'course': 'Digital Logic Design'
+'lecture': 10
+'lecture_title': 'An arithmetic logic unit'
+'idea': 'After A − B, the result’s sign bit XOR the overflow flag tells whether signed A is less than signed B.'
+'youtube': ''
+'prev': 'DLD-10.3'
+'next': 'DLD-11.1'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A four-bit controller subtracts $B=-5$ from $A=7$. Its result $1100$ has a high sign bit. Predict what
     the lamp marked **A colder than B** should do.
-  options:
+  'options':
   - |
     Light, because the stored difference has a high sign bit.
   - |
     Stay dark, because the subtraction wrapped past the positive limit.
-  reveal: |
+  'reveal': |
     Put the two temperatures on a number line. Seven is warmer than negative five, so the colder lamp
     should stay dark. The exact subtraction gives twelve. Four signed bits cover negative eight through
     seven, which leaves twelve outside the range. The low four bits of twelve are $1100$. Read as a signed
@@ -30,24 +30,24 @@ lab:
     both one. XORing them turns the comparison lamp off, which agrees with the number line. Following the
     sign wire alone would light the lamp for the warmer room. If the difference had fit, overflow would
     have been zero and the same XOR gate would have passed the sign bit through.
-- type: circuit
-  mode: play
-  prompt: |
+- 'type': 'circuit'
+  'mode': 'play'
+  'prompt': |
     A cold-room probe reads $0110$ after $A-B$ and overflow is high. Set **N** to the stored sign and
     **V** to overflow. Read **LT**, then visit the other three settings. With $N$ fixed, predict what each
     flip of $V$ will do to the lamp.
-  inputs:
-  - N
-  - V
-  gates:
-  - id: lt
-    type: XOR
-    in:
-    - N
-    - V
-  outputs:
-    LT: lt
-  explain: |
+  'inputs':
+  - 'N'
+  - 'V'
+  'gates':
+  - 'id': 'lt'
+    'type': 'XOR'
+    'in':
+    - 'N'
+    - 'V'
+  'outputs':
+    'LT': 'lt'
+  'explain': |
     Read the leftmost bit of $0110$. That zero is the sign bit of the stored difference. Now check the
     overflow probe. Its one tells you that the exact signed difference lay beyond the four-bit range and
     wrapped around to the opposite sign. The signed less-than circuit corrects the stored sign by taking
@@ -66,16 +66,16 @@ lab:
 
     In the rest of the table, a low overflow lets either sign pass through. Raising overflow reverses the
     lamp for either starting sign.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     The controller now compares signed four-bit $A=1110$ and $B=1011$. Should the strict $A<B$ lamp light?
-  options:
+  'options':
   - |
     Yes. The magnitude of the first temperature is smaller.
   - |
     No. The first temperature is closer to zero and both are negative.
-  correct: 1
-  explain: |
+  'correct': 1
+  'explain': |
     Give the highest bit weight negative eight in both operands. The first word has value negative eight
     plus four plus two, or negative two. The second has value negative eight plus two plus one, or
     negative five. Negative two is closer to zero, so it lies above negative five. The answer to the
@@ -86,14 +86,14 @@ lab:
     overflow is zero. The high result bit is also zero. Their XOR is zero and the lamp stays dark. Saying
     yes because two is smaller than five would compare the magnitudes after dropping both minus signs. For
     negative values, the larger magnitude puts a value farther below zero.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     Subtract signed four-bit $B=1100$ from $A=0101$. Set the two **inputs** of the comparison XOR, stored
     sign $N$ first and signed overflow $V$ second.
-  width: 2
-  answer: '11'
-  show: none
-  explain: |
+  'width': 2
+  'answer': '11'
+  'show': 'none'
+  'explain': |
     Decode the operands before reading the flags. The first operand is positive five and the second is
     negative four. Subtracting gives $5-(-4)=9$. The four result wires show $1001$. Their most significant
     bit is one, so the sign flag supplied to the XOR is high. Nine lies above the largest signed four-bit
@@ -104,18 +104,18 @@ lab:
     tempting answer is $00$, since the mathematical difference is positive and the signed less-than lamp
     stays dark. Those facts describe the sign of the exact difference and the final comparison. The
     question asks for the two physical flags whose XOR produces that dark lamp.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     Both subtractions left $0101$ in the register. The operands are signed four-bit words. Set overflow
     for each trial, then decide what the strict $A<B$ lamp reads.
-  head:
-  - Trial
-  - A
-  - B
-  - Stored difference
-  - Overflow
-  - A < B
-  rows:
+  'head':
+  - 'Trial'
+  - 'A'
+  - 'B'
+  - 'Stored difference'
+  - 'Overflow'
+  - 'A < B'
+  'rows':
   - - '1'
     - '0011'
     - '1110'
@@ -128,9 +128,9 @@ lab:
     - '0101'
     - '?'
     - '?'
-  values: '01'
-  answer: '0011'
-  explain: |
+  'values': '01'
+  'answer': '0011'
+  'explain': |
     Both stored words start with zero, so both sign flags are low. For the first trial the operands are
     positive three and negative two. The exact difference is five, which fits at this width, giving a low
     overflow flag. The comparison wire reads zero XOR zero, or zero. You can confirm that directly on a
@@ -141,14 +141,14 @@ lab:
     raises the overflow flag. Now the comparison wire reads zero XOR one, or one, agreeing that negative
     five is less than six. The two readings form $01$. Reporting $00$ would use the identical stored signs
     twice and discard the one flag that distinguishes an exact five from a wrapped negative eleven.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     Hold $A=-5$ while $B$ runs through all sixteen four-bit signed values. One lamp shows the stored sign
     of $A-B$. Another shows sign XOR overflow. For how many values of $B$ do the lamps disagree?
-  answer: '4'
-  accept:
-    num: 4
-  explain: |
+  'answer': '4'
+  'accept':
+    'num': 4
+  'explain': |
     XOR with zero preserves a bit and XOR with one reverses it. The two versions of the comparator
     therefore disagree exactly on trials that overflow. As $B$ runs from negative eight through positive
     seven, the exact difference $-5-B$ runs from positive three down to negative twelve. The upper end
@@ -161,12 +161,12 @@ lab:
     overflow correction changes all four of those decisions, for a count of **4**. Counting five would
     include the boundary trial where the difference equals negative eight. Its sign bit already reports
     the correct ordering.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     Two cold-room trials leave the same result word but call for opposite colder-than decisions. Use the
     trials with result $0101$ to explain to the installer which two wires belong on the comparison gate
     and why.
-  rubric:
+  'rubric':
   - |
     I decoded both signed operand pairs and checked the ordering directly.
   - |

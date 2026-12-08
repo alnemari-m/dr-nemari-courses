@@ -1,28 +1,28 @@
 ---
-title: Why a sampler can become metastable
-part: true
-code: DLD-19.1
-course: Digital Logic Design
-lecture: 19
-lecture_title: Asynchronous inputs
-idea: An asynchronous transition inside a flip-flop’s setup or hold interval can delay resolution to a valid logic level.
-youtube: ''
-prev: DLD-18.4
-next: DLD-19.2
-lab:
-- type: guess
-  prompt: |
+'title': 'Why a sampler can become metastable'
+'part': true
+'code': 'DLD-19.1'
+'course': 'Digital Logic Design'
+'lecture': 19
+'lecture_title': 'Asynchronous inputs'
+'idea': 'An asynchronous transition inside a flip-flop’s setup or hold interval can delay resolution to a valid logic level.'
+'youtube': ''
+'prev': 'DLD-18.4'
+'next': 'DLD-19.2'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A scope shows a switch rising at 49 ns and staying high. A flip-flop samples it at 50 ns. The
     data sheet calls for three steady nanoseconds before the edge and two after. What would you
     predict if you put a second probe on the output?
-  options:
+  'options':
   - |
     A prompt one on every trial, since the switch rose before the edge.
   - |
     A prompt zero on every trial, since the switch rose too late.
   - |
     The output may take extra time to reach a valid zero or one.
-  reveal: |
+  'reveal': |
     Place the scope cursors at 47 and 52 ns. That is the window in which the switch should have
     stayed steady. It rose at 49 ns, leaving just one of the three required nanoseconds before
     sampling. Holding it high past 52 ns supplies all the required hold time. The two missing
@@ -34,22 +34,22 @@ lab:
     every time treats the vertical clock line on the scope as the entire sampling process.
     Predicting a prompt zero every time would also promise more than the timing diagram can tell
     you.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A film scanner samples a sensor at 30 ns. The sensor has been low for 12 ns before the edge and
     rises at 31 ns. The scanner needs 4 ns of setup and 2 ns of hold. Mark each requirement `1` if
     met or `0` if violated.
-  head:
-  - Requirement
-  - Met?
-  rows:
-  - - Setup
+  'head':
+  - 'Requirement'
+  - 'Met?'
+  'rows':
+  - - 'Setup'
     - '?'
-  - - Hold
+  - - 'Hold'
     - '?'
-  values: '01'
-  answer: '10'
-  explain: |
+  'values': '01'
+  'answer': '10'
+  'explain': |
     Put the edge at 30 ns in the middle of your sketch. The scanner needs four steady nanoseconds
     leading up to it. Follow the sensor back from the edge to 26 ns. It is low the entire way,
     since its low interval already extends twelve nanoseconds into the past. That accounts for the
@@ -61,19 +61,19 @@ lab:
     twelve quiet nanoseconds before sampling cannot supply the missing nanosecond afterward. The
     transition creates a risk of delayed resolution even though the sensor was steady as the edge
     arrived.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A switch rises inside the setup interval. A probe takes a single reading one period later and
     shows a valid one. Which settling history does that reading allow?
-  options:
+  'options':
   - |
     Only a one that became valid within the usual clock-to-Q delay.
   - |
     Only a one that became valid after the usual clock-to-Q delay.
   - |
     Either history, provided the one was valid by the probe reading.
-  correct: 2
-  explain: |
+  'correct': 2
+  'explain': |
     Put a dot at the only time the probe took a reading. Draw one trace that reaches a valid high
     within the usual clock-to-Q delay and stays there. Draw a second that spends extra time
     settling, then reaches high just before the dot. At the dot both traces have exactly the
@@ -85,15 +85,15 @@ lab:
     alone makes a different mistake. A setup violation removes a timing guarantee. A particular
     trial can still produce the expected level promptly, and a delayed trial can reach the very
     same level.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A receiver samples a ready line at 65 ns and requires 4 ns of setup. The line makes its final
     transition at 63 ns and stays high. With the edge fixed, how much earlier must that transition
     occur to just meet setup? Enter a whole number of nanoseconds.
-  answer: '2'
-  accept:
-    num: 2
-  explain: |
+  'answer': '2'
+  'accept':
+    'num': 2
+  'explain': |
     Start at the edge and move backward by the specified setup time. The latest acceptable
     transition is at $65-4=61$ ns. The line currently makes its transition at 63 ns. Moving that
     change from 63 ns to 61 ns shifts it earlier by **2 ns**. Once it reaches 61 ns, the line
@@ -104,16 +104,16 @@ lab:
     would move the transition to 59 ns and give the receiver six nanoseconds of setup. That move
     would meet the requirement, but the question asks for the shift that just meets it. Time after
     65 ns contributes to a different requirement.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A tank sensor changes only at 8.5, 21.5, 30.5 and 37 ns. The sampler needs 2 ns of setup and 1
     ns of hold. For each rising edge mark a violation with `1` in the column for the affected side.
     Use `0` when that side has enough stable time.
-  head:
-  - Edge (ns)
-  - Setup violation
-  - Hold violation
-  rows:
+  'head':
+  - 'Edge (ns)'
+  - 'Setup violation'
+  - 'Hold violation'
+  'rows':
   - - '10'
     - '?'
     - '?'
@@ -126,9 +126,9 @@ lab:
   - - '40'
     - '?'
     - '?'
-  values: '01'
-  answer: '10000100'
-  explain: |
+  'values': '01'
+  'answer': '10000100'
+  'explain': |
     Draw a short interval around each rising edge, starting 2 ns before it and ending 1 ns after
     it. At the 10 ns edge the interval runs from 8 to 11 ns. The change at 8.5 ns is inside, with
     only 1.5 ns of setup time available. At the 20 ns edge the interval runs from 18 to 21 ns. The
@@ -144,17 +144,17 @@ lab:
     leave its internal voltage temporarily between the levels for zero and one. The listed times
     identify opportunities for metastability, and the actual resolution time can vary. A tank-level
     sensor can switch at any point in the controller's clock cycle as liquid passes its probe.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     Two flip-flops sample the same high flag on one adjustable edge with zero skew. The flag rises
     at 70 ns and falls at 81 ns. The first device needs 4 ns of setup and 1 ns of hold. The second
     needs 1 ns of setup and 3 ns of hold. Meeting a stated minimum exactly counts. How many
     whole-nanosecond edge positions allow both devices to sample high within specification? Enter a
     decimal count.
-  answer: '5'
-  accept:
-    num: 5
-  explain: |
+  'answer': '5'
+  'accept':
+    'num': 5
+  'explain': |
     Find where the first device can put its edge. It needs four nanoseconds of high input after the
     rise before it samples, so its earliest edge is at 74 ns. It needs one high nanosecond left
     before the fall, so its latest is at 80 ns. The second device can sample as early as 71 ns, but
@@ -164,11 +164,11 @@ lab:
     You can check the endpoints by taking the stricter setup requirement from the first device and
     the stricter hold requirement from the second. An answer of four measures the distance from 74
     to 78. The question counts positions, and both ends of that interval are usable.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A colleague says a sensor must have met timing because the stored bit looked right a clock
     later. Explain how you would check that claim using marks on the input and output traces.
-  rubric:
+  'rubric':
   - |
     I placed the setup and hold limits on opposite sides of a sampling edge.
   - |

@@ -1,29 +1,29 @@
 ---
-title: Missing a short pulse
-part: true
-code: DLD-19.4
-course: Digital Logic Design
-lecture: 19
-lecture_title: Asynchronous inputs
-idea: An asynchronous pulse that begins and ends between receiving clock edges can pass unseen by a two-flop synchronizer.
-youtube: ''
-prev: DLD-19.3
-next: DLD-20.1
-lab:
-- type: guess
-  prompt: |
+'title': 'Missing a short pulse'
+'part': true
+'code': 'DLD-19.4'
+'course': 'Digital Logic Design'
+'lecture': 19
+'lecture_title': 'Asynchronous inputs'
+'idea': 'An asynchronous pulse that begins and ends between receiving clock edges can pass unseen by a two-flop synchronizer.'
+'youtube': ''
+'prev': 'DLD-19.3'
+'next': 'DLD-20.1'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     Slide a 5 ns sensor pulse along a scope trace. The receiving clock rises at 0, 12 and 24 ns. In
     one trial the pulse runs from 3 to 8 ns. In another it runs from 10 to 15 ns. Both synchronizer
     stages start low, and setup and hold each take 1 ns at the sensor. Which trial will ever light
     the second-stage lamp?
-  options:
+  'options':
   - |
     Both trials, since each pulse lasts five nanoseconds.
   - |
     Only the trial with the pulse from 10 to 15 ns.
   - |
     Neither trial, since each pulse is shorter than a clock period.
-  reveal: |
+  'reveal': |
     Put a finger on the edge at 12 ns. In the first trial the sensor has already been low again for
     four nanoseconds. It was also low at the preceding edge. The first flip-flop stores zero at
     both edges, and the second flip-flop keeps receiving zero. In the other trial the sensor is
@@ -35,18 +35,18 @@ lab:
     positions relative to the sampling edge differ. Rejecting both trials on width alone misses the
     edge inside the second pulse. Counting both gives the first stage credit for watching its input
     continuously while it waits for the clock.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A scope on the two stage outputs reads low throughout a test. Rising edges occur at 0, 12 and
     24 ns. Both stages start low, and the first stage needs 1 ns each for setup and hold. Could a
     normally low source have gone high from 3 to 9 ns?
-  options:
+  'options':
   - |
     Yes. All the stored samples would still be low.
   - |
     No. At least one stage would hold a one for the scope to see.
-  correct: 0
-  explain: |
+  'correct': 0
+  'explain': |
     Mark the proposed rise at 3 ns and fall at 9 ns on the source trace. At the edge at 0 ns the
     source is still low. At 12 ns it has already been low again for three nanoseconds, and it stays
     low at the edge at 24 ns. Both changes are far enough from the sampling edges for the stated
@@ -57,17 +57,17 @@ lab:
     observed trace is consistent with the pulse, so the answer is **yes**. A no answer treats the
     stored levels as a continuous recording of the wire. A probe on the wire could show the pulse,
     while probes on the two stored outputs show only the levels that reached sampling edges.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     An optical sensor is high only from 2 to 8 ns and from 18 to 23 ns. A samples the sensor and B
     samples A on the same rising edges. Both start low. Allow 1 ns each for sensor setup and hold,
     and draw the ideal trace with zero clock-to-output delay. Fill both outputs after each edge to
     locate B’s first rise.
-  head:
-  - Edge (ns)
-  - A after
-  - B after
-  rows:
+  'head':
+  - 'Edge (ns)'
+  - 'A after'
+  - 'B after'
+  'rows':
   - - '0'
     - '0'
     - '0'
@@ -80,9 +80,9 @@ lab:
   - - '30'
     - '?'
     - '?'
-  values: '01'
-  answer: '001001'
-  explain: |
+  'values': '01'
+  'answer': '001001'
+  'explain': |
     Mark the receiving edges at 0, 10, 20 and 30 ns. The first sensor pulse starts after the edge
     at 0 and ends before the one at 10. The input is low for both samples, so the first stage has
     no record of that pulse to send on. The second pulse spans the edge at 20 ns. It starts 2 ns
@@ -98,16 +98,16 @@ lab:
     alignment matters. Even the shorter second pulse was sampled because an edge fell inside it. An
     optical parts counter can miss a passing object entirely if its sensor pulse fits between
     receiving edges.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A sensor is high only from 29 to 35 ns. Rising edges of its two-flop synchronizer are 16 ns
     apart starting at 0 ns. Both stages start low. Assume clean samples and zero clock-to-output
     delay for drawing the waveform. For how long is the second-stage output continuously high?
     Enter a whole number of nanoseconds.
-  answer: '16'
-  accept:
-    num: 16
-  explain: |
+  'answer': '16'
+  'accept':
+    'num': 16
+  'explain': |
     Put marks at 16, 32, 48 and 64 ns. Only the mark at 32 ns falls inside the high pulse. On that
     edge the first stage captures one. It keeps that one until 48 ns, even though the source has
     already fallen at 35 ns. At 48 ns the second stage captures the stored one while the first
@@ -118,15 +118,15 @@ lab:
     interval on each stored output as it moves through the stages. An answer of six nanoseconds
     measures the source pulse. The receiving register can change its stored value only on a
     sampling edge, so it cannot reproduce those two source transition times.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A sensor is high from 7 to 13 ns and from 17 to 23 ns, and low otherwise. Both stages start low
     and meet timing. Fill the settled second-stage output after every listed rising edge. Each
     uninterrupted run of ones is one high interval.
-  head:
-  - Edge (ns)
-  - Second stage
-  rows:
+  'head':
+  - 'Edge (ns)'
+  - 'Second stage'
+  'rows':
   - - '0'
     - '?'
   - - '10'
@@ -137,9 +137,9 @@ lab:
     - '?'
   - - '40'
     - '?'
-  values: '01'
-  answer: '00110'
-  explain: |
+  'values': '01'
+  'answer': '00110'
+  'explain': |
     Look for a receiving edge in the low gap between 13 and 17 ns. The surrounding edges are at 10
     and 20 ns, so the first stage never samples that gap. Those two edges both capture a high. At
     30 ns the first stage finally samples low again. Its stored output has gone high once and
@@ -150,16 +150,16 @@ lab:
     answer of two counts physical pulses on the sensor, or counts high readings without checking
     what came between them. The synchronizer has captured a high from each pulse. What it has
     missed in this case is the short low level that makes them separate events.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A receiving clock runs continuously with a 14 ns period. Its first synchronizer stage needs 2
     ns of high setup and 3 ns of high hold to sample a pulse reliably. Exact equality meets either
     minimum. What minimum pulse width guarantees that at least one edge satisfies both requirements
     for every possible pulse placement? Enter a whole number of nanoseconds.
-  answer: '19'
-  accept:
-    num: 19
-  explain: |
+  'answer': '19'
+  'accept':
+    'num': 19
+  'explain': |
     Slide a possible sampling edge along the high interval. At the beginning, exclude the first two
     nanoseconds so the input has time for setup. At the end, reserve the last three nanoseconds for
     hold. For a pulse of width $W$, the earliest and latest usable edge positions are then $W-2-3$
@@ -171,12 +171,12 @@ lab:
     fourteen-nanosecond pulse one nanosecond before an edge. That edge has too little setup, and by
     the next edge the pulse has ended. Length alone guarantees a clean sample only when the usable
     part covers an entire clock period.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A scope on a parts counter shows two sensor pulses, but the controller records one high
     interval. Explain to the technician how that can happen. Give edge and pulse times they could
     mark on the scope to test your explanation.
-  rubric:
+  'rubric':
   - |
     I placed the rising edges relative to both pulses and the low gap.
   - |

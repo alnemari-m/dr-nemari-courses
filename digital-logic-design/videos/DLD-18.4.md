@@ -1,28 +1,28 @@
 ---
-title: Choosing the detector’s reset state
-part: true
-code: DLD-18.4
-course: Digital Logic Design
-lecture: 18
-lecture_title: Implementing controllers
-idea: Reset places the sequence detector in the state representing zero matched bits, ready to process the first input.
-youtube: ''
-prev: DLD-18.3
-next: DLD-19.1
-lab:
-- type: guess
-  prompt: |
+'title': 'Choosing the detector’s reset state'
+'part': true
+'code': 'DLD-18.4'
+'course': 'Digital Logic Design'
+'lecture': 18
+'lecture_title': 'Implementing controllers'
+'idea': 'Reset places the sequence detector in the state representing zero matched bits, ready to process the first input.'
+'youtube': ''
+'prev': 'DLD-18.3'
+'next': 'DLD-19.1'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A detector for `011` uses `10` for Empty, `00` for Seen0 and `01` for Seen01. It holds
     Seen01. A rising edge sees reset and a data one together, and reset has priority. Which
     word should the register show after that edge if the next search must start fresh?
-  options:
+  'options':
   - |
     `00`, to clear both storage bits.
   - |
     `10`, to select Empty.
   - |
     `01`, to hold progress until the first fresh sample arrives.
-  reveal: |
+  'reveal': |
     Cover every data sample up to and including the reset edge. How many bits of the new search
     are left on the page? None. The state with that meaning is Empty, and the assignment card
     gives Empty the word `10`. Load that word. The one on the data line at the reset edge would
@@ -34,15 +34,15 @@ lab:
     would instead load `00`, the assigned word for Seen0. From there the same two fresh ones
     could finish a match with a leading zero that never arrived. The meaning of a reset state
     determines the word you need to put on the register pins.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     A detector for `010` uses three one-hot wires in this left-to-right order. Zero means the
     first zero matched, ZeroOne means `01` matched, and None means zero bits matched. Set the
     register word that reset must load.
-  width: 3
-  answer: '001'
-  show: none
-  explain: |
+  'width': 3
+  'answer': '001'
+  'show': 'none'
+  'explain': |
     Ask what the detector can claim about the new stream on the reset edge. It has received no
     data for that search, so it can claim neither the initial zero nor the following one. That
     selects None. Find None in the list of register wires. It occupies the rightmost position,
@@ -53,17 +53,17 @@ lab:
     named Zero, but that name refers to having seen a data value of zero. It already gives the
     search credit for one sample. Writing three zeros would leave the detector with no active
     one-hot state at all.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A radio wake-up detector looks for `110` and has already matched the first `1`. Its
     synchronous reset is asserted for one rising edge whose data input is also 1, and reset
     takes priority over sampling data. Reset is then released and the following rising edge
     samples another 1. How many leading bits of `110` are matched just after that first edge
     with reset released?
-  answer: '1'
-  accept:
-    num: 1
-  explain: |
+  'answer': '1'
+  'accept':
+    'num': 1
+  'explain': |
     Put a mark on the two edges mentioned in the question. At the first mark the detector holds
     the state for one matched bit and sees a data bit that would normally extend that match.
     Check reset before following any data arrow. Reset is asserted, so the value loaded on this
@@ -81,15 +81,15 @@ lab:
     That edge was used to load the starting state, so only the later one contributes a match. A
     radio receiver uses a defined starting state so bits received before a reset cannot supply
     part of a new wake-up command.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     A detector for `1001` has a reset fault. It starts the new search believing `10` has
     already matched. Set two **fresh input samples** that make it report a hit on the second
     sample. The left switch arrives first.
-  width: 2
-  answer: '01'
-  show: none
-  explain: |
+  'width': 2
+  'answer': '01'
+  'show': 'none'
+  'explain': |
     Write the pattern in four boxes and mark the first two boxes as credited by the faulty
     reset. They contain one and zero. Reading the two unfilled boxes from left to right gives
     zero followed by one. The first fresh zero extends the credited prefix to `100`. The
@@ -101,18 +101,18 @@ lab:
     empty would have seen just the two fresh bits and could not report a four-bit match yet.
     Choosing `10` supplies the beginning of the pattern again, leaving the last two positions
     in the supposed match filled in reverse order.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A frame detector starts empty and flags a hit whenever its last three accepted bits are
     `001`. Each high reset clears all progress, skips the data on that rising edge and gives no
     hit. Fill the hit waveform for the nine edges. Look for the first edge that can complete a
     fresh frame.
-  head:
-  - Edge
-  - Data
-  - Reset
-  - Hit
-  rows:
+  'head':
+  - 'Edge'
+  - 'Data'
+  - 'Reset'
+  - 'Hit'
+  'rows':
   - - '1'
     - '0'
     - '0'
@@ -149,9 +149,9 @@ lab:
     - '1'
     - '0'
     - '?'
-  values: '01'
-  answer: '000000001'
-  explain: |
+  'values': '01'
+  'answer': '000000001'
+  'explain': |
     Before reset, the first two edges supply the two zeros that could begin a frame. Edge 3
     presents the expected one but uses its clock edge for reset. Edge 4 also loads the empty
     state. Draw a line just after edge 4 and copy the remaining data with its edge numbers.
@@ -162,17 +162,17 @@ lab:
     zeros that can be followed immediately by a one occurs on edges 7 and 8. An answer of 6
     spots the printed group at edges 4 through 6. Its first zero fell on the second reset edge
     and never became part of the new search.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A detector flags each occurrence of `1100`. A test sends any four data bits, applies one
     reset edge with no data, then sends any two fresh bits. A fault makes reset preserve the
     old progress exactly as if the reset edge were skipped. Across all choices of the two data
     strings, how many tests produce a false flag on either fresh sample? Count each test once
     and enter a decimal count.
-  answer: '8'
-  accept:
-    num: 8
-  explain: |
+  'answer': '8'
+  'accept':
+    'num': 8
+  'explain': |
     A correct reset leaves only two fresh bits available, too few for a four-bit flag. For the
     faulty detector, join the old and fresh strings. A flag on the first fresh bit needs the
     old string to end in `110` and the first fresh bit to be zero. The first old bit and the
@@ -184,12 +184,12 @@ lab:
     the total is **8**. An answer of four can come from checking only the flag at the end of
     the test. A flag on the first fresh sample already exposes that the reset allowed earlier
     bits to count.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A detector for `1001` sometimes reports a hit after just two data edges following reset.
     Teach a technician how to tell whether reset is loading the state for `10` already matched.
     Specify the test inputs and what a working board would do.
-  rubric:
+  'rubric':
   - |
     I explained what progress a reset with priority should leave and when fresh data first
     counts.

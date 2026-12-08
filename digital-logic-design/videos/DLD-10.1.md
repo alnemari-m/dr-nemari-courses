@@ -1,26 +1,26 @@
 ---
-title: Reusing the adder for subtraction
-part: true
-code: DLD-10.1
-course: Digital Logic Design
-lecture: 10
-lecture_title: An arithmetic logic unit
-idea: Subtraction mode inverts every bit of the second operand and sets the adder’s carry input to one.
-youtube: ''
-prev: DLD-09.4
-next: DLD-10.2
-lab:
-- type: guess
-  prompt: |
+'title': 'Reusing the adder for subtraction'
+'part': true
+'code': 'DLD-10.1'
+'course': 'Digital Logic Design'
+'lecture': 10
+'lecture_title': 'An arithmetic logic unit'
+'idea': 'Subtraction mode inverts every bit of the second operand and sets the adder’s carry input to one.'
+'youtube': ''
+'prev': 'DLD-09.4'
+'next': 'DLD-10.2'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     Nine items are in stock and three leave. The first adder input is $1001$. The second already shows
     $1100$, the bitwise inverse of three. Which setting on the separate carry-in switch will make the four
     result wires show the stock left?
-  options:
+  'options':
   - |
     Drive carry in low. Flipping the four bits completed the subtraction.
   - |
     Drive carry in high. The flipped word still needs one unit.
-  reveal: |
+  'reveal': |
     Add what is already on the operand pins. Nine plus twelve is twenty-one. The four result wires keep
     the low four bits, so they show five. You can check that reading against the shelf. Removing three
     from nine should leave six. Raise the carry input and the full total becomes twenty-two, whose low
@@ -31,29 +31,29 @@ lab:
     the four-bit values. That is why the inverse together with the incoming one cancels the original
     amount at this width. Leaving carry low would make every withdrawal one unit too large, even though
     every bit of the second operand had been flipped correctly.
-- type: circuit
-  mode: play
-  prompt: |
+- 'type': 'circuit'
+  'mode': 'play'
+  'prompt': |
     Try both values of $B$ with mode $M$ low, then repeat with $M$ high. Watch **Pin**, the conditioned
     operand bit, and **Cin**, the separate carry input. Which gate lets the same switch pass or flip the
     data?
-  inputs:
-  - B
-  - M
-  gates:
-  - id: pin
-    type: XOR
-    in:
-    - B
-    - M
-  - id: cin
-    type: BUF
-    in:
-    - M
-  outputs:
-    Pin: pin
-    Cin: cin
-  explain: |
+  'inputs':
+  - 'B'
+  - 'M'
+  'gates':
+  - 'id': 'pin'
+    'type': 'XOR'
+    'in':
+    - 'B'
+    - 'M'
+  - 'id': 'cin'
+    'type': 'BUF'
+    'in':
+    - 'M'
+  'outputs':
+    'Pin': 'pin'
+    'Cin': 'cin'
+  'explain': |
     Hold the mode at zero and try both data values. The desired outputs are zero for data zero and one for
     data one. Now hold the mode at one. This time the desired outputs are one for data zero and zero for
     data one. Looking over the four trials, the output is high exactly when the data and mode inputs
@@ -63,14 +63,14 @@ lab:
     the mode is zero, so it would lose a high data bit in addition mode. OR forces a high whenever the
     mode is one, so it would keep a high data bit high in subtraction mode. An XOR in front of each
     second-operand pin lets a single shared mode wire select the correct version of every data bit.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     A dispenser computes twelve minus five using four bits. Carry in is already high. Set **only the four
     second-operand pins** seen by the adder. Use the unsigned readout to check the value you put there.
-  width: 4
-  answer: '1010'
-  show: unsigned
-  explain: |
+  'width': 4
+  'answer': '1010'
+  'show': 'unsigned'
+  'explain': |
     Start with the amount to be removed. Five written as a four-bit word is $0101$. In subtraction mode
     the hardware flips each of those four bits before sending the word to the second operand pins. Reading
     from the left, the zeros become ones and the ones become zeros, giving $1010$. Its high bits have
@@ -86,14 +86,14 @@ lab:
     The high carry input would then add the extra one a second time, leaving eight tokens on the display.
     A dispenser controller can share the same adder for stocking and dispensing by switching the second
     operand between its original and inverted bits and setting the carry input to match the mode.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     Switch the five-bit board to subtraction with $A=00110$ and $B=01001$. Set the **result** wires after
     the adder settles. Keep all five bits, most significant first.
-  width: 5
-  answer: '11101'
-  show: none
-  explain: |
+  'width': 5
+  'answer': '11101'
+  'show': 'none'
+  'explain': |
     Leave the first operand at $00110$. Subtraction mode flips every bit of the second operand, changing
     $01001$ to $10110$. The carry input at the lowest column is also one. In ordinary unsigned values the
     adder therefore receives six, twenty-two and one. Their sum is twenty-nine, whose five-bit
@@ -105,15 +105,15 @@ lab:
     pattern $11100$ represents negative four and comes from adding the flipped operand without the
     incoming unit. The low carry pin supplies that unit even when there is no carry out of the top
     position.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     On an eight-bit board, three original $B$ bits are tied to zero. Replace the XOR at each fixed bit
     with a wire. The other five data bits still vary. Counting the carry input, how many **adder input
     pins** does the mode wire now drive directly?
-  answer: '4'
-  accept:
-    num: 4
-  explain: |
+  'answer': '4'
+  'accept':
+    'num': 4
+  'explain': |
     Pick one of the three positions whose original data bit is zero. In addition mode a zero must reach
     that adder pin. In subtraction mode its inverse, a one, must reach the pin. The pin thus needs exactly
     the mode signal in both cases. All three fixed positions behave this way, so the mode wire can branch
@@ -124,15 +124,15 @@ lab:
     data as well as the mode. The mode drives an input of each of those gates, but the gate output drives
     the corresponding adder pin. Counting nine would include all eight operand pins plus carry. Only **4**
     adder pins have direct connections to the mode wire in this layout.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     In subtraction mode the board should compute $10011-00110$. Carry in is high, but one XOR passes its
     original $B$ bit. The five result pins show $01111$. Which XOR failed? Enter its bit index, with zero
     at the right.
-  answer: '1'
-  accept:
-    num: 1
-  explain: |
+  'answer': '1'
+  'accept':
+    'num': 1
+  'explain': |
     Work out the healthy answer first. The first operand is nineteen and the second is six, so the
     intended difference is thirteen, or $01101$. The observed result $01111$ is fifteen. A single wrongly
     conditioned input has therefore raised the result by two. Changing the second operand at bit one
@@ -144,11 +144,11 @@ lab:
     gives forty-seven. Its low five bits represent fifteen, just as observed. Answering two confuses the
     change in value with the bit index. A weight of two belongs to bit **1** when numbering begins at
     zero.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A teammate wired the mode signal to all the operand XOR gates and left the carry input low. Talk them
     through a withdrawal, show the reading their board produces and explain the one wire you would add.
-  rubric:
+  'rubric':
   - |
     I said what the mode signal does to each second-operand bit in both modes.
   - |

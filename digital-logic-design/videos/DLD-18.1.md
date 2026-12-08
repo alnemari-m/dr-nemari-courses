@@ -1,28 +1,28 @@
 ---
-title: Assigning binary state codes
-part: true
-code: DLD-18.1
-course: Digital Logic Design
-lecture: 18
-lecture_title: Implementing controllers
-idea: Three controller states fit in a two-bit binary state register with one unused code.
-youtube: ''
-prev: DLD-17.4
-next: DLD-18.2
-lab:
-- type: guess
-  prompt: |
+'title': 'Assigning binary state codes'
+'part': true
+'code': 'DLD-18.1'
+'course': 'Digital Logic Design'
+'lecture': 18
+'lecture_title': 'Implementing controllers'
+'idea': 'Three controller states fit in a two-bit binary state register with one unused code.'
+'youtube': ''
+'prev': 'DLD-17.4'
+'next': 'DLD-18.2'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A sampler must remember which of Rest, Draw and Seal it occupies, even while every input
     stays quiet. You can wire flip-flops to store a binary word and give each state its own
     word. Which is the smallest register you could use?
-  options:
+  'options':
   - |
     One flip-flop, by treating a low wire as the resting state.
   - |
     Three flip-flops, by giving each state its own wire.
   - |
     Two flip-flops, with one stored word left over.
-  reveal: |
+  'reveal': |
     Try making the assignment card with a single switch. Put Rest beside zero and Draw beside
     one. To add Seal you would have to erase a name or let one reading mean two things.
     Changing the order of the names leaves you with the same shortage. Now add a second switch.
@@ -34,20 +34,20 @@ lab:
     no assigned state. Two flip-flops are therefore sufficient, and the failed one-switch card
     shows why two is the minimum. Using three flip-flops and raising one wire per state works
     too, but overlooks the possibility of naming states with combinations of switch settings.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A lifting fixture assigns `00` to Home, `10` to Grip and `11` to Lift. A technician reads
     the two state probes in the same order as the card and sees `10`. Which state should they
     record?
-  options:
+  'options':
   - |
     Home
   - |
     Grip
   - |
     Lift
-  correct: 1
-  explain: |
+  'correct': 1
+  'explain': |
     Write the probe word beside the three entries on the assignment card. The left bit is one,
     so Home drops out straight away. Grip and Lift both use a one in that position. Read the
     right bit to settle the choice. Its zero agrees with Grip, while Lift requires a one there.
@@ -59,15 +59,15 @@ lab:
     two, which suggests position two in a list numbered from zero. The designer supplies an
     explicit code for each name. The order in which the three names appear on the card has no
     effect on those assignments.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     A washer uses the smallest binary register for three states. The assignment card lists
     unsigned decimal codes Fill = 2, Wash = 0 and Drain = 3. Set the two switches to the
     **unused** word and read its unsigned value. The left bit has weight two.
-  width: 2
-  answer: '01'
-  show: unsigned
-  explain: |
+  'width': 2
+  'answer': '01'
+  'show': 'unsigned'
+  'explain': |
     Work out the register width before looking for the gap. One flip-flop offers two possible
     stored values, so two states would have to share a value if you tried to fit Fill, Wash and
     Drain into one bit. Two flip-flops offer $2^2 = 4$ different patterns. That is enough room
@@ -84,15 +84,15 @@ lab:
     numerical position says nothing by itself about when the washer enters that state. In a
     washer controller, the logic that opens the drain valve can decode the particular pattern
     assigned to Drain.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A valve controller gains a ninth operating state. Every state needs a distinct binary word
     and there are no reserved codes. What is the smallest state register width it can use?
     Enter a decimal number of bits.
-  answer: '4'
-  accept:
-    num: 4
-  explain: |
+  'answer': '4'
+  'accept':
+    'num': 4
+  'explain': |
     Start at three bits because two bits give only four possible words. With three bits there
     are $2^3=8$ choices. You can assign those words to eight states one at a time, but the
     ninth state would need a word already in use. Add a fourth bit and there are $2^4=16$
@@ -104,17 +104,17 @@ lab:
     `1000`. Use four positions for every state in this assignment, padding the smaller values
     on the left. Answering three because the controller only gained a single state misses the
     boundary. The old eight states already used every word the three positions could hold.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A service probe hides the left bit. The assigned three-bit words are `001`, `010`, `100`,
     `101`, `110` and `111`. For each visible reading, try each value of the hidden bit. Mark
     one if the completed word belongs to a state, zero otherwise. Which readings could
     represent a pair of states? Count each indistinguishable pair once.
-  head:
-  - Visible reading
-  - Possible with hidden 0
-  - Possible with hidden 1
-  rows:
+  'head':
+  - 'Visible reading'
+  - 'Possible with hidden 0'
+  - 'Possible with hidden 1'
+  'rows':
   - - '00'
     - '?'
     - '?'
@@ -127,9 +127,9 @@ lab:
   - - '11'
     - '?'
     - '?'
-  values: '01'
-  answer: '01111101'
-  explain: |
+  'values': '01'
+  'answer': '01111101'
+  'explain': |
     For a visible `00`, restore the hidden bit at the left. The possibilities are `000` and
     `100`. Only the second word appears on the assignment card, so mark zero then one in the
     first row. For `01`, both `001` and `101` appear. For `10`, the list likewise contains both
@@ -141,16 +141,16 @@ lab:
     looking for duplicate endings. Only `01` and `10` occur twice. Counting four mistakes the
     number of states affected for the number of distinct pairs. Observing either member of a
     pair creates the same ambiguity about its partner.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     An instrument needs five measurement states and two service states. In every binary state
     code the leftmost bit must be 0 for measurement and 1 for service. All codes have the same
     width. What is the smallest total width that permits distinct codes under this rule? Enter
     a decimal number of bits, including the leftmost bit.
-  answer: '4'
-  accept:
-    num: 4
-  explain: |
+  'answer': '4'
+  'accept':
+    'num': 4
+  'explain': |
     Reserve the leftmost bit before assigning any names. Inside the measurement group that bit
     is fixed at zero, so the remaining positions alone have to distinguish five states. Two
     remaining bits give only four endings. Three remaining bits give eight endings, enough for
@@ -162,13 +162,13 @@ lab:
     answer of three comes from putting all seven names in one pool and observing that eight
     codes are available. Exactly four of the three-bit codes begin with zero, so that pool runs
     out of permitted measurement codes while it still has unused service codes.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     You hand a technician the sampler's card with `10` for Rest, `00` for Draw and `11` for
     Seal. They plan to add one to the word when the sampler moves from Rest to Draw. Use the
     probes to explain what the technician should expect and why this register has a spare
     pattern.
-  rubric:
+  'rubric':
   - |
     I showed why one bit cannot distinguish three states and counted the patterns available
     with two bits.

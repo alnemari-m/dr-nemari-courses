@@ -1,28 +1,28 @@
 ---
-title: Translating a self-loop into a row
-part: true
-code: DLD-17.4
-course: Digital Logic Design
-lecture: 17
-lecture_title: Finite-state models
-idea: A detector’s self-loop on zero gives a transition-table row whose next state equals its current state for input zero.
-youtube: ''
-prev: DLD-17.3
-next: DLD-18.1
-lab:
-- type: guess
-  prompt: |
+'title': 'Translating a self-loop into a row'
+'part': true
+'code': 'DLD-17.4'
+'course': 'Digital Logic Design'
+'lecture': 17
+'lecture_title': 'Finite-state models'
+'idea': 'A detector’s self-loop on zero gives a transition-table row whose next state equals its current state for input zero.'
+'youtube': ''
+'prev': 'DLD-17.3'
+'next': 'DLD-18.1'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A tap detector is in OneTap. The arrow marked zero curves from OneTap back to OneTap. The
     arrow marked one goes from OneTap to Done. You sample a quiet zero while converting the
     drawing into a table. What should you put in the next-state cell for this edge?
-  options:
+  'options':
   - |
     Waiting, since the tap input has gone quiet.
   - |
     Leave the cell empty, since the detector made no move.
   - |
     OneTap, so the next edge starts with the first tap still remembered.
-  reveal: |
+  'reveal': |
     Trace the zero arrow with a finger from its tail all the way to its tip. Both ends touch
     OneTap. On this edge the register must load the value for OneTap again. Put OneTap in the
     next-state cell. You can test your entry with one more sample. If that sample is one, look
@@ -33,15 +33,15 @@ lab:
     like the start of a new pair. Leaving the cell blank also loses an instruction the circuit
     needs. The zero arrived on a real clock edge, and the table has to say what the register
     should hold after that edge just as it does for an arrow between two different circles.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     A tone detector's table gives two destinations from Echo. Input zero goes to End, and input
     one goes to Echo. You are labeling the self-loop on the diagram. Set the single switch to
     the input that belongs on that loop.
-  width: 1
-  answer: '1'
-  show: none
-  explain: |
+  'width': 1
+  'answer': '1'
+  'show': 'none'
+  'explain': |
     Start with the two rows that name Echo as their current state. For the first row, draw a
     tail at Echo, write zero on the line and place the tip at End. It takes you to a different
     circle. For the second row, start at Echo again and follow the destination column back to
@@ -51,17 +51,17 @@ lab:
     row lets you stay in Echo for every sample in that run, exactly the behavior of the loop
     you drew. Choosing zero would make the drawing keep the detector listening in Echo on a
     sample that the original table explicitly uses to end its stay there.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     In a cable tester's fault detector, a 1 takes Clear to Watch and a 1 takes Watch to Fault.
     The arrow for input 0 at Watch loops back to Watch. Starting in Clear, the detector samples
     1, then 0, then 0. What state name belongs in the next-state cell of the transition-table
     row used for the final sample?
-  answer: Watch
-  accept:
-    text:
-    - Watch
-  explain: |
+  'answer': 'Watch'
+  'accept':
+    'text':
+    - 'Watch'
+  'explain': |
     Start with the name Clear in the current-state column for the first sample. The input is 1,
     so follow the arrow from Clear to Watch. Carry its destination forward as the current state
     for the second sample. That sample is 0, so you follow the loop that starts at Watch and
@@ -77,32 +77,32 @@ lab:
     arrow drawn at Watch explicitly preserves that memory. In a cable tester, the loop can keep
     a first fault on record across quiet samples so a later fault can move the tester into its
     Fault state.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A vibration detector starts each test in Armed. One loop covers either two-bit word ending
     in zero. Another loop is labeled `11`, and `01` leads to Trip. Expand the drawing into
     exact input rows. Set the next-state bit to one for Armed and zero for Trip. Count the
     exact inputs that keep the detector in Armed.
-  head:
-  - Current state
-  - Input word
-  - Next is Armed
-  rows:
-  - - Armed
+  'head':
+  - 'Current state'
+  - 'Input word'
+  - 'Next is Armed'
+  'rows':
+  - - 'Armed'
     - '00'
     - '?'
-  - - Armed
+  - - 'Armed'
     - '01'
     - '?'
-  - - Armed
+  - - 'Armed'
     - '10'
     - '?'
-  - - Armed
+  - - 'Armed'
     - '11'
     - '?'
-  values: '01'
-  answer: '1011'
-  explain: |
+  'values': '01'
+  'answer': '1011'
+  'explain': |
     Write the four possible inputs in binary order. The words are `00`, `01`, `10` and `11`.
     Both `00` and `10` end in zero. Draw a mark beside each of these words because the first
     loop covers both table rows. The loop labeled `11` contributes one more mark, giving **3**
@@ -113,51 +113,51 @@ lab:
     ways to stay. An answer of two counts the curved arrows actually drawn on the diagram. A
     designer can save space by writing a condition on an arrow that covers several inputs.
     Expanding that condition into exact input words costs one row for every word it covers.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A level detector loops on zero at Idle and Seen. A one takes Idle to Seen and Seen to High.
     High goes to Idle on zero and loops on one. Audit the proposed table. Mark one if the
     proposed destination **needs correction**, zero if it agrees with the drawing.
-  head:
-  - Row
-  - Current
-  - Input
-  - Proposed next
-  - Needs correction
-  rows:
+  'head':
+  - 'Row'
+  - 'Current'
+  - 'Input'
+  - 'Proposed next'
+  - 'Needs correction'
+  'rows':
   - - '1'
-    - Idle
+    - 'Idle'
     - '0'
-    - Idle
+    - 'Idle'
     - '?'
   - - '2'
-    - Idle
+    - 'Idle'
     - '1'
-    - Seen
+    - 'Seen'
     - '?'
   - - '3'
-    - Seen
+    - 'Seen'
     - '0'
-    - Idle
+    - 'Idle'
     - '?'
   - - '4'
-    - Seen
+    - 'Seen'
     - '1'
-    - High
+    - 'High'
     - '?'
   - - '5'
-    - High
+    - 'High'
     - '0'
-    - Idle
+    - 'Idle'
     - '?'
   - - '6'
-    - High
+    - 'High'
     - '1'
-    - High
+    - 'High'
     - '?'
-  values: '01'
-  answer: '001000'
-  explain: |
+  'values': '01'
+  'answer': '001000'
+  'explain': |
     Check the loops first. Idle on zero should show Idle in both state columns, as row 1 does.
     Seen on zero should show Seen in both columns, yet row 3 ends at Idle. High has its loop on
     one, which row 6 records correctly. Now check the three moves between different circles.
@@ -169,44 +169,44 @@ lab:
     table would drop back to Idle and then reach only Seen. Blaming row 5 because it also goes
     to Idle on zero overlooks the source state. The diagram gives two different instructions
     for zero at Seen and at High.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     Recover the inputs from a state trace. Low goes to Mid on one, Mid to High on zero, and
     High to Low on one. Each state's other binary input loops. The detector starts in Low. Fill
     the sample that could have produced each recorded edge.
-  head:
-  - Edge
-  - Before
-  - After
-  - Sampled input
-  rows:
+  'head':
+  - 'Edge'
+  - 'Before'
+  - 'After'
+  - 'Sampled input'
+  'rows':
   - - '1'
-    - Low
-    - Low
+    - 'Low'
+    - 'Low'
     - '?'
   - - '2'
-    - Low
-    - Mid
+    - 'Low'
+    - 'Mid'
     - '?'
   - - '3'
-    - Mid
-    - Mid
+    - 'Mid'
+    - 'Mid'
     - '?'
   - - '4'
-    - Mid
-    - High
+    - 'Mid'
+    - 'High'
     - '?'
   - - '5'
-    - High
-    - High
+    - 'High'
+    - 'High'
     - '?'
   - - '6'
-    - High
-    - Low
+    - 'High'
+    - 'Low'
     - '?'
-  values: '01'
-  answer: '011001'
-  explain: |
+  'values': '01'
+  'answer': '011001'
+  'explain': |
     Place a space between each pair of consecutive state names. Each space stands for one edge
     and needs one input. The first pair stays in Low. A one leaves Low, so a zero fills that
     space. Low to Mid then requires one. The next pair stays in Mid, where zero would leave for
@@ -218,13 +218,13 @@ lab:
     zero, one and zero respectively. Filling the other spaces from the three named exits
     reproduces the trace. Putting a zero at every repeated state would send the controller out
     of Mid one edge early.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A builder leaves every self-loop row blank on the cable tester because the state name stays
     the same. Clear and Watch each loop on zero. A one advances Clear to Watch or Watch to
     Fault. Teach the builder how to fill the Watch row for zero. Use samples `1001` from Clear
     to show why that row matters when another fault arrives.
-  rubric:
+  'rubric':
   - |
     I identified the current state and input that select the Watch loop.
   - |

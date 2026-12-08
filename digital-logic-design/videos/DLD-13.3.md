@@ -1,28 +1,28 @@
 ---
-title: Sampling on a clock edge
-part: true
-code: DLD-13.3
-course: Digital Logic Design
-lecture: 13
-lecture_title: Storing a bit
-idea: A rising-edge D flip-flop stores the data value present at the rising edge when setup and hold requirements are met.
-youtube: ''
-prev: DLD-13.2
-next: DLD-13.4
-lab:
-- type: guess
-  prompt: |
+'title': 'Sampling on a clock edge'
+'part': true
+'code': 'DLD-13.3'
+'course': 'Digital Logic Design'
+'lecture': 13
+'lecture_title': 'Storing a bit'
+'idea': 'A rising-edge D flip-flop stores the data value present at the rising edge when setup and hold requirements are met.'
+'youtube': ''
+'prev': 'DLD-13.2'
+'next': 'DLD-13.4'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A rising-edge flip-flop stores zero. Its clock rises with $D=1$. After $Q$ settles, you flip $D$
     to zero while the clock is still high. All timing requirements are met. When will $Q$ first show
     that zero if you leave $D$ alone?
-  options:
+  'options':
   - |
     When the data switch moves
   - |
     At the clock's fall, after the output delay
   - |
     After the next rising clock edge
-  reveal: |
+  'reveal': |
     The next rising edge captures the zero. Start by marking the rise that has already happened. The
     switch read one at that instant, so the flip-flop accepted a one and its output had time to
     settle high. Moving the data switch later changes the value waiting at the input. The clock
@@ -34,20 +34,20 @@ lab:
     eventually see on the output pin. Predicting an immediate response to the switch movement is
     exactly how you would trace an enabled D latch. To trace this flip-flop, mark the upward
     transitions on the clock and read the switch only at those marks.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A rising-edge flip-flop starts at $Q=0$. The clock rises at 3, 15 and 27 ns and falls at 9 and
     21 ns. Data rises at 7 ns and stays high. Setup and hold are met. Select the scope mark at which
     the first one is captured.
-  options:
+  'options':
   - |
     7 ns, when data goes high
   - |
     9 ns, at the next change on the clock
   - |
     15 ns, at the next rising edge
-  correct: 2
-  explain: |
+  'correct': 2
+  'explain': |
     Write the three rising clock times on a line, leaving room underneath for the data at each one.
     At three nanoseconds data is low, so the first capture preserves the stored zero. The input goes
     high at seven. The clock is already high then, and the change at nine takes it downward. The
@@ -58,15 +58,15 @@ lab:
     is the next clock event of any kind, which makes it a tempting answer. Its direction rules it
     out on this device. The input at twenty-seven is also one, but by that edge the flip-flop has
     already held the requested sample for a whole clock cycle.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A wind gauge reads a flag on rising edges. The flag starts high, falls at 8 ns and rises at 18
     ns. The clock falls at 10, 20, 30 and 40 ns. Setup and hold are met. Fill the sample at
     **every** rising edge, including repeats.
-  head:
-  - Rising edge (ns)
-  - Captured bit
-  rows:
+  'head':
+  - 'Rising edge (ns)'
+  - 'Captured bit'
+  'rows':
   - - '5'
     - '?'
   - - '15'
@@ -75,9 +75,9 @@ lab:
     - '?'
   - - '35'
     - '?'
-  values: '01'
-  answer: '1011'
-  explain: |
+  'values': '01'
+  'answer': '1011'
+  'explain': |
     Mark the four upward clock transitions on a time axis. At each mark, read the level already
     present on the data wire. The flag starts high and its first change is at 8 ns, so the 5 ns edge
     captures one. The flag is low from 8 ns until 18 ns, which puts the 15 ns edge inside the low
@@ -93,46 +93,46 @@ lab:
     edges, and this device samples on a rising edge. A wind gauge can use such a flip-flop to take a
     direction reading at a particular clock instant and present a steady bit to the rest of the
     instrument between readings.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     Audit four independent tests of a rising-edge flip-flop with setup and hold met. Each claimed
     value was reported after settling. Set your own expected $Q$ in the last column, then compare it
     with the technician's claim on each row.
-  head:
-  - Row
-  - Q before
-  - Clock
-  - D
-  - Claimed Q
-  - Expected Q
-  rows:
+  'head':
+  - 'Row'
+  - 'Q before'
+  - 'Clock'
+  - 'D'
+  - 'Claimed Q'
+  - 'Expected Q'
+  'rows':
   - - '1'
     - '0'
-    - rises
+    - 'rises'
     - '1'
     - '1'
     - '?'
   - - '2'
     - '1'
-    - falls
+    - 'falls'
     - '0'
     - '1'
     - '?'
   - - '3'
     - '1'
-    - rises
+    - 'rises'
     - '1'
     - '0'
     - '?'
   - - '4'
     - '0'
-    - falls
+    - 'falls'
     - '1'
     - '0'
     - '?'
-  values: '01'
-  answer: '1110'
-  explain: |
+  'values': '01'
+  'answer': '1110'
+  'explain': |
     Separate the two rising transitions first. In row one the data is one while the old output is
     zero. The rising edge stores the one, exactly as the row claims. In row three the data is also
     one. This time the old output already holds a one. Storing it again leaves the output high, so
@@ -143,15 +143,15 @@ lab:
     clock direction. Choosing row two because its final output differs from its data would apply the
     sampling rule at a falling edge. Expecting a toggle at every rising edge leads to the mistake in
     row three. The captured data determines whether a visible change occurs.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A rising-edge D flip-flop initially stores one. At six successive rising edges its data pin
     reads `100110`, earliest sample first. Setup and hold are met, and $Q$ settles between edges.
     How many times does $Q$ change value as a result of these six captures? Enter a decimal count.
-  answer: '3'
-  accept:
-    num: 3
-  explain: |
+  'answer': '3'
+  'accept':
+    'num': 3
+  'explain': |
     Put the initial one immediately to the left of the six sampled bits. This gives you the previous
     value against which to compare the first sample. The first edge captures one over one and the
     output stays high. The second captures zero over one and produces a fall. The third captures
@@ -162,16 +162,16 @@ lab:
     state and the captures into runs of equal bits. The groups read as ones, zeros, ones and finally
     a zero. Three boundaries separate those four runs. An answer of six counts clock edges, each of
     which performs a capture even when the bit already in storage equals the new reading.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     An inverter connects $Q$ of a rising-edge D flip-flop back to $D$. Initially $Q=0$ and the
     inverter has settled. Timing requirements are met and the feedback settles well before each next
     rising edge. Number the rising edges starting at 1. On which numbered rising edge does the
     output make its third fall? Enter the decimal edge number.
-  answer: '6'
-  accept:
-    num: 6
-  explain: |
+  'answer': '6'
+  'accept':
+    'num': 6
+  'explain': |
     Start just before the first edge. The stored zero makes the inverter drive a one onto the data
     pin. The first edge captures that one, so the output rises. The inverter then supplies a zero
     ready for the next capture. At the second rising clock edge the stored bit falls to zero. The
@@ -182,12 +182,12 @@ lab:
     six as the answer. Choosing edge three counts every stored-bit change as a fall and overlooks
     its direction. The inverted data that appears after each capture waits for another rising clock
     edge before it can change the stored bit again.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     An inverter connects $Q$ back to $D$. A classmate expects the two pins to keep flipping while
     the clock stays high. Start at $Q=0$. Talk them through two rising edges and the high interval
     between them. Include when the returning data must be steady for each capture.
-  rubric:
+  'rubric':
   - |
     I read the inverter output just before the first rise and named the bit that was captured.
   - |

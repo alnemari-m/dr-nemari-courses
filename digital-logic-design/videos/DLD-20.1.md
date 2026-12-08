@@ -1,27 +1,27 @@
 ---
-title: Tracking a pattern prefix
-part: true
-code: DLD-20.1
-course: Digital Logic Design
-lecture: 20
-lecture_title: A sequence detector
-idea: Each state in the Mealy detector records the longest suffix of the input history that is a proper prefix of 101.
-youtube: ''
-prev: DLD-19.4
-next: DLD-20.2
-lab:
-- type: guess
-  prompt: |
+'title': 'Tracking a pattern prefix'
+'part': true
+'code': 'DLD-20.1'
+'course': 'Digital Logic Design'
+'lecture': 20
+'lecture_title': 'A sequence detector'
+'idea': 'Each state in the Mealy detector records the longest suffix of the input history that is a proper prefix of 101.'
+'youtube': ''
+'prev': 'DLD-19.4'
+'next': 'DLD-20.2'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     Feed `011` into a reader looking for `101` and pause the tape. You may leave one part of the
     tape visible as a head start for the next bit. Which part should the reader remember?
-  options:
+  'options':
   - |
     The older `01`, because it already contains two bits of the marker.
   - |
     The final `1`, because it could start a marker here.
   - |
     Nothing, because the second `1` interrupted the first attempt.
-  reveal: |
+  'reveal': |
     Put a finger on the newest bit of `011` and try extending the tape with a zero and then a one.
     The last three bits now read `101`. The marker began at the one under your finger. Clearing the
     reader when the second one arrived would lose that start. Keeping the older pair would also be
@@ -32,16 +32,16 @@ lab:
     two-bit start of the marker would have to be `10`. The last bit on its own is `1`, which does
     fit. That comparison gives the reader a general rule. Keep the longest ending of the history
     that can still serve as the beginning of the marker.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     Make state cards for a Mealy detector that signals `101` as it arrives. Mark `1` beside each
     proper prefix that needs a card and `0` beside any candidate to leave out. Include the reset
     state.
-  head:
-  - Candidate
-  - Needs a card?
-  rows:
-  - - Empty string
+  'head':
+  - 'Candidate'
+  - 'Needs a card?'
+  'rows':
+  - - 'Empty string'
     - '?'
   - - '1'
     - '?'
@@ -49,9 +49,9 @@ lab:
     - '?'
   - - '101'
     - '?'
-  values: '01'
-  answer: '1110'
-  explain: |
+  'values': '01'
+  'answer': '1110'
+  'explain': |
     Write the marker left to right and place a pencil mark before its first character. The
     characters to the left of the mark form the empty prefix, so you need one card even before any
     bits have arrived. Slide the mark past the first one to get the prefix `1`. Slide it past the
@@ -62,25 +62,25 @@ lab:
     and two. Four cards would include the whole string `101` as another proper prefix. The Mealy
     detector signals the completion on the arriving bit, so the list of partial prefixes has no
     length-three entry.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     Both trials start with a trailing `1` in state One. One bit arrives in each trial. The logger
     shows the state afterward. Fill the missing input for each row. Ten means the detector
     remembers a trailing `10`.
-  head:
-  - Before
-  - After
-  - Input
-  rows:
-  - - One
-    - One
+  'head':
+  - 'Before'
+  - 'After'
+  - 'Input'
+  'rows':
+  - - 'One'
+    - 'One'
     - '?'
-  - - One
-    - Ten
+  - - 'One'
+    - 'Ten'
     - '?'
-  values: '01'
-  answer: '10'
-  explain: |
+  'values': '01'
+  'answer': '10'
+  'explain': |
     Try the two possible extensions of the stored one. Appending zero gives `10`, exactly the
     two-bit beginning of the marker. Appending one gives `11`. Its final one can begin a marker, so
     the state name is still One. That assigns a one to the input in the first row and a zero in the
@@ -91,17 +91,17 @@ lab:
     put while a zero extends the prefix it marks. Choosing zero in the first row because the old
     one is still somewhere in the stream would make the detector miss the longer available ending.
     The state describes the best starting point at this particular edge.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A diagnostic reader receives `110`, then one more `0`. At each pause mark exactly one state
     with `1` and the other two with `0`. Choose the longest ending of the history that is a proper
     prefix of `101`.
-  head:
-  - History
-  - Empty (length 0)
-  - One (length 1)
-  - Ten (length 2)
-  rows:
+  'head':
+  - 'History'
+  - 'Empty (length 0)'
+  - 'One (length 1)'
+  - 'Ten (length 2)'
+  'rows':
   - - '1'
     - '?'
     - '?'
@@ -118,9 +118,9 @@ lab:
     - '?'
     - '?'
     - '?'
-  values: '01'
-  answer: '010010001100'
-  explain: |
+  'values': '01'
+  'answer': '010010001100'
+  'explain': |
     The first one starts a marker. The second one starts a fresh candidate, so both of the first
     two rows select One. Adding zero gives the history `110`, which ends in `10`. Select Ten in
     that row. Now append the last zero. The two bits on the right are `00`, so the two-bit prefix
@@ -131,19 +131,19 @@ lab:
     would report a completed marker on this new bit. The last three actual bits would be `001`, so
     that report would be false. Keeping length two after the last zero amounts to saving a partial
     marker that ended one sample ago. Each saved prefix must reach the present end of the stream.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A test fixture saved the history `00110`. Choose a replacement history that leaves the reader
     in the same prefix state for `101`. Start from reset and read each option left to right.
-  options:
+  'options':
   - |
     A. `1001`
   - |
     B. `0100`
   - |
     C. `01110`
-  correct: 2
-  explain: |
+  'correct': 2
+  'explain': |
     Underline the final two bits of the saved history. They are `10`, the longest proper prefix the
     detector can store. Choice A ends in `01`, leaving only its final one available to start a
     marker. Choice B ends in `00`, which leaves the empty prefix. Choice C ends in `10` and
@@ -154,16 +154,16 @@ lab:
     one only starts a marker. B may look promising because it contains `10` inside it. The zero
     that comes after that pair has already used the next input position, so a future one cannot
     finish that earlier attempt.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     An overlapping `101` detector starts with prefix length zero and keeps a final `1` after a
     match. A logger recovered the stored length after each edge but lost the input trace. Fill in
     the five missing samples.
-  head:
-  - Edge
-  - Length after
-  - Input
-  rows:
+  'head':
+  - 'Edge'
+  - 'Length after'
+  - 'Input'
+  'rows':
   - - '1'
     - '0'
     - '?'
@@ -179,9 +179,9 @@ lab:
   - - '5'
     - '0'
     - '?'
-  values: '01'
-  answer: '01100'
-  explain: |
+  'values': '01'
+  'answer': '01100'
+  'explain': |
     Read each change from the previous length to the newly logged length. From reset, the first
     zero length means the input was zero, since a one would already have started the prefix. The
     move from zero to one at the second edge needs a one. Remaining at length one on the third edge
@@ -193,11 +193,11 @@ lab:
     only candidate. The five input bits are `01100`. Checking the endings one by one reproduces the
     log. Simply writing whether each length is positive would give `01110`, which wrongly assigns a
     one to the edge that extends `1` to `10`.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     Explain to someone building a `101` reader how to discard old bits safely. Use `1100` as an
     example and tell them what a one on the following edge would do.
-  rubric:
+  'rubric':
   - |
     I listed the possible proper prefixes, including the empty string.
   - |

@@ -1,28 +1,28 @@
 ---
-title: Tracing simultaneous reset and enable
-part: true
-code: DLD-15.4
-course: Digital Logic Design
-lecture: 15
-lecture_title: Register structures
-idea: If synchronous reset has priority over load enable, their simultaneous assertion at the active edge loads the reset value.
-youtube: ''
-prev: DLD-15.3
-next: DLD-16.1
-lab:
-- type: guess
-  prompt: |
+'title': 'Tracing simultaneous reset and enable'
+'part': true
+'code': 'DLD-15.4'
+'course': 'Digital Logic Design'
+'lecture': 15
+'lecture_title': 'Register structures'
+'idea': 'If synchronous reset has priority over load enable, their simultaneous assertion at the active edge loads the reset value.'
+'youtube': ''
+'prev': 'DLD-15.3'
+'next': 'DLD-16.1'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A fan controller holds speed `11`. Its designer gives synchronous reset first priority and sets the
     default speed to `01`. At a rising edge you press reset and load together while the speed switches read
     `10`. Which speed will be stored when the outputs settle?
-  options:
+  'options':
   - |
     `10`, the requested speed.
   - |
     `01`, the default speed.
   - |
     `11`, the speed from before the two requests.
-  reveal: |
+  'reveal': |
     At the edge, lay the three possible settings side by side. The stored setting supplies `11` for a hold,
     the switches supply `10` for a load, and the reset wiring supplies `01`. Read the reset control first.
     It is high, so the flip-flops take the two bits from the reset wiring. The speed after the edge is
@@ -33,20 +33,20 @@ lab:
     for a future edge. The fan keeps the default speed until such an edge arrives. Predicting `10` at the
     original edge gives the load control first choice. Predicting `11` assumes the two requests cancel each
     other. The specified priority gives a definite result even in a collision.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A gate display holds 3 and synchronously resets to 5. On the next rising edge reset is high, enable is
     low and reset has priority. A technician predicts a hold. Which reading and explanation fit the display
     after the edge?
-  options:
+  'options':
   - |
     3, because a low enable holds the old code.
   - |
     0, because asserting reset clears every storage bit.
   - |
     5, because the reset request selects the wired default.
-  correct: 2
-  explain: |
+  'correct': 2
+  'explain': |
     Read the reset input at the rising edge. It is high, so the register selects its specified reset value,
     five. That choice already determines what each flip-flop captures. With reset taking priority, load
     enable only affects the result on edges where reset is low. The old value of three survives until the
@@ -57,15 +57,15 @@ lab:
     is five. With enable high it is still five. The usual hold rule would give three on an edge with both
     controls low. Applying that rule as soon as you see a low enable skips the higher-priority input. It
     would make it impossible to reset an idle display until somebody also asked for a load.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     The railway's four-bit route register starts at 9. At a rising edge, synchronous reset and load are
     both high. Reset has priority and selects route 3, while the data switches request route 12. Reset then
     goes low with load still high. Set the stored lamps just before the *next* rising edge.
-  width: 4
-  answer: '0011'
-  show: unsigned
-  explain: |
+  'width': 4
+  'answer': '0011'
+  'show': 'unsigned'
+  'explain': |
     Focus on the edge at which both controls are high. There are two candidate words to capture. The reset
     control requests the default route, three, and the enabled data input requests route twelve. The
     priority rule gives the choice to reset whenever it is asserted at a rising edge. The old nine is
@@ -81,15 +81,15 @@ lab:
     reset as a second load event. This register samples its control choice on a rising clock edge. In a
     railway control panel, reset priority can select a known default route even when a route-load command
     is also active.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A register loads 1 on enabled edges and synchronously resets to 6 with higher priority. Enable stays
     high. Reset is high from 12 to 18 ns and from 28 to 34 ns, and low otherwise. Place a 1 at each edge
     whose settled output is 6, or a 0 if it is anything else.
-  head:
-  - Rising edge (ns)
-  - Stored output equals 6?
-  rows:
+  'head':
+  - 'Rising edge (ns)'
+  - 'Stored output equals 6?'
+  'rows':
   - - '10'
     - '?'
   - - '20'
@@ -98,9 +98,9 @@ lab:
     - '?'
   - - '40'
     - '?'
-  values: '01'
-  answer: '0010'
-  explain: |
+  'values': '01'
+  'answer': '0010'
+  'explain': |
     Place the four rising edges on the time axis. At 10 ns the first reset pulse has yet to start, so the
     register accepts the enabled data value one. At 20 ns the first pulse has already ended. That edge also
     captures one. In the requested record, each of these data loads earns a zero because the question marks
@@ -111,12 +111,12 @@ lab:
     six and one, giving the record `0010`. A quick check is to count rising edges inside the two pulses.
     There is just one. Marking a reset for each pulse would give credit to the first pulse even though the
     register sees no active clock edge during it.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     Two registers start each independent trial at 3. Both reset to 6. One gives reset priority and the
     other gives load priority. Choose the one trial that lets you tell the registers apart by observing
     their stored words after a rising edge.
-  options:
+  'options':
   - |
     Row 1 · reset 0, enable 1, data 1
   - |
@@ -125,8 +125,8 @@ lab:
     Row 3 · reset 1, enable 1, data 6
   - |
     Row 4 · reset 1, enable 1, data 4
-  correct: 3
-  explain: |
+  'correct': 3
+  'explain': |
     In row one there is only a load request, so both registers take one. In row two there is only a reset
     request, so both take their reset word, six. Row three has both requests. The reset-first register
     selects six as its default. The load-first register selects the value on the data pins, which also
@@ -137,15 +137,15 @@ lab:
     row is therefore row four. Row three is tempting because it is the first collision in the list. A
     collision reveals priority at the output only when choosing one source produces a different bit pattern
     from choosing the other.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A register has reset priority, reset value 2 and load enable held high. At five rising edges its
     external data values are 0, 2, 3, 2, 1. The settled words recorded after those edges are 2, 2, 3, 2, 2.
     How many different five-bit sequences of sampled reset levels fit this record? Enter a decimal count.
-  answer: '4'
-  accept:
-    num: 4
-  explain: |
+  'answer': '4'
+  'accept':
+    'num': 4
+  'explain': |
     At the first edge a data load would store zero, yet the register stores two. Reset must be high. At the
     second edge both the data and the reset value are two, so either reset level fits. At the third edge
     the register stores three. Reset would force two, which means reset must be low. The fourth edge again
@@ -157,12 +157,12 @@ lab:
     Each places a one at the two forced reset edges and a zero at the third edge. An answer of one assumes
     that seeing the default word always proves a reset. An enabled data load can produce exactly that same
     word.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A colleague wants to identify which control has priority by watching only the output lamps after one
     rising edge. Design that test with default word 6. Explain why a trace showing a 6 on its own can leave
     the wiring in doubt.
-  rubric:
+  'rubric':
   - |
     I specified the two control levels to apply together at the edge.
   - |

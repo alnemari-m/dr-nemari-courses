@@ -1,28 +1,28 @@
 ---
-title: Meeting the setup requirement
-part: true
-code: DLD-14.2
-course: Digital Logic Design
-lecture: 14
-lecture_title: Synchronous timing
-idea: The receiving flip-flop needs its data input stable for the setup interval before the sampling edge.
-youtube: ''
-prev: DLD-14.1
-next: DLD-14.3
-lab:
-- type: guess
-  prompt: |
+'title': 'Meeting the setup requirement'
+'part': true
+'code': 'DLD-14.2'
+'course': 'Digital Logic Design'
+'lecture': 14
+'lecture_title': 'Synchronous timing'
+'idea': 'The receiving flip-flop needs its data input stable for the setup interval before the sampling edge.'
+'youtube': ''
+'prev': 'DLD-14.1'
+'next': 'DLD-14.3'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A sorter needs its route bit steady for 4 ns before its clock samples at 50 ns. The route bit
     reaches the receiving data pin at 48 ns and stays there. You can move the sampling edge by 2 ns.
     Which move would give the receiver the time it needs?
-  options:
+  'options':
   - |
     Advance the edge to 48 ns.
   - |
     Leave the edge at 50 ns.
   - |
     Delay the edge to 52 ns.
-  reveal: |
+  'reveal': |
     Delay the clock edge to 52 ns. Start at the place the receiver can actually observe the new
     route, its data pin. That pin settles at 48 ns. The first quiet nanosecond runs from 48 to 49,
     the second ends at 50, and two more bring the total to four at 52. The receiver can then sample
@@ -34,15 +34,15 @@ lab:
     ending at 52 ns starts as late as the final arrival. Seeing the correct route on the pin at 50
     ns is tempting evidence for leaving the clock alone, but it accounts for only two quiet
     nanoseconds.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A bench supply settles the receiving data pin at 22 ns and keeps it there. The receiver needs 4
     ns of setup. Try each listed time as the only sampling edge in a fresh run. Set 1 if the capture
     meets setup and 0 otherwise, and locate the earliest usable edge.
-  head:
-  - Candidate edge (ns)
-  - Meets setup?
-  rows:
+  'head':
+  - 'Candidate edge (ns)'
+  - 'Meets setup?'
+  'rows':
   - - '24'
     - '?'
   - - '25'
@@ -51,9 +51,9 @@ lab:
     - '?'
   - - '27'
     - '?'
-  values: '01'
-  answer: '0011'
-  explain: |
+  'values': '01'
+  'answer': '0011'
+  'explain': |
     The data arrival is fixed in this experiment, and you get to choose the clock time. Begin the
     quiet interval at twenty-two nanoseconds when the final level reaches the pin. Allow four whole
     nanoseconds to pass before placing the sampling edge. The earliest usable edge is therefore at
@@ -65,16 +65,16 @@ lab:
     edge at twenty-six moves the start of the required interval to exactly the final arrival.
     Subtracting four from twenty-two would give eighteen. Subtraction finds a data deadline when you
     already know the clock time. Here the known event is the data settling.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     An irrigation controller's receiving flip-flop samples a moisture flag at $60\,\text{ns}$ and
     requires $4\,\text{ns}$ of setup time. The flag makes its last change at $53\,\text{ns}$ and
     stays steady through the edge. By how many more whole nanoseconds could that change be delayed
     and still meet setup?
-  answer: '3'
-  accept:
-    num: 3
-  explain: |
+  'answer': '3'
+  'accept':
+    'num': 3
+  'explain': |
     Work backward from the instant when the receiving flip-flop will sample. It needs the flag to
     have its final value for the four nanoseconds leading up to 60 ns. The latest acceptable arrival
     of that value is therefore $60-4=56$ ns. On the measured trace the value arrives at 53 ns, so
@@ -90,19 +90,19 @@ lab:
     seven would put a change at the sampling edge itself. A hardware designer can use the three
     nanoseconds of spare setup time when deciding how much extra delay the path from the moisture
     logic to this flip-flop can tolerate.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A reader samples at 64 ns and needs 5 ns of setup. Its data pin is initially one, dips low at 56
     ns and returns high at 61 ns. Which observation decides whether the final one meets setup?
-  options:
+  'options':
   - |
     Yes. The first change in the dip occurred 8 ns before sampling.
   - |
     No. The return to one leaves only 3 ns of continuous high before sampling.
   - |
     Yes. The pin reads one at the edge, just as it did before the dip.
-  correct: 1
-  explain: |
+  'correct': 1
+  'explain': |
     Put the end of the setup interval at sixty-four nanoseconds and its start five nanoseconds
     earlier, at fifty-nine. At the start of that interval the pin is still low because of the dip.
     It changes back to one at sixty-one, inside the time reserved for a steady level. Only the three
@@ -114,16 +114,16 @@ lab:
     return is two nanoseconds later. Saying yes because the pin reads one both before the dip and at
     the edge overlooks the interruption between those readings. Quiet time on opposite sides of a
     transition cannot be added together to meet one continuous setup interval.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     Three test runs give the sampling edge time and the last change at $D$, respectively, as
     $(20,15)$, $(38,31)$ and $(55,52)$, all in nanoseconds. Each pin stays steady through its edge
     after the listed change. What is the largest whole-nanosecond setup requirement that all three
     traces satisfy? Enter whole nanoseconds.
-  answer: '3'
-  accept:
-    num: 3
-  explain: |
+  'answer': '3'
+  'accept':
+    'num': 3
+  'explain': |
     Measure the uninterrupted data time leading up to the edge on each run. The first run supplies
     $20-15=5$ nanoseconds. The second supplies $38-31=7$. On the third, the last transition at
     fifty-two leaves $55-52=3$ nanoseconds. A common setup requirement must fit into every one of
@@ -134,16 +134,16 @@ lab:
     the start of its window, with the third run arriving exactly on the boundary. Choosing seven
     would use the longest observed interval as if the other runs had as much time. Even choosing
     four would make the third window begin at fifty-one, before the final change in that run.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A sensor makes its last change at 14 ns. Its new value travels through two gates in series, with
     maximum delays of 3 and 4 ns. The receiver needs 4 ns of setup. Mark each listed rising edge
     with 1 if setup for the new value is guaranteed by that edge and 0 otherwise. Find the first
     usable edge.
-  head:
-  - Rising edge (ns)
-  - Setup guaranteed?
-  rows:
+  'head':
+  - 'Rising edge (ns)'
+  - 'Setup guaranteed?'
+  'rows':
   - - '16'
     - '?'
   - - '24'
@@ -152,9 +152,9 @@ lab:
     - '?'
   - - '40'
     - '?'
-  values: '01'
-  answer: '0011'
-  explain: |
+  'values': '01'
+  'answer': '0011'
+  'explain': |
     Follow the latest possible arrival from the sensor to the receiving pin. The first gate can take
     until seventeen nanoseconds, and the second can take until twenty-one. Reserve another four
     nanoseconds with that final data steady. This puts the earliest guaranteed sampling time at
@@ -166,12 +166,12 @@ lab:
     specifications. The deadline for the thirty-two edge is twenty-eight, comfortably after the
     latest arrival. Answering twenty-five finds the end of the required quiet interval but would ask
     the receiver to sample at a time when its clock supplies no edge.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A sensor changes at 40 ns. A gate takes up to 8 ns to bring the new value to the receiving pin.
     A teammate wants to sample at 50 ns with 4 ns of setup because the sensor moved ten nanoseconds
     earlier. Use the two probe locations to explain whether that capture is guaranteed.
-  rubric:
+  'rubric':
   - |
     I placed the setup deadline on the receiver's timeline.
   - |

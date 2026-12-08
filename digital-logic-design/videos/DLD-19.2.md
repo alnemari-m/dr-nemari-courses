@@ -1,28 +1,28 @@
 ---
-title: Synchronizing a single-bit level
-part: true
-code: DLD-19.2
-course: Digital Logic Design
-lecture: 19
-lecture_title: Asynchronous inputs
-idea: A second flip-flop on the receiving clock gives the first stage time to resolve, reducing the chance that metastability propagates.
-youtube: ''
-prev: DLD-19.1
-next: DLD-19.3
-lab:
-- type: guess
-  prompt: |
+'title': 'Synchronizing a single-bit level'
+'part': true
+'code': 'DLD-19.2'
+'course': 'Digital Logic Design'
+'lecture': 19
+'lecture_title': 'Asynchronous inputs'
+'idea': 'A second flip-flop on the receiving clock gives the first stage time to resolve, reducing the chance that metastability propagates.'
+'youtube': ''
+'prev': 'DLD-19.1'
+'next': 'DLD-19.3'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     A switch feeds flip-flop A. You can give the controller A’s output directly or put flip-flop B
     between A and the controller. Both flip-flops use the same rising edge. If A is slow to settle
     after sampling the switch, what does adding B buy?
-  options:
+  'options':
   - |
     A second sample of the switch later in the same clock cycle.
   - |
     Time for A to settle before the controller receives B’s sample.
   - |
     Agreement between two independent readings of the switch.
-  reveal: |
+  'reveal': |
     Try a trial with rising edges at 10 and 20 ns. A was low before the first edge. The switch
     moves close to that edge, and A takes until 14 ns to settle high. At 10 ns B samples the low
     already present at its input. If B needs 2 ns of setup, A has until 18 ns to deliver the new
@@ -34,17 +34,17 @@ lab:
     out a vote between two switch readings. B sees only A. A can occasionally take longer than the
     time available, so the second stage reduces the chance of passing delayed resolution into the
     controller.
-- type: choice
-  prompt: |
+- 'type': 'choice'
+  'prompt': |
     A cable’s ready signal feeds A, A feeds B, and both flip-flops use the controller clock. Choose
     the connection for a status lamp that needs the synchronized ready level.
-  options:
+  'options':
   - |
     Drive the lamp logic from A.
   - |
     Drive the lamp logic from B.
-  correct: 1
-  explain: |
+  'correct': 1
+  'explain': |
     Follow the cable inward from the connector. The first clocked element it reaches is A. A
     samples a signal that can move close to a controller clock edge, so its output is the one that
     may take extra time to settle. Follow the connection one step farther. B samples A on another
@@ -56,32 +56,32 @@ lab:
     includes both stages. Through A the path includes just the exposed sampler. Choosing A to make
     the lamp respond sooner would also connect the lamp logic to the point where delayed resolution
     is most likely.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A service key has been high for many clocks. It goes low well before the next edge and stays
     low. Both stages meet timing. Fill the settled outputs of A and B after each of the next two
     rising edges.
-  head:
-  - Instant
-  - Key
-  - A
-  - B
-  rows:
-  - - Before first edge
+  'head':
+  - 'Instant'
+  - 'Key'
+  - 'A'
+  - 'B'
+  'rows':
+  - - 'Before first edge'
     - '0'
     - '1'
     - '1'
-  - - After first edge
+  - - 'After first edge'
     - '0'
     - '?'
     - '?'
-  - - After second edge
+  - - 'After second edge'
     - '0'
     - '?'
     - '?'
-  values: '01'
-  answer: '0100'
-  explain: |
+  'values': '01'
+  'answer': '0100'
+  'explain': |
     Read the input pins just before the first edge. The key already presents zero to A, while A
     still presents its stored one to B. Both flip-flops sample at that edge, so the settled pair is
     `01`, with A on the left. Carry that row down to the next edge. The key remains low, and now A
@@ -91,16 +91,16 @@ lab:
     column. Each value on B has a source that was available before its clock tick. Putting `00` in
     the first answer row effectively lets B see the new A while the same edge is still sampling.
     That would move the change through two stages in one sampling opportunity.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A controller receives three independent single-bit levels, one each from a lid, a pedal and a
     selector. Each needs a two-flop synchronizer on the controller clock. Four displays all read
     the same synchronized lid level. Ignoring the displays' own logic, what is the minimum number
     of synchronizer flip-flops required? Enter a decimal count.
-  answer: '6'
-  accept:
-    num: 6
-  explain: |
+  'answer': '6'
+  'accept':
+    'num': 6
+  'explain': |
     Start with the lid wire. Give it a first stage that faces the asynchronous source and a second
     stage that supplies the synchronized copy. All four displays ask about the same lid, in the
     same clock domain, so the output wire from that second stage can branch to all four. This uses
@@ -111,17 +111,17 @@ lab:
     the way across. An answer of twelve would give a separate pair to each of the four lid displays
     as well as a pair each to the other inputs. Counting distinct receiving circuits that way
     duplicates the lid chain even though one synchronized level serves every display.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A door contact feeds the first of two flip-flops connected in series on the same 12 ns
     rising-edge clock. After a contact change near the edge at 24 ns, the first stage's output
     settles at 1 at 28 ns and stays there. The second stage requires 2 ns of setup time, and wire
     delay is zero. How many whole nanoseconds separate that settling time from the latest time its
     input may settle for the next rising edge?
-  answer: '6'
-  accept:
-    num: 6
-  explain: |
+  'answer': '6'
+  'accept':
+    'num': 6
+  'explain': |
     Find the sampling edge for the second stage. Both flip-flops see the edge at 24 ns together, so
     the newly settled value at the first stage will have its next sampling opportunity one clock
     period later. Adding 12 ns puts that edge at 36 ns. Work back from it by the required 2 ns of
@@ -138,15 +138,15 @@ lab:
     longer on another sample, so this arrangement reduces the chance of passing metastability
     onward. Door-monitoring hardware can use the second stage as its clocked copy of the contact
     level.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     Both synchronizer stages start low. A selector rises near the 8 ns edge and stays high. A may
     resolve either way on that edge but settles before B’s next setup deadline. Every later sample
     meets timing. Fill B’s settled readings. Use `X` where either valid bit fits the evidence.
-  head:
-  - Edge (ns)
-  - B after edge
-  rows:
+  'head':
+  - 'Edge (ns)'
+  - 'B after edge'
+  'rows':
   - - '8'
     - '?'
   - - '16'
@@ -155,9 +155,9 @@ lab:
     - '?'
   - - '32'
     - '?'
-  values: 01X
-  answer: 0X11
-  explain: |
+  'values': '01X'
+  'answer': '0X11'
+  'explain': |
     At 8 ns B receives the zero that A held going into the edge. At 16 ns B samples the result of
     A’s close call. It could see zero or one, depending on how A resolved on the earlier edge. Mark
     that cell `X`. In either case A captures a clean one at 16 ns. B therefore receives one at 24
@@ -168,11 +168,11 @@ lab:
     second differs, and the last **two** entries are certainly high. Filling the second entry with
     a guaranteed one confuses a voltage that has settled with a guarantee about which value it
     settled to. Both trials respect the setup deadline for B.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     Explain to a wiring partner where to tap a two-flop synchronizer and what could happen if the
     switch moves close to a rising edge. Use two successive edges in your explanation.
-  rubric:
+  'rubric':
   - |
     I traced the asynchronous wire into A and the controller connection back to B.
   - |

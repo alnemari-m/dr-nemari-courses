@@ -1,28 +1,28 @@
 ---
-title: Debouncing a synchronized button
-part: true
-code: DLD-19.3
-course: Digital Logic Design
-lecture: 19
-lecture_title: Asynchronous inputs
-idea: A debouncer accepts a new button level only after synchronized samples agree on that level for the required interval.
-youtube: ''
-prev: DLD-19.2
-next: DLD-19.4
-lab:
-- type: guess
-  prompt: |
+'title': 'Debouncing a synchronized button'
+'part': true
+'code': 'DLD-19.3'
+'course': 'Digital Logic Design'
+'lecture': 19
+'lecture_title': 'Asynchronous inputs'
+'idea': 'A debouncer accepts a new button level only after synchronized samples agree on that level for the required interval.'
+'youtube': ''
+'prev': 'DLD-19.2'
+'next': 'DLD-19.4'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     You’re holding down a button. The controller shows it as pressed and needs three lows in a row
     to accept a release. Its next six synchronized samples are `001000`, earliest first. Predict
     when the pressed lamp first goes dark.
-  options:
+  'options':
   - |
     On sample 1, when the first low arrives.
   - |
     On sample 4, when the third low arrives.
   - |
     On sample 6, at the end of the last group of lows.
-  reveal: |
+  'reveal': |
     Keep a tally beside the pressed lamp. The first two zeros bring the tally to one and then two.
     The one on sample 3 agrees with the level the controller still accepts, so the tally returns to
     zero. Samples 4, 5 and 6 now supply three lows in succession. The lamp goes dark on sample 6,
@@ -34,16 +34,16 @@ lab:
     low would let each short bounce appear as a release. Synchronization delivers the readings on
     the receiving clock. The tally decides when those readings justify changing the displayed
     level.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A recorder shows a foot pedal as pressed (`1`). Four consecutive synchronized lows are required
     for release, and no lows are pending. Fill in the pressed lamp after each new reading to decide
     whether it still shows pressed at the end.
-  head:
-  - Sample
-  - Pedal
-  - Lamp after sample
-  rows:
+  'head':
+  - 'Sample'
+  - 'Pedal'
+  - 'Lamp after sample'
+  'rows':
   - - '1'
     - '0'
     - '?'
@@ -53,9 +53,9 @@ lab:
   - - '3'
     - '1'
     - '?'
-  values: '01'
-  answer: '111'
-  explain: |
+  'values': '01'
+  'answer': '111'
+  'explain': |
     The pedal starts with an accepted high level. The first low reading supplies one piece of
     evidence for a release and the second supplies another. The circuit needs four in a row before
     it changes the accepted level. At this point it still shows pressed. The high reading agrees
@@ -66,16 +66,16 @@ lab:
     group that started before them. A no answer could come from taking a majority vote. Two of
     these three readings do say low. The pedal uses a consecutive-sample rule, though, so a
     majority of low readings within a short group cannot authorize a release.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A pushbutton is accepted as high. Its debouncer takes one synchronized reading every 2 ms and
     requires five consecutive lows to accept a release. The first low of a clean release run is
     sampled at 18 ms. How much time elapses from that sample until the accepted level changes?
     Enter a whole number of milliseconds.
-  answer: '8'
-  accept:
-    num: 8
-  explain: |
+  'answer': '8'
+  'accept':
+    'num': 8
+  'explain': |
     Put a mark at 18 ms and write one beside it for the first low already sampled. The marks at 20,
     22, 24 and 26 ms get the counts two, three, four and five. On the mark at 26 ms the required
     run is complete and the accepted level goes low. The time from the first mark to that last one
@@ -86,16 +86,16 @@ lab:
     reading. The question starts the stopwatch at the instant that reading is already available. If
     you started timing at the mechanical movement of the button, you would also need to know where
     that movement fell relative to the sampling instants.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A game-show buzzer starts with an accepted level of `0` and no pending highs. A change needs
     three consecutive synchronized samples opposite to the accepted level. Fill the accepted level
     after every sample so the first accepted press appears on its actual edge.
-  head:
-  - Sample
-  - Buzzer
-  - Accepted
-  rows:
+  'head':
+  - 'Sample'
+  - 'Buzzer'
+  - 'Accepted'
+  'rows':
   - - '1'
     - '1'
     - '?'
@@ -123,9 +123,9 @@ lab:
   - - '9'
     - '1'
     - '?'
-  values: '01'
-  answer: '000000011'
-  explain: |
+  'values': '01'
+  'answer': '000000011'
+  'explain': |
     While the accepted level is zero, keep a pencil tally of consecutive ones. Samples 1 and 2
     bring the tally to one and then two. Sample 3 is zero, so that run ends and the tally returns
     to zero. Sample 4 starts a fresh run with a single one. The zero at sample 5 ends it.
@@ -141,16 +141,16 @@ lab:
     one since startup. The low reading at sample 3 is evidence that the earlier two highs failed
     the stability test. A physical buzzer button can bounce several times when pressed, and this
     rule lets the controller recognize a press once the synchronized contact readings hold steady.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A bench switch starts with accepted level `0` and no pending change. It needs two consecutive
     opposite readings for a press and the same for a release. Fill the accepted level after each
     reading. Watch where the output changes direction.
-  head:
-  - Sample
-  - Switch
-  - Accepted
-  rows:
+  'head':
+  - 'Sample'
+  - 'Switch'
+  - 'Accepted'
+  'rows':
   - - '1'
     - '1'
     - '?'
@@ -181,9 +181,9 @@ lab:
   - - '10'
     - '0'
     - '?'
-  values: '01'
-  answer: '0111100011'
-  explain: |
+  'values': '01'
+  'answer': '0111100011'
+  'explain': |
     The opening pair of ones takes the switch high on sample 2. Sample 3 is a single low and sample
     4 brings the reading back high, clearing that release attempt. Samples 5 and 6 are both low, so
     sample 6 takes the accepted level low. The extra low at sample 7 agrees with the new level.
@@ -194,17 +194,17 @@ lab:
     accepted level after every sample. The result is `0111100011`, starting from zero before the
     first character. Counting every change of direction on the input would also count the brief low
     at sample 3 and the final low at sample 10. Neither lasts long enough to change the output.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A button requires the same unknown number of consecutive opposite readings to accept a press or
     a release. Starting low with no pending change, four synchronized highs leave its output low
     throughout. One low follows. The next five highs have taken the output high by the fifth. The
     button then reads low, low, high, low. How many additional consecutive lows are needed now to
     accept release? Enter a decimal sample count.
-  answer: '4'
-  accept:
-    num: 4
-  explain: |
+  'answer': '4'
+  'accept':
+    'num': 4
+  'explain': |
     Use the first run to put a lower bound on the threshold. Four highs in a row would have caused
     a press at any threshold of four or less. The output stays low, so the threshold is at least
     five. The single low clears that run. The fresh run of five highs succeeds, so the threshold is
@@ -215,12 +215,12 @@ lab:
     one, leaving $5-1=4$ additional lows to supply. An answer of two would count all three lows in
     the final group toward the same release. Reading the group backward from its end makes the
     interruption visible as soon as you reach the high.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     Imagine a foot pedal that chatters during release. Explain how to turn its synchronized
     readings into one release event. Give your partner a short sample sequence with an interruption
     and point to the sample that finally counts.
-  rubric:
+  'rubric':
   - |
     I stated the initial accepted level and the required run length.
   - |

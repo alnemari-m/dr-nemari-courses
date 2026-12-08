@@ -1,27 +1,27 @@
 ---
-title: Shifting a word one place
-part: true
-code: DLD-15.2
-course: Digital Logic Design
-lecture: 15
-lecture_title: Register structures
-idea: On a shift edge, the first stage samples the serial input and each later stage samples its predecessor’s old bit.
-youtube: ''
-prev: DLD-15.1
-next: DLD-15.3
-lab:
-- type: guess
-  prompt: |
+'title': 'Shifting a word one place'
+'part': true
+'code': 'DLD-15.2'
+'course': 'Digital Logic Design'
+'lecture': 15
+'lecture_title': 'Register structures'
+'idea': 'On a shift edge, the first stage samples the serial input and each later stage samples its predecessor’s old bit.'
+'youtube': ''
+'prev': 'DLD-15.1'
+'next': 'DLD-15.3'
+'lab':
+- 'type': 'guess'
+  'prompt': |
     Three lamps show the bits in stages A, B and C as `010`. A feeds B and B feeds C. Put a 1 on the serial
     input to A and give the register a single rising edge. What will the lamps show once they settle?
-  options:
+  'options':
   - |
     `101`
   - |
     `111`
   - |
     `110`
-  reveal: |
+  'reveal': |
     Trace each wire before the clock rises. A has a one waiting on its serial input. B's data wire comes
     from A, whose lamp still shows zero. C's wire comes from B, whose lamp shows one. Those are the three
     values that the stages capture on this edge. Reading the new lamps in A, B, C order gives `101`. The
@@ -31,15 +31,15 @@ lab:
     when B can sample the one already stored in A. Predicting `111` lets that new bit run through several
     stages during one edge. Predicting `110` leaves the old one in B, even though B took a fresh sample of
     A's old zero.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     Light the stage that receives the lone 1. The five toggles represent stages 1 through 5, left to right.
     Only stage 3 starts high, serial data enters stage 1 at zero, and each stage feeds the next higher
     number. Set the lamps after one shift.
-  width: 5
-  answer: '00010'
-  show: none
-  explain: |
+  'width': 5
+  'answer': '00010'
+  'show': 'none'
+  'explain': |
     Find the wire leaving the stage that currently holds the one. Its far end is the data input of stage 4.
     At the edge, stage 4 samples that one. Stage 3 samples the old zero from stage 2 at the same instant,
     so the one disappears from its old position as part of the shift. Stage 5 samples the zero that stage 4
@@ -49,19 +49,19 @@ lab:
     serial zero at the front and copy the first four positions of the old row after it. The new row is
     `00010`, with the one in position four. Choosing stage 2 would send the bit toward the serial input.
     The stated connections carry it toward the higher-numbered stages.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A sign starts at `1011` in Q3, Q2, Q1, Q0 order. Each rising edge takes a new serial bit into Q3 and
     shifts one place toward Q0. Fill the four lamps after each edge. Use the first completed row as the old
     state for the second edge.
-  head:
-  - Edge
-  - Serial in
-  - Q3 after
-  - Q2 after
-  - Q1 after
-  - Q0 after
-  rows:
+  'head':
+  - 'Edge'
+  - 'Serial in'
+  - 'Q3 after'
+  - 'Q2 after'
+  - 'Q1 after'
+  - 'Q0 after'
+  'rows':
   - - '1'
     - '1'
     - '?'
@@ -74,9 +74,9 @@ lab:
     - '?'
     - '?'
     - '?'
-  values: '01'
-  answer: '11010110'
-  explain: |
+  'values': '01'
+  'answer': '11010110'
+  'explain': |
     Write one row for the state before either shift and a fresh row for each edge. At the first edge, place
     the incoming one on the left. Copy the first three bits of the old row, `101`, into the other three
     positions. The old rightmost bit leaves the register. This gives `1101` after the first edge.
@@ -91,15 +91,15 @@ lab:
     updated value down the row. Every stage samples its predecessor's value from just before the edge, so
     one edge advances a bit only one place. A sign driver uses successive shifts like these to move bits
     from a single serial wire into separate lamp positions.
-- type: bits
-  prompt: |
+- 'type': 'bits'
+  'prompt': |
     A badge reader shifts along A, B, C, D, taking each new bit into A. After four shifts its lamps read
     `0011` in that order. Rebuild the four serial arrivals on the toggles, with the earliest bit on the
     left.
-  width: 4
-  answer: '1100'
-  show: none
-  explain: |
+  'width': 4
+  'answer': '1100'
+  'show': 'none'
+  'explain': |
     Follow the first arriving bit. It enters $A$ on the first edge, reaches $B$ on the second, reaches $C$
     on the third and ends in $D$ on the fourth. Reading the final $D$ therefore gives the first arrival, a
     one. The next arrival has had time to reach $C$, also a one. The third bit ends in $B$ and the fourth
@@ -109,16 +109,16 @@ lab:
     `0110` and `0011`. Any old bits are gone by the fourth edge, so the empty starting word is sufficient
     for this check. Entering `0011` would copy the display from left to right. That starts at the stage
     holding the most recent arrival and reverses the requested time order.
-- type: grid
-  prompt: |
+- 'type': 'grid'
+  'prompt': |
     A recorder is clipped to D at the end of the chain A, B, C, D. The initial word is `1010` in that
     order. The recorder reads D just before each shift and the serial input enters A. Fill the five samples
     in time order.
-  head:
-  - Shift edge
-  - Serial into A
-  - D before shift
-  rows:
+  'head':
+  - 'Shift edge'
+  - 'Serial into A'
+  - 'D before shift'
+  'rows':
   - - '1'
     - '1'
     - '?'
@@ -134,9 +134,9 @@ lab:
   - - '5'
     - '1'
     - '?'
-  values: '01'
-  answer: '01011'
-  explain: |
+  'values': '01'
+  'answer': '01011'
+  'explain': |
     Work backward along the physical row from the recorder. At the first read, the original $D$ is still
     present, so the recorder gets zero. The first shift moves the original $C$ into $D$, ready to supply a
     one on the second read. The third and fourth reads pick up the original $B$ and $A$ respectively,
@@ -147,15 +147,15 @@ lab:
     `1101`, `1110`, `0111` and `0011`. Their rightmost bits give the same record. Copying the serial input
     sequence would report what arrives at the front of the chain. The recorder is four storage stages
     farther along.
-- type: input
-  prompt: |
+- 'type': 'input'
+  'prompt': |
     A five-stage register shifts along $A,B,C,D,E$, with new bits entering $A$. It receives a one and then
     a zero on two shift edges. The final word reads `01101` in $A,B,C,D,E$ order. How many distinct
     five-bit starting words could produce that result? Enter a decimal count.
-  answer: '4'
-  accept:
-    num: 4
-  explain: |
+  'answer': '4'
+  'accept':
+    'num': 4
+  'explain': |
     Label the five original bits $a,b,c,d,e$. After the first shift, the stages contain $1,a,b,c,d$. After
     the second they contain $0,1,a,b,c$. Line that last row up with `01101`. The first two bits agree with
     the known inputs. The last three tell you that $a,b,c$ were one, zero and one. There is no remaining
@@ -166,12 +166,12 @@ lab:
     of the starting word leave during the two shifts. Answering two counts the bit positions that are
     unknown. The question asks for the number of combinations those two positions can hold, which includes
     both equal and unequal pairs.
-- type: explain
-  prompt: |
+- 'type': 'explain'
+  'prompt': |
     A friend updates A, copies its new bit to B, then copies B to C, all for one rising edge. Use the chain
     that started at `010` to show how to trace two shifts instead. Feed in a one, then a zero. Where did
     the original middle one go?
-  rubric:
+  'rubric':
   - |
     I traced each stage to its source just before the first edge and obtained the first new word.
   - |
