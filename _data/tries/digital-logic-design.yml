@@ -1,0 +1,1074 @@
+- code: DLD-01.1
+  q: |
+    A greenhouse controller guarantees a low reading at or below $0.80$ V and a high reading at or above $2.00$ V. Its five voltage samples, numbered 1 through 5 in time order, are $0.65$, $0.80$, $1.40$, $2.00$, and $2.35$ V. At which sample can you first guarantee a high reading? Enter the sample number.
+  answer: "4"
+  accept:
+    num: 4
+  explain: |
+    Start with sample 1 and use the two limits printed for the controller input. Sample 1 is $0.65$ V, which falls inside the guaranteed low range. Sample 2 is $0.80$ V. The words “at or below” include the endpoint, so the controller must read this sample as low too.
+
+    At sample 3 the voltage has risen to $1.40$ V. A tempting answer is 3 because this is the first sample above the low limit. But the specification leaves a gap between the two guarantees. A particular controller might already read high at that voltage. Another controller meeting the very same specification could still read low. The voltage alone cannot settle which reading you would get.
+
+    Sample 4 reaches $2.00$ V. The high guarantee includes its endpoint, so **sample 4** is the first one you can mark high with confidence. Sample 5 is also high, but waiting for it would skip a sample that already meets the requirement. Notice that the samples tell you when you can guarantee the reading, even though they never tell you the exact voltage where this particular controller switches. Engineers use these input limits when deciding whether a sensor can deliver a dependable signal to a controller pin.
+- code: DLD-01.2
+  q: |
+    A sample carousel uses two selection wires to label four trays, with the blue wire's bit written first. Three trays already have labels $10$, $00$, and $11$. What label must the fourth tray use so that every tray can be selected separately? Enter exactly two bits, keeping any leading zero (for example, $10$).
+  answer: "01"
+  accept:
+    text: ["01", "0b01", "0B01"]
+  explain: |
+    Hold the blue wire at 0 and see what the other wire can do. It can be 0, which gives the label $00$, or it can be 1, which gives $01$. Only the first of those labels has a tray assigned to it. Now hold the blue wire at 1. The two possibilities are $10$ and $11$, and both are taken. That leaves **$01$** for the fourth tray. To select it, you drive the blue wire low and the other wire high.
+
+    Each choice on the first wire can be paired with either choice on the second. That gives $2\times2=4$ possible labels, just enough for the four trays. Imagine what would happen if two trays shared a label. The operator would set exactly the same wire levels to request either one. The carousel could see both levels perfectly and still have no way to tell which tray the operator wanted.
+
+    Writing $10$ would reverse the wire order and select an existing tray. The leading zero in $01$ records a real setting for the blue wire, so it belongs in the answer. On a board with two mode selection pins, a technician uses the same kind of label to set each pin to its specified level.
+- code: DLD-01.3
+  q: |
+    A freezer door sensor guarantees a low output of at most $0.35$ V, and one unit measures $0.10$ V in the workshop. The alarm input accepts a low up through $0.80$ V. Across all units meeting the specification, what is the largest upward voltage disturbance a low signal can tolerate and still be guaranteed low? Enter the exact number of millivolts.
+  answer: "450"
+  accept:
+    num: 450
+  explain: |
+    Picture the unit that starts closest to the receiver's low limit. Its low output could be as high as $0.35$ V and still satisfy the sensor specification. An upward disturbance on the cable adds to that voltage. At the largest disturbance we can allow, the voltage arriving at the alarm will just reach $0.80$ V.
+
+    The distance between the two voltages is $0.80-0.35=0.45$ V. There are 1000 millivolts in a volt, so the low noise margin is **450 mV**. Try that disturbance on the worst allowed unit. The alarm sees $350+450=800$ mV, exactly the highest voltage it promises to read as low. With even 451 mV of disturbance, that same unit could deliver 801 mV, outside the guarantee. A unit starting from a lower voltage has more room.
+
+    An answer of 700 mV comes from subtracting the workshop reading of 100 mV from the 800 mV limit. That calculation describes the room available at the moment of that measurement. Applying it to a unit starting at 350 mV would put the input at 1050 mV. Board designers use the guaranteed low noise margin to judge how much interference a sensor cable can pick up near equipment such as a freezer motor.
+- code: DLD-01.4
+  q: |
+    A pump panel guarantees at least $2.4$ V on its RUN wire when high, and the indicator input recognizes any voltage at or above $2.0$ V as high. A connector can drop the signal by as much as $0.25$ V. After that worst-case drop, how much further could the voltage fall and still guarantee a high reading? Enter the exact number of millivolts.
+  answer: "150"
+  accept:
+    num: 150
+  explain: |
+    Take the smallest high voltage the panel promises, $2.4$ V. Subtract the largest connector drop, $0.25$ V, to find the smallest voltage you can count on at the indicator. That gives $2.15$ V. From there the signal can fall to $2.0$ V while the indicator still has to read high. The remaining distance is $2.15-2.00=0.15$ V, or **150 mV**.
+
+    You can check the calculation by starting from the receiver and working back toward the panel. To deliver exactly $2.00$ V after both losses, the panel must supply $2.00+0.15+0.25=2.40$ V. It promises that much even in the worst case. If the extra loss were 151 mV, a panel delivering its minimum could put the indicator at $1.999$ V. At that point the high reading would depend on the particular receiver.
+
+    The tempting answer of 400 mV is the whole difference between the panel's guaranteed high and the indicator's threshold. The connector has already used 250 mV of that allowance. This is also why a larger voltage measured on a single panel would be a poor starting point for the design. Engineers budget these drops when a board has to send a dependable high level through a cable to an indicator on a front panel.
+- code: DLD-02.1
+  q: |
+    A warehouse scanner displays a bin number as the unsigned binary word $1011010$, with the rightmost bit in the ones place. Which bin number should appear on the decimal pick list? Enter the exact decimal integer.
+  answer: "90"
+  accept:
+    num: 90
+  explain: |
+    Write a place value under each bit. Start with 1 under the rightmost bit and double the value each time you move one position to the left. Keep the zeros in place as you line up the two rows.
+
+    | Bit, left to right | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+    | --- | --- | --- | --- | --- | --- | --- | --- |
+    | Place value | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+    The leftmost 1 contributes 64. The next two ones contribute 16 and 8, and the last 1 contributes 2. Adding gives $64+16+8+2=90$, so the scanner is pointing you to **bin 90**. To check the size, look at the first two places alone. The bin number includes 64 and skips 32. Even if all five smaller bits were set, they could add only 31, so the answer has to fall between 64 and 95.
+
+    The answer 45 can arise if you drop the final zero before assigning the weights. The shorter word $101101$ does represent 45. Appending a zero on its right moves every original bit into a place worth twice as much, giving $2\times45=90$. That also explains why the final zero tells you immediately that this bin number must be even. A scanner can send a bin number over a set of wires this way, with each wire carrying the bit for one place in the number.
+- code: DLD-02.2
+  q: |
+    A ticket dispenser has a six-bit unsigned field for the number of tickets left in a roll. An empty roll is recorded as zero, and each additional ticket increases the recorded value by one. What is the largest roll count that fits in the field? Enter the exact decimal number of tickets.
+  answer: "63"
+  accept:
+    num: 63
+  explain: |
+    To make the largest unsigned value, put a 1 in every position. Each place has a positive weight, so replacing any of those ones with a zero could only decrease the count. The six places, from the left, are worth 32, 16, 8, 4, 2 and 1 ticket. Together they give $32+16+8+4+2+1=63$. A roll with **63 tickets** can therefore be described by the field.
+
+    Check that boundary by looking at the next ticket. Recording 64 would require a 1 in the next place to the left and zeros in the six places you already have. The dispenser would need seven bits to display that number in ordinary unsigned binary.
+
+    A frequent answer is 64 because six bits give $2^6=64$ distinct patterns. Count the labels on those patterns starting with the empty roll. Zero takes the first label, one takes the second, and 63 takes the sixty-fourth. Counting possible labels answers a different question from finding the largest number printed on a label. This matters when choosing the width of a hardware count field. A dispenser that must distinguish every count from empty through a full roll of 64 tickets has to represent 65 different quantities.
+- code: DLD-02.3
+  q: |
+    A lighting desk shows the ten-bit fixture address $1011011110$ in binary, but the technician's patch sheet uses hexadecimal. How should this address appear on the sheet? Enter exactly three hex digits, including any leading zero if needed (for example, $\mathtt{0A7}$).
+  answer: "2DE"
+  accept:
+    text: ["2DE", "2de", "2De", "2dE", "0x2DE", "0x2de", "0x2De", "0x2dE", "0X2DE", "0X2de", "0X2De", "0X2dE"]
+  explain: |
+    Start at the right edge of the address and take four bits at a time. The last four are $1110$. The four immediately to their left are $1101$, leaving $10$ at the front. The written order of the groups is therefore $10\,|\,1101\,|\,1110$. For the first group you can picture two extra zeros on the left, giving $0010$. Those zeros occupy higher places and add nothing to the value.
+
+    Read each group with weights 8, 4, 2 and 1. The first gives 2. The middle group gives $8+4+1=13$, written D in hexadecimal. The last gives $8+4+2=14$, written E. Together they give **2DE**. You can check the patch sheet entry by reading back its three digits as $0010$, $1101$, and $1110$. Removing the two padding zeros recovers all ten original bits in order.
+
+    Starting the groups at the left can lead to B78. To make that answer you would partition the first eight bits as $1011$ and $0111$, then extend the last $10$ to $1000$. Adding zeros on the right moves the original bits to higher places and multiplies the address by four. Technicians use hex on patch sheets because each digit can be traced back to a small group of address bits on a fixture.
+- code: DLD-02.4
+  q: |
+    A camera flash timer waits $2$ ms per count and needs a delay of exactly $90$ ms. What unsigned count should you load into its eight-bit setting? Enter exactly eight binary digits, keeping the leading zeros (for example, $00000110$).
+  answer: "00101101"
+  accept:
+    text: ["00101101", "0b00101101", "0B00101101"]
+  explain: |
+    Divide the requested delay by the time for one count. The setting must represent $90/2=45$ counts. Write down the eight available places in order from left to right. They have weights 128, 64, 32, 16, 8, 4, 2 and 1. Start with the largest weight you can take without going over 45. Both 128 and 64 are too large, so the first two bits are zero.
+
+    Take 32 and you have $45-32=13$ left. Skip 16, take 8 to leave 5, then take 4 to leave 1. Skip 2 and take the final 1. Reading those decisions in their original positions gives **$00101101$**. This method works because each smaller bit has a fixed weight, and the bits you take must account for the entire count. You can check the result in units of time. The four selected places give delays of 64, 16, 8 and 2 ms, which add to 90 ms.
+
+    Loading $01011010$ would put the decimal number 90 itself into the timer. At two milliseconds per count the flash would wait 180 ms. Hardware timers often specify a time per count, so the value a device needs in its setting depends on that interval as well as on the desired delay.
+- code: DLD-03.1
+  q: |
+    A cold-room thermometer reports temperature in whole degrees Celsius as a six-bit two’s complement word. Its display board receives $110101$, most significant bit first. What temperature should the board show? Enter the exact decimal number of degrees Celsius.
+  answer: "-11"
+  accept:
+    num: -11
+  explain: |
+    Write the six place values under the word, starting on the right. The first five places you reach have the familiar weights 1, 2, 4, 8 and 16. The sixth place has weight $-32$ in a six-bit two’s complement word. A 1 in that place contributes an actual negative quantity to the sum.
+
+    In $110101$ the two leftmost bits contribute $-32$ and $16$. The bit for 8 is clear, the bit for 4 is set, the bit for 2 is clear, and the bit for 1 is set. The temperature is therefore $-32+16+4+1=-11$ degrees Celsius. To check, read the same pattern as unsigned and you get 53. Changing the leading bit's weight from positive 32 to negative 32 lowers the total by 64, taking you from 53 to **$-11$**.
+
+    A reading of $-21$ comes from treating the leftmost 1 as a minus sign in front of the value of the other five bits. That would be a different encoding. In two’s complement, turning on the leftmost bit contributes $-32$, and each of the other ones still adds its positive place value. Temperature sensing hardware can transmit readings above and below zero on the same six data lines because the display and sensor agree on those weights.
+- code: DLD-03.2
+  q: |
+    A robot wheel sensor supplies a five-bit two’s complement alignment correction of $10110$. Its controller needs the same signed correction in an eight-bit field. What word should the controller store? Enter exactly eight binary digits (for example, $00010011$).
+  answer: "11110110"
+  accept:
+    text: ["11110110", "0b11110110", "0B11110110"]
+  explain: |
+    Keep the five bits $10110$ together on the right. The move from five places to eight opens three new positions on the left. Look at the original sign bit, the 1 at the start of $10110$. Copy it into each open position. Reading the three copies followed by the original word gives **$11110110$**.
+
+    Check what happened to the value. In five bits the leading 1 was worth $-16$ and the other set bits contributed $4+2$. The original correction was $-10$. In eight bits the sign position has moved. The four leading ones in the new word now contribute $-128+64+32+16=-16$, exactly the contribution of the old sign bit. The trailing bits still contribute six, so the controller still sees $-10$. This is why copying the sign bit works even though the weight of the sign position changes with the width.
+
+    The word $00010110$ is a tempting answer if you are used to widening unsigned numbers. Its eight-bit sign bit is zero, and the old leading 1 now contributes positive 16. The controller would read $16+4+2=22$ and apply a correction in the opposite direction. Hardware uses sign extension when a narrow sensor reading feeds a wider arithmetic unit that must preserve its direction and size.
+- code: DLD-03.3
+  q: |
+    A game keeps its score in four-bit two’s complement. The current score is $1010$, and the game adds a penalty encoded as $1101$, keeping only the four result bits. Does this addition cause signed overflow? Enter yes or no.
+  answer: "yes"
+  accept:
+    text: ["yes"]
+  explain: |
+    Both starting words have a 1 in the sign position, so both represent negative numbers. Add the words from the right. The ones column gives $0+1=1$, the twos column gives $1+0=1$, and the fours column gives $0+1=1$. In the last column $1+1$ writes a zero in the sign position and sends a carry beyond the four stored bits. The game stores $0111$, which reads as positive seven.
+
+    Adding two negative numbers must give a negative mathematical result. The stored result has the opposite sign, so the answer is **yes**. You can confirm where the sum falls by decoding the original score as $-8+2=-6$ and the penalty as $-8+4+1=-3$. Their sum is $-9$. A four-bit signed score can reach down to $-8$, so the game has stepped one point below its lowest possible score.
+
+    A tempting answer is “no” after checking that $0111$ is a perfectly valid four-bit score. Every four-bit pattern has a signed meaning. What matters is whether that meaning agrees with the sum of the two original scores. Hardware that adds signed quantities can compare the operand signs with the stored sign to flag exactly this kind of out-of-range result.
+- code: DLD-03.4
+  q: |
+    A turntable controller adds $0001$ to a four-bit two’s complement position of $1111$, starting with no incoming carry. Working from right to left, how many of the four columns send a carry to their left, including any carry that leaves the word? Enter the exact decimal count.
+  answer: "4"
+  accept:
+    num: 4
+  explain: |
+    Start at the ones column. Its two input bits are both 1, so their sum is two, written $10$ in binary. Write the 0 in that column and pass a 1 to the left. At the twos column the inputs are 1 and 0, but the carry from the ones column contributes another 1. The total is two again. Write another 0 and pass another 1 to the left.
+
+    The fours and eights columns each face the same calculation. Each has an original 1, a 0 from the added word, and a 1 arriving from its right. Both columns send a carry. There are therefore **4** columns that send one. The first three carries enter another column inside the word. The fourth leaves the eights column, which explains why counting only the connections between the four columns gives the tempting answer 3.
+
+    Read the complete addition as unsigned and you get $15+1=16$, a 1 followed by four zeros. The low four bits are zero. Read the operands as signed instead and the very same four stored zeros correctly represent $-1+1=0$. A hardware adder can expose the carry leaving its last column even when the signed calculation fits exactly.
+- code: DLD-04.1
+  q: |
+    A library book drop lights its service lamp if the bin is full or if a book is stuck while the hatch is closed. Its truth table lists every combination of three input bits, full, stuck, and closed, with 1 meaning yes for each. How many rows must have lamp output 1? Enter the exact decimal count.
+  answer: "5"
+  accept:
+    num: 5
+  explain: |
+    Start with the rows in which the bin is full. Once the full bit is 1, the rule turns the lamp on for every setting of the other two bits. In the order stuck, closed, those settings are $00$, $01$, $10$, and $11$. That gives four distinct rows with the lamp on.
+
+    Now fix the full bit at 0. A stuck book alone does not meet the remaining condition, and a closed hatch alone does not meet it either. Both bits must be 1. This adds just one row, $011$ in the order full, stuck, closed. The total is **5** rows. As a check, the only rows with the lamp off are $000$, $001$, and $010$. That accounts for all eight possible input combinations.
+
+    An answer of 6 often comes from counting four full-bin rows and two stuck-book-with-closed-hatch rows. Both counts include $111$. A truth table gives each input combination a single row with a single output bit, even if the operator can give two reasons for lighting the lamp on that row. Hardware designers can use these rows as test cases, setting the three sensor inputs in turn and checking that the service lamp follows the stated rule.
+- code: DLD-04.2
+  q: |
+    A dryer shows WAIT unless its door is closed and its filter is seated. You move the output negation onto the two inputs, giving one bit for “door open” and another for “filter unseated,” each 1 when its condition is true. Which single two-input gate should combine these new bits to reproduce WAIT for all four cases? Enter the gate name.
+  answer: "OR"
+  accept:
+    text: ["OR", "OR gate"]
+  explain: |
+    Imagine opening the door while leaving the filter seated. The dryer must show WAIT because the closed-door requirement has failed. The two new bits are then 1 and 0. Now close the door and pull the filter out. WAIT must still appear, this time with the new bits at 0 and 1. Either failure is enough. If both things are wrong, the dryer must also show WAIT. An **OR** gate gives exactly those three high outputs. With both parts in place, both new bits are zero and the gate clears WAIT.
+
+    In symbols, let $D$ mean door closed and $F$ mean filter seated. Permission to run is $DF$, so WAIT is $\overline{DF}$. De Morgan’s law gives the same signal as $\overline{D}+\overline{F}$. Here the bar means negation and the plus sign means OR. The change of gate follows from the rule that a single failed requirement is enough to prevent the pair of requirements from being met.
+
+    Keeping an AND between the inverted inputs would require two failures at once. With just the door open, for example, that gate would see 1 and 0 and incorrectly clear WAIT. Panel circuits use this equivalence to combine switches whose signals already go high when a cover opens or a removable part comes loose.
+- code: DLD-04.3
+  q: |
+    A glue dispenser should run exactly when both its trigger and its contact switch are pressed. Each switch supplies 1 when pressed, and the dispenser runs on 1. You have only two-input NAND gates and may connect any signal to both pins of a gate. What is the smallest number of gates you need, as a decimal count?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Feed the two switches into a NAND gate. When both switches are pressed, its output is 0. When either switch is released, its output is 1. This gate already distinguishes the one case we care about from the other three, but its output has the opposite sense from the dispenser's run input.
+
+    Use a second NAND gate and connect the first gate's output to both its pins. With two copies of 0 as inputs, it produces 1. With two copies of 1, it produces 0. The second gate therefore inverts the first result. For the two pressed switches the signal goes from 0 between the gates to 1 at the dispenser. For every other switch setting it goes from 1 to 0. The two gates together implement AND.
+
+    To see why **2** is the minimum, try the tempting answer of one gate. When both switches are pressed, every available switch wire is high. Whichever wires you attach to that NAND, it sees two ones and produces exactly the wrong output. A direct wire also fails because it can sense only one switch. This construction gives us NOT and AND using NAND alone, and De Morgan’s law lets us build OR from those operations as well. On a dispenser board, two gates from a single NAND chip can provide the required active-high run signal.
+- code: DLD-04.4
+  q: |
+    A door chime uses three NAND gates so either button can ring it. Each button drives both pins of its own NAND, and the outputs of those two gates drive the third NAND. With the left button at 0 and the right button at 1, how many of the three gate outputs are high once the signals settle? Enter the exact decimal count.
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Follow each button wire to its own gate before looking at the chime output. On the left, the tied inputs put 0 on both NAND pins. A NAND produces 0 only with two high inputs, so this gate produces 1. On the right, the pressed button puts 1 on both pins. That gate produces 0. Each tied-input gate has inverted the value on its button wire.
+
+    The third NAND now sees 1 from the left and 0 from the right. Since those inputs are not both high, its output is 1. In the order left gate, right gate, final gate, the three outputs are 1, 0, and 1. That gives **2** high gate outputs. An answer of 1 can come from counting just the gate that rings the chime. The high output on the left branch counts too, even though the left button itself is at 0.
+
+    You can check the final gate by asking when it would be silent. It needs two high inputs to produce zero, which the two input gates can supply together only when both buttons are low. That makes the whole circuit behave as OR. On a board wired this way, probing the two intermediate signals lets a technician check each button path before testing the chime connection.
+- code: DLD-05.1
+  q: |
+    A wildlife camera has four test switches, read as $A,B,C,D$ with $A$ the most significant bit. Its focus lamp follows the single minterm $\overline{A}B\overline{C}D$. What is the decimal number of the only switch setting that lights the lamp? Enter an exact decimal integer.
+  answer: "5"
+  accept:
+    num: 5
+  explain: |
+    The four letters in the product give four requirements for lighting the lamp. Each letter, with or without a bar, is a literal. Because the product is an AND, all four literals must have value 1 on the chosen row. Start with $\overline{A}$. For that literal to have value 1, the switch $A$ itself must be 0. Next comes plain $B$, so $B$ must be 1. The bar on $C$ requires a 0 at that switch, and plain $D$ requires a 1.
+
+    Put the switch values back into the specified order. The pattern is $0101$, with weights 8, 4, 2, and 1. The two set switches contribute $4+1=5$, so the setting number is **5**. Change any one switch on this row and its literal becomes zero. Since every input appears in the minterm, any other row must fail at least one of the four requirements.
+
+    The answer 10 corresponds to $1010$. That reverses the meaning of the bars by setting the barred switches to 1 and the plain switches to 0. On that row even the first literal is already zero, so the lamp stays dark. A hardware address decoder can use a minterm in the same way to select one device for exactly one address.
+- code: DLD-05.2
+  q: |
+    A storage locker must reject status code $110$ and accept every other three-bit code, with 1 at its output meaning accept. Its acceptance signal is a single maxterm, an OR with one literal for each status bit. How many of the three literals must be negated? Enter the exact decimal count.
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Work backward from the rejected code. The acceptance output must be zero there, and an OR can be zero only when every one of its inputs is zero. Call the status bits $A$, $B$, and $C$ from left to right. On row $110$, $A$ and $B$ are both 1. To get zeros at the first two OR inputs, use $\overline{A}$ and $\overline{B}$. The third bit $C$ is already 0, so its wire goes into the OR with its value unchanged. The count of negated literals is **2**.
+
+    Check the three nearest codes, each differing from $110$ in one bit. On $010$ the literal $\overline{A}$ rises to 1. On $100$ it is $\overline{B}$ that rises. On $111$ the plain $C$ rises. Any more distant code changes at least one of these bits too, so at least one input of the OR is high on every accepted row.
+
+    An answer of 1 usually comes from negating only the bit that is zero in $110$. That choice would make all three literals high on the very row you need to reject. It is the rule for matching a row with an AND. A maxterm instead gives a hardware validity check a single row on which to drive its acceptance signal low.
+- code: DLD-05.3
+  q: |
+    A three-seat ride car has a lamp that lights when exactly one seat is free. Each seat bit $A,B,C$ is 1 for occupied, and a row's number is the unsigned value of $ABC$, with $A$ most significant. Which minterm numbers belong in the lamp's canonical sum of products? Enter the decimal numbers in increasing order, separated by commas.
+  answer: "3,5,6"
+  accept:
+    text: ["3,5,6", "3, 5, 6", "3, 5,6", "3,5, 6"]
+  explain: |
+    Start with the free seat. If $A$ is free, its bit is 0 and the other two are 1. This gives row $011$, whose number is $2+1=3$. If $B$ is free, the bits are $101$, giving $4+1=5$. Finally, if $C$ is free, the bits are $110$, giving $4+2=6$. Choosing the free seat accounts for every way exactly two of the seats can be occupied. In increasing order the answer is **3,5,6**.
+
+    Each listed row gives one product in the canonical form. For instance, the product for row 3 is $\overline{A}BC$. On that row all three literals equal 1. On any other row at least one literal is zero. ORing this product with the products for rows 5 and 6 therefore lights the lamp whenever any one of the three specified patterns appears.
+
+    A tempting list is 1, 2, 4. Those rows each have a single 1 and would work if 1 meant free. Here a single 1 represents one occupied seat, leaving two seats free. Check row 1, for instance. Its pattern is $001$, so both $A$ and $B$ are free and the lamp should stay dark. A hardware loading panel can combine the three selected patterns to alert a ride attendant that there is space for a single rider.
+- code: DLD-05.4
+  q: |
+    A mixing console should light its cue lamp when exactly one of the channel buttons $A$ and $B$ is high. The lamp currently follows $A+B$, and you now connect the full product $(A+B)(\overline{A}+\overline{B})$. For which input pair does the lamp change from on to off? Enter $AB$ as exactly two binary digits, with $A$ first (for example, $01$).
+  answer: "11"
+  accept:
+    text: ["11", "0b11", "0B11"]
+  explain: |
+    For a lamp that was on to turn off, the first factor must already be 1 and the new factor must be 0. The new factor is an OR of two inverted button signals. To make that OR zero, both inverted signals must be zero. Work back to the buttons themselves and you get $A=1$ and $B=1$. With those inputs the first factor is 1, so the lamp really does change from on to off on row **$11$**.
+
+    | Buttons $AB$ | First factor | New factor | Full product |
+    | --- | --- | --- | --- |
+    | $00$ | 0 | 1 | 0 |
+    | $01$ | 1 | 1 | 1 |
+    | $10$ | 1 | 1 | 1 |
+    | $11$ | 1 | 0 | 0 |
+
+    The other tempting answer is $00$, since the finished lamp is off there too. On that row the first factor had already turned the lamp off before you connected the second one. Each factor rules out one of the equal-button rows. Taking their AND lets only the two unequal rows through, giving exactly the truth table of XOR. This construction is called a canonical product of sums. Both button signals appear in each sum, so finding the row where each sum is zero accounts for every row where the product turns the lamp off. In hardware, a mismatch indicator can use the same function to light when two signal lines disagree in either direction.
+- code: DLD-06.1
+  q: |
+    A greenhouse mist controller has a four-input Karnaugh map whose $AB$ rows and $CD$ columns both run in the order $00,01,11,10$. The designer circles the four ones where rows $01$ and $11$ meet columns $00$ and $10$, wrapping across the left and right edges. How many literals (individual input tests) remain in the product term for that group?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Read the row labels first. In row $01$, $A$ is zero and $B$ is one. In row $11$, $A$ is one and $B$ is still one. A test for $B=1$ admits both rows. A test for either value of $A$ would throw away one of the rows the designer circled.
+
+    Now read the column labels in the same way. Going from $00$ to $10$ changes $C$ while $D$ stays zero. These two columns touch across the edge of a Karnaugh map. Wherever the two selected rows cross the two selected columns, the same two conditions hold together, $B=1$ and $D=0$. The product $B\overline{D}$ therefore uses **2 literals**.
+
+    You can check the coverage by choosing either value for $A$ and either value for $C$. Those choices give $2\times2=4$ distinct input combinations, exactly the four circled cells. An answer of 3 can come from drawing a separate vertical pair in each outside column. Each pair alone would still need a test on $C$, but the full group accepts both values of $C$. In the greenhouse controller, the gate that recognizes this part of the misting rule needs connections to just $B$ and the inverted $D$ signal.
+
+- code: DLD-06.2
+  q: |
+    A stage-light selector reads a three-bit mode $ABC$, with $A$ the most significant bit. Modes 2 and 6 need the spotlight on, modes 3 and 7 are unused and may have either output, and every other mode needs it off. After using the unused modes to make the largest legal group containing 2 and 6, how many literals remain in its product term?
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    Write the two required on modes as three-bit words. Mode 2 is $010$ and mode 6 is $110$. They already form a pair because only $A$ changes. If you stopped there, you would need to test two inputs to recognize the pair. The middle bit $B$ must be one and the last bit $C$ must be zero.
+
+    Look at what would happen if you took out the test on $C$. Alongside $010$ you would pick up $011$, which is mode 3. Alongside $110$ you would pick up $111$, which is mode 7. Both extra rows are unused, so lighting the spotlight on those rows satisfies the specification. The group now contains every combination of $A$ and $C$ with $B=1$. Its product is just the single literal $B$, giving an answer of **1**.
+
+    The tempting answer of 2 treats an unused mode as if its output had to be zero. The designer is free to choose its output when making the group. Dropping the last literal as well would turn the spotlight on for every mode, including mode 0, which must stay dark. In a physical selector, leaving some switch codes unassigned can let one switch wire drive the spotlight control directly.
+
+- code: DLD-06.3
+  q: |
+    A parcel sorter has a three-bit route code, with its divert output on for codes 0, 1, 2 and 6, unspecified for code 3, and off for all other codes. On the Karnaugh map a technician marks three groups, $\{0,1,2,3\}$, $\{2,6\}$ and $\{0,2\}$. How many of the three marked groups are prime implicants?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    For each marked group, try to find a larger legal group that contains every one of its cells. Start with $\{0,1,2,3\}$. These are all the words with a leading zero, from $000$ through $011$. Code 3 can join because its output is unspecified. Enlarging this four-cell group on a three-input map would take all eight cells, including code 4, where the divert output must be off. The four-cell group is prime.
+
+    Next write 2 and 6 as $010$ and $110$. The first bit already varies. To free the middle bit, the group would have to include $000$ and $100$, but $100$ is code 4. To free the last bit, it would have to include $011$ and $111$, but $111$ is code 7, another required zero. The pair is prime too.
+
+    The remaining pair $\{0,2\}$ lies entirely inside the marked four-cell group. It can grow, so the total is **2** prime groups. Counting only the four-cell group gives 1 and misses what “prime” means. A group can be smaller than its neighbor and still have no legal way to expand. In a sorter, the pair covering codes 2 and 6 lets one gate recognize both routes even though code 6 falls outside the four-cell group.
+
+- code: DLD-06.4
+  q: |
+    A platform display takes four-bit binary-coded decimal (BCD) digits on wires with weights 8, 4, 2 and 1. Its top segment must light for 8 and 9, and unused codes 10 through 15 have unspecified outputs. If you group 8 and 9 with all six unused codes, which single input wire can drive that group's term directly? Enter its decimal place weight.
+  answer: "8"
+  accept:
+    num: 8
+  explain: |
+    Write the first two words in the group. Digit 8 is $1000$ and digit 9 is $1001$. Their lowest bit already changes, so a gate recognizing both digits can ignore the wire with weight 1. If these were the only two words in the group, the tests for the two middle zeros would still matter.
+
+    The six unused codes supply the rest of the words from $1010$ through $1111$. Look at just the last three bits of all eight words, starting with digit 8. They run from $000$ to $111$, taking every possible value. The leading bit stays one throughout. Sending that bit directly to the group output therefore selects exactly codes 8 through 15. Its place weight is **8**. The group is prime because dropping the leading-bit test would include every digit, even digit 1, whose top segment must be dark.
+
+    An answer of 1 confuses the level on the surviving wire with the label on that wire. The wire goes high, a logic one, whenever the input word has the eight's-place bit set. In a seven-segment display driver, this wire can feed one input of the OR gate for the top segment, alongside terms that light it for other digits such as 0.
+
+- code: DLD-07.1
+  q: |
+    A museum case sounds its alarm if the door is open ($D=1$) with the service key out ($K=0$), or whenever vibration is detected ($V=1$). A technician holds the key in ($K=1$) and labels the four remaining input rows by the binary word $DV$, with $D$ as the high bit. Which decimal row numbers sound the alarm with the key held in? Enter them in increasing order, separated by commas.
+  answer: "1,3"
+  accept:
+    text: ["1,3", "1, 3"]
+  explain: |
+    Hold $K$ at one before testing either sensor. For the door to sound the alarm, the door must be open and the key must be out. The technician has made the second condition false. Vibration still sounds the alarm regardless of the key. The rule that remains after fixing an input this way is called a cofactor. With the key fixed, only the door and vibration bits contribute to the new row numbers.
+
+    | Row | Door $D$ | Vibration $V$ | Alarm with key in |
+    | --- | --- | --- | --- |
+    | 0 | 0 | 0 | 0 |
+    | 1 | 0 | 1 | 1 |
+    | 2 | 1 | 0 | 0 |
+    | 3 | 1 | 1 | 1 |
+
+    Read the last column and keep the row numbers beside its ones. The answer is **1,3**. You can also get the list from the row labels alone once you know the reduced rule. Vibration is the low bit of $DV$, so the accepted labels end in one whether the door bit is zero or one.
+
+    A list of 1,2,3 usually includes row 2 because the door is open there. That row would indeed sound the alarm with the key out. With the key in, it has neither an enabled door alarm nor any vibration. In an alarm panel, a service key can let someone open the case while leaving vibration detection active.
+
+- code: DLD-07.2
+  q: |
+    A loading-bay chime rings in normal mode ($S=0$) if either call button is down, and in quiet mode ($S=1$) only if both are down. With the left button down and the right button up, what levels must reach the data pins of a two-input multiplexer that uses $S$ to select the chime rule? Enter exactly 2 bits in $I_0I_1$ order, for example $00$.
+  answer: "10"
+  accept:
+    text: ["10", "0b10", "0B10"]
+  explain: |
+    Keep the buttons just as they are while you work out what each mode promises. A pressed left button is enough to ring the chime in normal mode. If you put the selector at zero now, the output should be one. Since the multiplexer connects $I_0$ to its output at that setting, the normal-mode circuit must deliver a one to $I_0$.
+
+    Next imagine moving only the selector to one. The right button is still up, so the requirement for both buttons to be down fails. The chime should be silent in quiet mode. That places a zero on $I_1$. Reading the pins in the requested order gives **10**. The two digits describe levels present on two separate data pins for the same pair of button positions.
+
+    This is how a multiplexer implements Shannon expansion. One data pin carries the answer the whole circuit would give with its select variable fixed at zero. The other carries the answer with that variable fixed at one. The select wire chooses which answer reaches the output. Entering 01 reverses the pin order and would silence the normal chime with the left button pressed. A physical chime controller can wire the buttons to an OR gate and an AND gate and select between their outputs with a mode switch.
+
+- code: DLD-07.3
+  q: |
+    Four temperature probes feed a multiplexer tree with readings $D_0=12$, $D_1=5$, $D_2=9$ and $D_3=6$, all in whole degrees Celsius. Bit $S_0$ selects the first (0) or second (1) reading within each pair, and $S_1$ selects the $D_0,D_1$ pair (0) or the $D_2,D_3$ pair (1). For select word $S_1S_0=10$, what reading reaches the display in whole degrees Celsius?
+  answer: "9"
+  accept:
+    num: 9
+  explain: |
+    Label the two small selectors nearest the probes with their input pairs. One sees 12 and 5, in that order. The other sees 9 and 6. Both selectors have the same wire $S_0$ controlling them. In the given word $10$, $S_0$ is the rightmost bit and equals zero. Each small selector therefore passes its first input. The two wires heading toward the final selector carry 12 and 9.
+
+    Now use $S_1$, the leftmost bit. Its value is one, which connects the second pair's output to the display. That pair is already supplying 9, so the displayed temperature is **9 degrees Celsius**. You can check the path by starting at the display and working backward. The high select bit leads to the pair containing probes 2 and 3, and the low select bit leads to probe 2 within that pair.
+
+    Getting 5 means the select bits traded jobs. A one within each pair would pass 5 and 6, and a zero at the final selector would then pass 5. That sequence corresponds to select word $01$. In a temperature monitor, the same two select wires can control a tree for each bit of the probe reading, so all bits arriving at the display come from the same probe.
+
+- code: DLD-07.4
+  q: |
+    A parcel scanner uses a two-input multiplexer to pass a label bit $B$ when the orientation switch $A$ is zero and to invert $B$ when $A$ is one. Four parcels give $(A,B)$ pairs $(1,1)$, $(1,0)$, $(0,0)$ and $(0,1)$ in that order. What output bits does the scanner produce? Enter exactly 4 bits, first parcel on the left, for example $0001$.
+  answer: "0101"
+  accept:
+    text: ["0101", "0b0101", "0B0101"]
+  explain: |
+    Use the switch bit to pick a data pin for each parcel. The zero pin carries the label bit and the one pin carries its complement. For the first parcel, $A=1$ selects the complement of $B=1$, which is zero. The second parcel also selects the complement, but this time $B=0$, so the selected pin carries one.
+
+    | Parcel | Switch $A$ | Label $B$ | Selected value | Output |
+    | --- | --- | --- | --- | --- |
+    | First | 1 | 1 | Inverted label | 0 |
+    | Second | 1 | 0 | Inverted label | 1 |
+    | Third | 0 | 0 | Original label | 0 |
+    | Fourth | 0 | 1 | Original label | 1 |
+
+    On the last two parcels the switch passes the label straight through. Reading downward and keeping the first zero gives **0101**. To see the pattern, hold $B$ at zero as it is for parcels two and three. Switching between zero and its complement makes the output follow $A$. When $B$ is one, the same switch makes the output the opposite of $A$. In both cases the output is one exactly when the inputs differ. That is exclusive OR (XOR), and only the second and fourth parcels have different input bits.
+
+    Copying the original labels would give 1001. That would make sense if both data pins carried $B$, but the first two parcels select the pin wired to its inverse. In hardware, a selectable inverter like this lets a scanner use one orientation switch to decide how to interpret an incoming label signal.
+
+- code: DLD-08.1
+  q: |
+    An enabled, active-high decoder selects one of eight parts drawers numbered 0 through 7. A technician reads the address pins from lowest weight to highest and finds $A_0=1$, $A_1=1$ and $A_2=0$. Which drawer's select line goes high? Enter its decimal drawer number.
+  answer: "3"
+  accept:
+    num: 3
+  explain: |
+    Put each pin reading next to its place weight. Pin $A_0$ contributes one unit because it is high. Pin $A_1$ contributes two units because it is also high. Pin $A_2$ would contribute four units if it were high, but its reading is zero. The address is therefore $1+2+0=3$. An enabled decoder with active-high outputs raises the line with that address, so drawer **3** gets the high select signal.
+
+    You can verify the choice at the output line itself. Line 3 is the one wired to recognize address $011$ when the bits are written in the usual order $A_2A_1A_0$. It needs a low on the pin with weight four and highs on both pins with smaller weights. All three conditions hold. Every other drawer's address differs on at least one pin and its line stays low.
+
+    Answering 6 comes from copying the technician's three readings straight across the page as $110$ and giving the first reading the four's-place weight. The pin labels tell you which weight to use even when someone visits the pins in a different order. A parts cabinet can use this decoder to send a pick signal to the lamp above one particular drawer.
+
+- code: DLD-08.2
+  q: |
+    A rail panel should report exactly one selected route on four active-high wires. During five separate checks it reports $0000$, $0010$, $1001$, $0100$ and $1110$, in that order. How many of the five readings should the panel flag as violations of the one-hot rule?
+  answer: "3"
+  accept:
+    num: 3
+  explain: |
+    Treat each reading as a picture of four route wires at the same instant. Count the high wires within that picture, then start the count again for the next reading. A count of exactly one means there is a single route to indicate. Every other count fails the rule.
+
+    | Reading | High wires | What the panel sees |
+    | --- | --- | --- |
+    | $0000$ | 0 | No route |
+    | $0010$ | 1 | One route |
+    | $1001$ | 2 | Two routes |
+    | $0100$ | 1 | One route |
+    | $1110$ | 3 | Three routes |
+
+    The first, third and fifth checks each produce a fault, for a total of **3**. The three highs in the last word cause a single fault indication because the panel makes one decision per four-wire reading. Another way to check is to list the four words a healthy panel is allowed to show. They are $0001$, $0010$, $0100$ and $1000$. Only two of the five readings appear on that list, leaving three to flag.
+
+    A count of 2 catches the two readings with competing routes and lets $0000$ pass. Four low wires do avoid selecting two routes together, but they also leave the panel without the one selection its specification requires. In a route display, a one-hot check can drive a fault indicator both when a selected route disappears and when an extra route line lights up alongside it.
+
+- code: DLD-08.3
+  q: |
+    A freight lift's priority encoder ranks request lines 2, 1, 3 and 0 from highest priority to lowest. Lines 1, 2 and 3 are high, then line 2 drops low while all the other lines hold their levels. Once the inputs settle, which decimal request index does the encoder report?
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    Update the request lines before consulting the priority order. Line 2 has gone low, lines 1 and 3 are still high, and line 0 was low throughout. There are two requests for the encoder to choose between. Write their line numbers beside their places in the lift's priority list. Line 1 is second in that list and line 3 is third.
+
+    Read the list from the top. Its first entry, line 2, is now inactive, so continue to the next entry. Line 1 is active, and this is the first active line you meet. The encoder reports that line's index, **1**. The word “second” describes its place in the priority list. The output code still identifies the actual request line, so the lift can tell which request won.
+
+    An answer of 3 picks the larger active line number. That shortcut works for an encoder designed to give larger indices higher priority. This lift has an explicit ranking that puts line 1 ahead of line 3. Line 3 can remain high without changing the answer as long as line 1 stays high and line 2 stays low. In hardware, a priority encoder lets several request switches share a single coded output while preserving a designer's chosen service order.
+
+- code: DLD-08.4
+  q: |
+    A help-desk panel reads an encoder that reports code zero when idle and raises its valid bit whenever a request is present. Five readings of (decimal code, valid bit) are $(0,0)$, $(0,1)$, $(2,1)$, $(0,0)$ and $(0,1)$. For how many of these readings should the lamp for help station 0 be on?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Look at the valid bit first. In the first reading it is zero, so the code pins are showing the idle value and every station lamp should be off. The second reading has the same code on those pins, but now valid is one. There is a real request to display, and the code identifies station 0. Its lamp should light for this reading.
+
+    In the third reading, valid is one again, but the code identifies station 2. That reading belongs to a different lamp. The fourth reading repeats the idle case, and the fifth repeats the genuine request for station 0. Only the second and fifth readings satisfy both conditions for the station 0 lamp, giving **2**. As a check, there are three valid readings altogether. Removing the one for station 2 leaves two for station 0.
+
+    Counting every appearance of code zero gives 4. Two of those appearances happen with valid low, when there is no station to identify. Keeping the idle value on the code wires costs no station its number because the extra valid wire carries the missing piece of information. A hardware panel can use that wire to enable its lamp decoder only while a request is present.
+
+- code: DLD-09.1
+  q: |
+    A parking counter uses a half adder to combine two entrance sensors, each high for one arriving car. Both sensors are high in the same reading. What word appears on the two half-adder outputs? Enter exactly 2 bits, carry first and sum second, for example $01$.
+  answer: "10"
+  accept:
+    text: ["10", "0b10", "0B10"]
+  explain: |
+    Each entrance contributes one car, so the total for this reading is $1+1=2$. The sum output of a half adder occupies the units place. The carry output has weight two. Two cars make one complete pair with zero cars left over, so the carry is one and the sum is zero. Writing the carry first gives **10**.
+
+    You can check the individual wires using the gates inside the half adder. The sum gate is XOR. It goes high if exactly one of the entrances reports a car, which is false when both entrances report one. The carry gate is AND. It goes high when both entrances report a car, which is true for this reading. These two gate decisions give the same word as counting in binary.
+
+    It is tempting to put 11 because each input wire is high. On the output side, however, the two wires have different weights. A high on both outputs would mean $2+1=3$ cars, more than these two entrances could report in one reading. In a hardware counter that combines a pair of one-bit event signals, the carry wire preserves the second car even though the units wire returns to zero.
+
+- code: DLD-09.2
+  q: |
+    In a ticket counter's full adder, the two operand bits for one column are 1 and 0. A probe shows a sum bit of 0 and a carry out of 1 after the signals settle. What logic level, 0 or 1, must have arrived on that column's carry input?
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    Start at the probe and read the two output wires as a count. A one on carry out contributes two units of this column, and a zero on sum contributes none. Together the probes account for exactly two ones among the inputs to the full adder. One of those ones is already present on the first operand wire. The second operand wire is low, which leaves one more one to account for. The incoming carry must be **1**.
+
+    There are only two possibilities for the missing signal, so you can also test them in the forward direction. With a low carry input the column would add $1+0+0=1$. Its sum wire would be high and its carry out low. With a high carry input it adds $1+0+1=2$, which gives the measured sum of zero and carry out of one.
+
+    Choosing 0 because one operand is zero uses the carry rule for adding just two bits. A full adder has three inputs of equal weight within its column. Any two high inputs are enough to make a carry, including one operand together with the incoming carry. In a ticket counter, this connection lets a pair formed in a lower column contribute one unit to the next column.
+
+- code: DLD-09.3
+  q: |
+    A four-bit seat counter uses a ripple adder to add $0001$ to $0111$, with zero carry into bit 0. A test lamp is attached to the carry out of each bit, including the carry out of bit 3. Once the addition settles, how many of the four carry lamps are lit?
+  answer: "3"
+  accept:
+    num: 3
+  explain: |
+    Begin at bit 0, the rightmost column, because its carry input is the one supplied from outside the adder. Its two operand bits are both one. Their total is two, so bit 0 puts zero on its sum wire and one on its carry wire. That high carry lights the first lamp and also supplies one unit to bit 1. To trace the remaining wires on paper, copy each carry out into the next row's carry-in box before doing that addition.
+
+    | Bit | Operand bits | Carry in | Sum | Carry out |
+    | --- | --- | --- | --- | --- |
+    | 0 | 1 and 1 | 0 | 0 | 1 |
+    | 1 | 1 and 0 | 1 | 0 | 1 |
+    | 2 | 1 and 0 | 1 | 0 | 1 |
+    | 3 | 0 and 0 | 1 | 1 | 0 |
+
+    Bits 1 and 2 each start with a one and receive another one, so each sends a carry on to the next column. Bit 3 receives that carry with both its own operand bits low. Its sum wire goes high and the chain stops there. Reading the carry-out column gives **3** lit lamps.
+
+    An answer of 4 counts the carry entering bit 3 as though it also left bit 3. Check the arithmetic in decimal. Seven plus one reaches eight, which needs the bit with weight eight but no bit with weight sixteen. In a ripple adder, each full adder's carry-out wire physically feeds the next column, so an increment can affect a bit several places away.
+
+- code: DLD-09.4
+  q: |
+    A four-bit distance meter's carry-lookahead adder receives $A=1011$, $B=0111$ and an incoming carry of 1, with bit 0 on the right. At each position, two high operand bits generate a carry and a mismatched pair propagates the carry from below. Which bit generates the carry that reaches the block output through all the higher bits? Enter the decimal bit index.
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    Start at the top of the block and ask what the carry out depends on. Bit 3 has operands 1 and 0. It passes a carry from below, so look at bit 2. Its operands are 0 and 1, so it also passes a carry. Bit 1 has operands 1 and 1. It generates a carry of its own whatever comes from bit 0. The source with an unbroken path to the output is therefore bit **1**.
+
+    To see what the lookahead circuit tests directly, write $G_i$ for “bit $i$ generates” and $P_i$ for “bit $i$ propagates.” A carry from bit 1 can reach the top exactly when $P_3P_2G_1=1$. Here all three factors are one. The other possible sources are easy to rule out. Neither upper bit generates, and any source below bit 1 would need $P_1=1$ to pass through it. Both inputs at bit 1 are high, so $P_1=0$.
+
+    Answering 0 correctly spots that bit 0 generates too, but misses the break in its propagation path. Even changing both operands at bit 0 to zero would leave the block carry high. A carry-lookahead adder uses gates to test combinations such as $P_3P_2G_1$ directly from the operand signals, without waiting for a carry to ripple through each lower stage.
+
+- code: DLD-10.1
+  q: |
+    A dispenser has 12 tokens and uses a four-bit adder to subtract the 5 tokens it releases. The first operand is $1100$ for 12, and subtraction mode sets the separate carry input to 1. What unsigned decimal value should be on the four pins for the adder's second operand?
+  answer: "10"
+  accept:
+    num: 10
+  explain: |
+    Start with the amount to be removed. Five written as a four-bit word is $0101$. In subtraction mode the hardware flips each of those four bits before sending the word to the second operand pins. Reading from the left, the zeros become ones and the ones become zeros, giving $1010$. Its high bits have weights eight and two, so the unsigned value on those pins is **10**.
+
+    The separate carry input accounts for the extra one needed to form a two's complement negative. Check the entire operation using the pin values. The adder takes $12+10+1=23$, whose binary representation is $10111$. The four result wires carry $0111$, or seven tokens, exactly the stock left after releasing five. This works because a four-bit word and its bitwise inverse add to fifteen. Adding one more makes sixteen, which leaves zero on the four result wires.
+
+    An answer of 11 puts the complete four-bit representation of negative five on the second operand pins. The high carry input would then add the extra one a second time, leaving eight tokens on the display. A dispenser controller can share the same adder for stocking and dispensing by switching the second operand between its original and inverted bits and setting the carry input to match the mode.
+
+- code: DLD-10.2
+  q: |
+    On a pump panel, a one in the six-bit word $101101$ means the corresponding pump is running, and a one in the six-bit mask $011110$ means that pump is due for inspection. The panel's arithmetic logic unit (ALU) applies bitwise AND to the two words. What is the unsigned decimal value of the result, taking the rightmost bit to have weight 1?
+  answer: "12"
+  accept:
+    num: 12
+  explain: |
+    Line up the six positions so that both bits for the same pump sit in the same column. Starting at the left, the first column has a running pump that is outside the inspection mask, giving zero. The next column has a pump due for inspection that is stopped, also giving zero. In each of the next two columns both conditions hold, so both result bits are one. The last two columns each contain a zero in one of the words. The result is $001100$.
+
+    The six place weights run from 32 on the left to 1 on the right. The shared ones are in the positions with weights eight and four, so the requested value is $8+4=12$. You can also mark the running pumps by their weights, 32, 8, 4 and 1, then cross out the ones outside the mask. Only 8 and 4 survive.
+
+    An answer of 2 counts the pumps left after masking. The question asks for the value of the word, which keeps a one in each surviving pump's original position. AND evaluates each column independently, so no result bit moves or sends a carry into its neighbor. A pump controller can use the resulting word to light a separate inspection lamp for each running pump that needs attention.
+
+- code: DLD-10.3
+  q: |
+    A parcel reader subtracts a four-bit reference from a four-bit tag and uses the zero flag to detect a match. For three test pairs (tag, reference), $(0,8)$, $(5,5)$ and $(9,1)$ in decimal, a probe shows $000$ on the lowest three result wires every time. For how many pairs should the four-bit zero flag be 1?
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    The probe is missing the result wire with weight eight. Work out all four bits for each pair before deciding whether the flag is set. For the first parcel, $0-8$ gives negative eight. Its four-bit result is $1000$, which agrees with the three low zeros on the probe. The remaining high bit keeps the zero flag low.
+
+    The second subtraction is $5-5=0$, so its four result wires read $0000$ and the flag goes high. The last subtraction is $9-1=8$. This gives $1000$ again and leaves the flag low. Only the middle pair raises the flag, for a count of **1**. Answering 3 treats the three wires on the probe as if they showed the whole result.
+
+    There is a quick check that uses the original tags. A four-bit subtraction keeps the remainder after wrapping in steps of sixteen. To leave zero, the difference must be zero or another multiple of sixteen. Two unsigned four-bit values can differ by at most fifteen, so equal inputs are the only way to leave four zeros. Only the two fives match here. In a parcel reader, the ALU can supply an equality signal by checking every wire of the subtraction result for zero.
+
+- code: DLD-10.4
+  q: |
+    A cold-room controller compares two four-bit two's complement temperatures by subtracting $B$ from $A$. A probe on its ALU shows a four-bit result of $0110$ and a signed overflow flag of 1. What logic level, 0 or 1, should the controller send to the lamp that lights when $A$ is colder than $B$?
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    Read the leftmost bit of $0110$. That zero is the sign bit of the stored difference. Now check the overflow probe. Its one tells you that the exact signed difference lay beyond the four-bit range and wrapped around to the opposite sign. The signed less-than circuit corrects the stored sign by taking its XOR with overflow. Here it gives $0\oplus1=1$, so the lamp should receive **1**.
+
+    You can check the direction of the wrap with actual temperatures. Suppose $A$ was $-7$ and $B$ was $3$. Subtracting gives $-10$, two units below the smallest four-bit signed value, $-8$. Adding sixteen to see where the four result bits wrap puts you at $6$, or $0110$, exactly the observed pattern. Negative seven really is colder than three. In fact, an exact four-bit subtraction that overflowed and left $0110$ must have started with a difference of $-10$, since the other possibility, $6+16=22$, exceeds the greatest possible difference of fifteen.
+
+    Answering 0 by copying the sign of $0110$ would reverse the temperature decision. In a controller, one XOR gate lets the comparison use the stored sign directly when overflow is low and invert it when overflow is high.
+- code: DLD-11.1
+  q: |
+    A parking barrier's open signal comes from a combinational circuit with a maximum propagation delay of $8\,\text{ns}$. The permit input makes its last change at $7\,\text{ns}$ and the vehicle sensor makes its last change at $11\,\text{ns}$, after which both stay steady. Using only this delay bound, by what time on the trace is the open signal guaranteed to have settled? Give the earliest such time in whole nanoseconds.
+  answer: "19"
+  accept:
+    num: 19
+  explain: |
+    Put a mark on the time axis each time an input changes. At the first mark, 7 ns, the permit has reached its final value. The vehicle sensor can still change the decision about opening the barrier. At the second mark, 11 ns, the circuit has the final values of both inputs. Start the eight-nanosecond settling interval there. Its right end is at $11+8=19$ ns.
+
+    To check the guarantee, imagine looking at the output at 18 ns. The sensor has been steady for seven nanoseconds. A circuit that takes the full eight nanoseconds to respond to the sensor still satisfies its specification, so the value at 18 ns could be too early to use. At 19 ns the full allowance has elapsed. A particular barrier might reach the correct level sooner, especially if the permit already determines the outcome by itself.
+
+    An answer of 15 ns comes from starting the interval at the permit change. That leaves only four nanoseconds for the effect of the sensor change to reach the output. On a hardware test bench, an engineer can use the propagation bound to choose when to compare the barrier's open signal with the expected decision.
+
+- code: DLD-11.2
+  q: |
+    A cooler's trip signal reaches its running light through an inverter followed by an AND gate whose other input stays high. After a long steady interval the trip signal rises at $15\,\text{ns}$, and the two gates have contamination delays of $2\,\text{ns}$ and $3\,\text{ns}$, respectively. What is the earliest time on the trace at which the light's logic signal could begin to fall, in whole nanoseconds?
+  answer: "20"
+  accept:
+    num: 20
+  explain: |
+    Before the trip signal rises, its value is zero. The inverter therefore supplies a one to the AND gate. With the other AND input also high, the running light receives a one. The question asks how long that old level is protected once the trip signal changes.
+
+    Follow the change along the wire. The inverter's contamination delay guarantees its old output for the first two nanoseconds, so the earliest its output could begin falling is $15+2=17$ ns. This is also the earliest a changing input could reach the AND gate. Count another three nanoseconds from that instant to get $17+3=20$ ns. Working backward gives the same result. For the light signal to begin falling at 19 ns, the AND gate would need to see an input change by 16 ns, while the inverter is still guaranteed to supply its old value.
+
+    A tempting answer is 18 ns, obtained by adding the final gate's three nanoseconds directly to the trip time. That skips the inverter on the only route to the light. The actual fall can occur later than 20 ns because contamination delays give lower bounds. Designers use such bounds to determine how soon a signal already present at another chip's input could start changing.
+
+- code: DLD-11.3
+  q: |
+    A ticket reader drives its ready signal with $AB+\overline{A}C$, with $B=C=1$. When $A$ falls, the $AB$ input of the final OR gate falls at $13\,\text{ns}$ and its $\overline{A}C$ input rises at $19\,\text{ns}$. The OR gate delays each output transition by exactly $2\,\text{ns}$. How long is the low pulse on ready, in whole nanoseconds?
+  answer: "6"
+  accept:
+    num: 6
+  explain: |
+    Start with the two ways of keeping the reader ready. Before the change, $A=1$ and $B=1$, so the first product supplies a one. After the change has settled, $A=0$ and $C=1$, so the second product supplies a one. A truth table predicts ready at both ends of the transition. To find out what happens in between, keep the two OR inputs on separate lines in the trace.
+
+    At 13 ns the first line drops to zero. The second is still zero, so the OR gate now sees two zeros. Its output falls two nanoseconds later, at 15 ns. At 19 ns the second line rises to one, and the output rises at 21 ns. The low pulse lasts $21-15=6$ ns. You can also measure the six-nanosecond gap directly at the inputs because the OR gate shifts both ends of that gap by the same amount.
+
+    An answer of 8 ns counts from the first input fall to the final output rise. The output is still high for the first two of those nanoseconds. This brief loss of an expected high level is a static hazard. In hardware, a fast device listening to the ready line could respond to that pulse during the handoff between the two paths.
+
+- code: DLD-11.4
+  q: |
+    Five aisle lights each use $AB+\overline{A}C$ with a shared selector $A$. Their local $(B,C)$ pairs, in aisle order, have been steady at $(1,1),(1,0),(0,0),(1,1),(0,1)$. Each light gets a third input to its OR gate carrying $BC$. For how many aisles does this third input guarantee a high light command throughout a change in $A$?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Look for an OR input that can supply a one all the way through the selector change. The new AND gate reads only the two local signals, so once they have settled its output is independent of the selector. Aisle 1 has both local signals high and therefore supplies a one on the new wire. Aisles 2 and 3 each have at least one zero. Aisle 4 supplies a one, and aisle 5 has a zero on $B$. Only aisles 1 and 4 qualify, giving a count of two.
+
+    To see why these are the aisles that need the extra wire, consider aisle 1 at the two selector positions. When $A=1$, the original circuit gets its one from $AB$. When $A=0$, it gets its one from $\overline{A}C$. Either path can take time to respond. Even if both original wires briefly carry zero, the third wire already carries one and the OR output stays high. The same reasoning applies to aisle 4.
+
+    Counting four aisles would give credit whenever *either* local signal is high. The extra gate forms their product, which requires both. A lighting controller can use this extra term to keep its enable line continuously asserted while it switches between two active command sources.
+
+- code: DLD-12.1
+  q: |
+    A loading dock drives its green lamp with the Verilog line `assign green = parked & clear;`, where all three signals are single bits. Starting from $(\text{parked},\text{clear})=(0,0)$, the inputs visit $(1,0)$, $(1,1)$, $(0,1)$, and $(0,0)$ in order, settling at every step. How many times does the value on the green wire change after the initial state has settled?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    The continuous assignment connects the green wire to the result of a one-bit AND. To draw the wire's trace, work out the value of the expression at each step, including the starting point. That first value gives you something to compare with the value after the first input move.
+
+    | Parked | Clear | Green |
+    | --- | --- | --- |
+    | 0 | 0 | 0 |
+    | 1 | 0 | 0 |
+    | 1 | 1 | 1 |
+    | 0 | 1 | 0 |
+    | 0 | 0 | 0 |
+
+    Read down the green column. When the truck parks, the uncleared dock keeps the lamp low. Clearing the dock while the truck is parked makes the wire rise. When the truck leaves, the wire falls. Removing clearance from the empty dock then leaves the lamp low. The single visit to the lit condition has two boundaries, one rise on the way in and one fall on the way out.
+
+    Four is a tempting count because the inputs move four times. The assignment keeps driving the value of its expression through all four moves, and two of the moves produce the same result as the preceding row. In hardware the same behavior comes from an AND gate wired directly to the lamp driver, so a change of either sensor can affect the lamp as soon as the gate responds.
+
+- code: DLD-12.2
+  q: |
+    A seed dispenser adds two unsigned portions, 13 and 9, and puts their full sum on a five-bit wire named `total`. The Verilog line `assign shown = total;` drives an unsigned four-bit wire named `shown`. What unsigned decimal value appears on `shown` once the signals settle?
+  answer: "6"
+  accept:
+    num: 6
+  explain: |
+    First find what is on the wide wire. The two portions add to $13+9=22$. In five bits, the place weights from left to right are 16, 8, 4, 2, and 1. Making 22 takes 16, 4, and 2, so the full pattern on `total` is `10110`. The leftmost one is a real part of the sum and is present on that wire.
+
+    Now line up the two wires at the ones place. The four positions on `shown` receive the bits for weights 8, 4, 2, and 1. Reading those positions on `total` gives `0110`, worth $4+2=6$. Another way to check is to split the full value into one group of 16 and a remainder of 6. The bit representing that group has no destination on the narrow wire, so only the remainder appears there.
+
+    An answer of 22 gives the value on `total`. You can catch that mistake by checking the range of `shown`. Even with all four bits high, the largest unsigned value it can carry is fifteen. Keeping the leftmost four bits would also give the wrong result because it would discard the ones place. In a hardware dispenser, a display connected to just the four low wires of an adder could show six even while the full total sent elsewhere is twenty-two.
+
+- code: DLD-12.3
+  q: |
+    A station clock's seven-segment decoder has specified outputs for BCD digits 0 through 9. Its testbench applies the four-bit input codes for decimal values 8, 0, 3, 12, 1, 9, 5, 3, 7, 2, 15, and 4, in that order. Which single decimal value should the testbench apply next to finish exercising every specified input?
+  answer: "6"
+  accept:
+    num: 6
+  explain: |
+    Make a row of ten boxes and label them with the digits from zero through nine. Each box stands for one input for which the decoder has a specified segment pattern. Cross off 8, 0, and 3 as you read the first three tests. Skip 12 because it falls outside the digit range. Cross off 1, 9, and 5. The next 3 reaches a box you already crossed off. Finish by marking 7 and 2, skipping 15, and marking 4.
+
+    Reading the marked labels in order gives 0, 1, 2, 3, 4, 5, 7, 8, and 9. The gap is at 6. Applying decimal 6, represented on the four input wires by `0110`, gives the decoder a chance to produce the pattern for that last digit. The testbench can then compare that pattern with the segments expected for a six.
+
+    Answering 10 because it comes after 9 would use another of the unused BCD codes. Four wires can carry sixteen different patterns, while a single decimal digit uses just ten of them. Repeating a digit also adds a test without covering another digit. A hardware team can use this same checklist when testing a clock display that must show every numeral correctly.
+
+- code: DLD-12.4
+  q: |
+    A parcel scale sends digit 1 to a seven-segment display, so its decoder raises only the $b$ and $c$ outputs. The wires for $c$ and $e$ are swapped between the decoder and the display, and a high pin lights its segment. What pattern appears at the display pins in left-to-right order $a,b,c,d,e,f,g$? Enter exactly 7 bits, for example `1010101`.
+  answer: "0100100"
+  accept:
+    text: ["0100100", "0b0100100", "0B0100100"]
+  explain: |
+    Draw two rows with the labels $a$ through $g$, one row for the decoder outputs and one for the display pins. For digit one, put a one under $b$ and $c$ in the decoder row and a zero everywhere else. Reading that row in the given order gives the expected pattern for a correctly wired display, `0110000`.
+
+    Follow the two high outputs to their destinations. The wire from $b$ still reaches pin $b$, so the second position is one. The wire from $c$ reaches pin $e$, so the fifth position is one. To check the other side of the swap, trace the low output from $e$ to pin $c$. This puts a zero in the third position. The four pins outside those three positions all receive zeros. Reading across the display row therefore gives `0100100`, with two segments lit.
+
+    Entering `0110000` would report the signals at the decoder end of the cable. Counting the lit segments alone would also miss the wiring mistake because exchanging two wires preserves that count. On a real scale, a test that checks each display pin against the expected digit-one pattern can identify both the missing high at $c$ and the unexpected high at $e$.
+- code: DLD-13.1
+  q: |
+    A leak alarm uses a cross-coupled NOR latch with active-high set $S$ and reset $R$, and $Q=1$ lights the warning. The $(S,R)$ inputs start at $(0,1)$, then visit $(0,0)$, $(1,0)$, and $(0,0)$, with time for the gates to settle at each step. What value does $Q$ have after the final step? Enter 0 or 1.
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    Start at the first pair, where reset is high. It forces the warning output $Q$ to zero. Releasing reset gives the first visit to $(0,0)$. With both controls idle, the latch holds the zero established by reset. The next pair asserts set and leaves reset low, so the warning output becomes one. The last pair releases set, leaving the latch holding that one.
+
+    You can check the last step at the gates themselves. When the latch is set, $Q$ is high and the companion output is low. The NOR gate that produces $Q$ receives reset and the companion output. Both are zero, so this gate continues to produce one. That one feeds back to the other NOR gate and keeps its output low even after set returns to zero. The two gate outputs thus provide exactly the inputs needed to sustain this state.
+
+    A common answer is zero because both external controls finish at zero. The trace visits that same input pair twice, once after reset and once after set. Feedback lets those two visits have different results. A leak detector can use this behavior to keep a warning visible after a brief sensor signal has ended, until someone resets the alarm.
+
+- code: DLD-13.2
+  q: |
+    A label printer's active-high D latch starts with data, enable, and output all low. Data rises at $2\,\text{ns}$ and falls at $16\,\text{ns}$, while enable is high from $5$ to $12\,\text{ns}$ and again from $20$ to $26\,\text{ns}$. Treat changes as instantaneous and assume each input holds its value between the stated changes. For how many whole nanoseconds is the output high between $0$ and $26\,\text{ns}$?
+  answer: "15"
+  accept:
+    num: 15
+  explain: |
+    The data rises first, while enable is still low. The latch holds its initial zero at that point. At 5 ns enable rises and opens the latch. Since data is already high, the output goes high immediately in this ideal timing trace. It follows the high data through the whole first open interval.
+
+    At 12 ns the latch closes with a one at its input. That one is the value it holds while closed. The data line falls at 16 ns, but the stored output continues to read one. At 20 ns enable rises again. The open latch now sees the low data and the output falls. This gives a single continuous high interval from 5 ns to 20 ns, lasting $20-5=15$ ns. You can split it into seven nanoseconds following high data and eight more holding the captured one.
+
+    An answer of seven nanoseconds counts only the first interval with enable high. A falling enable closes the latch on the last data value, so the output can keep a one throughout a disabled interval. In a printer, a latch can hold the last selected print setting steady while the shared data line changes to carry a different setting.
+
+- code: DLD-13.3
+  q: |
+    A wind gauge's D flip-flop samples a direction flag on rising clock edges at $5,15,25,35\,\text{ns}$, and the clock falls at $10,20,30,40\,\text{ns}$. The flag starts at 1, falls at $8\,\text{ns}$, and rises at $18\,\text{ns}$, meeting setup and hold at every sampling edge. What four bits does the flip-flop capture, from earliest to latest? Enter exactly 4 bits, for example `0011`.
+  answer: "1011"
+  accept:
+    text: ["1011", "0b1011", "0B1011"]
+  explain: |
+    Mark the four upward clock transitions on a time axis. At each mark, read the level already present on the data wire. The flag starts high and its first change is at 8 ns, so the 5 ns edge captures one. The flag is low from 8 ns until 18 ns, which puts the 15 ns edge inside the low interval. The second captured bit is zero.
+
+    After 18 ns the flag is high again. Both the 25 ns and the 35 ns rising edges capture one. Include both samples in the answer even though the stored output has the same value after those last two edges. Reading the four captures in time order gives `1011`. Another check is to circle the rising edges that fall inside the flag's single low interval. Only the second mark is circled, so only the second answer position can be zero.
+
+    The pattern `0111` would come from sampling the flag at 10, 20, 30, and 40 ns. Those are falling edges, and this device samples on a rising edge. A wind gauge can use such a flip-flop to take a direction reading at a particular clock instant and present a steady bit to the rest of the instrument between readings.
+
+- code: DLD-13.4
+  q: |
+    A bicycle speed sensor is tested with a rising-edge D flip-flop that samples at $0,10,20,30,40\,\text{ns}$. The sensor is low except for three high pulses, from $2$ to $7\,\text{ns}$, $13$ to $23\,\text{ns}$, and $32$ to $38\,\text{ns}$, and all samples meet setup and hold. How many of the three pulses leave no high sample in the flip-flop?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Draw a vertical mark at each rising edge and shade the three intervals during which the sensor is high. For a pulse to leave a high sample, at least one mark must fall inside its shaded interval. The first pulse begins after the 0 ns edge and ends before the 10 ns edge. The data has returned to zero by the time the flip-flop samples again.
+
+    The second pulse begins at 13 ns and ends at 23 ns. The mark at 20 ns falls inside it, so the flip-flop captures a one. The third pulse fits entirely between the 30 ns and 40 ns marks. Just like the first pulse, it has already ended when the next mark arrives. Reading the sensor at the five marks gives zero, zero, one, zero, zero. One of the three pulses is captured, leaving **two** that go unseen.
+
+    An answer of zero missed pulses assumes that raising the data input automatically sets the stored output. A rising-edge flip-flop can have a high level at its data pin for several nanoseconds while continuing to store the zero it sampled earlier. Hardware tests for pulse inputs often vary the pulse position relative to the sampling clock to reveal exactly this kind of missed event.
+
+- code: DLD-14.1
+  q: |
+    A camera engineer records two captures on a rising-edge D flip-flop. On the first, $D$ rises at $31\,\text{ns}$, the clock rises at $40\,\text{ns}$, and $Q$ rises at $43\,\text{ns}$. On the second, $D$ falls at $53\,\text{ns}$, the clock rises at $60\,\text{ns}$, and $Q$ falls at $65\,\text{ns}$. What is the larger of the two measured clock-to-$Q$ delays, in whole nanoseconds?
+  answer: "5"
+  accept:
+    num: 5
+  explain: |
+    For each capture, identify the clock edge that samples the data. Then find the change on the output caused by that capture. On the first capture the clock rises at 40 ns with the data already high. The output rises at 43 ns, so the clock-to-$Q$ delay for this rising output is $43-40=3$ ns.
+
+    On the second capture the data is low when the clock rises at 60 ns. The corresponding output change is a fall at 65 ns. The device still uses a rising *clock* edge even though the *output* edge points downward. This delay is $65-60=5$ ns. Taking the larger measurement gives five nanoseconds. To check the choice, place a five-nanosecond window after each clock edge. The first output change is inside its window and the second lands at the far end.
+
+    An answer of 12 ns comes from measuring from the change on $D$ all the way to the change on $Q$. That interval includes time the data spends waiting for a clock edge. On an oscilloscope, an engineer measuring how soon the next camera circuit can see the captured value places the first cursor on the active clock edge and the second on the corresponding output transition.
+
+- code: DLD-14.2
+  q: |
+    An irrigation controller's receiving flip-flop samples a moisture flag at $60\,\text{ns}$ and requires $4\,\text{ns}$ of setup time. The flag makes its last change at $53\,\text{ns}$ and stays steady through the edge. By how many more whole nanoseconds could that change be delayed and still meet setup?
+  answer: "3"
+  accept:
+    num: 3
+  explain: |
+    Work backward from the instant when the receiving flip-flop will sample. It needs the flag to have its final value for the four nanoseconds leading up to 60 ns. The latest acceptable arrival of that value is therefore $60-4=56$ ns. On the measured trace the value arrives at 53 ns, so its arrival could move later by $56-53=3$ ns.
+
+    A second way to count is to measure the quiet time already present at the input. From 53 ns through the edge at 60 ns there are seven nanoseconds available. Reserve the four that the receiver requires and there are three left over. Try moving the transition by exactly those three. It would land at 56 ns, leaving the full four nanoseconds of stable data. Moving it by one further nanosecond would leave only three, and the setup guarantee would no longer apply.
+
+    Seven nanoseconds is a tempting answer if you count the entire gap as spare time. Spending all seven would put a change at the sampling edge itself. A hardware designer can use the three nanoseconds of spare setup time when deciding how much extra delay the path from the moisture logic to this flip-flop can tolerate.
+
+- code: DLD-14.3
+  q: |
+    A conveyor controller samples a sensor bit at a clock edge at $40\,\text{ns}$, with setup already met. The flip-flop requires $5\,\text{ns}$ of hold time, but the sensor bit is due to change next at $43\,\text{ns}$. If you can move that next change later in whole nanoseconds, what is the smallest delay you must add to meet hold?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Put the sampling edge at 40 ns on the trace and mark off five nanoseconds to its right. The receiver needs the value it sampled to stay at its data pin through that interval. The first acceptable time for the next change is $40+5=45$ ns. The proposed change at 43 ns already provides three nanoseconds of stable data after the edge, leaving two nanoseconds to make up.
+
+    Slide that next change forward one nanosecond at a time. At 44 ns the stable interval after the edge would be four nanoseconds, which is still short of the requirement. At 45 ns it would be five nanoseconds, exactly enough. The smallest added delay is thus $45-43=2$ ns. The length of time the sensor was steady before 40 ns counts toward setup. The receiver's hold interval starts at the sampling edge even if the data had been steady for a long time beforehand.
+
+    An answer of five nanoseconds adds the entire hold requirement to the proposed transition, overlooking the three nanoseconds already available. In hardware, a signal that takes a very short route to a receiving flip-flop can arrive too soon after the edge, which is why designers also check the earliest possible data change.
+
+- code: DLD-14.4
+  q: |
+    Two scoreboard registers share a rising-edge clock with zero skew. The sending register has a maximum clock-to-$Q$ delay of $3\,\text{ns}$, and two alternative logic paths from its output to the receiving register's input have maximum delays of $5\,\text{ns}$ and $8\,\text{ns}$. The receiver needs $2\,\text{ns}$ of setup time. What minimum clock period meets setup for both paths, in whole nanoseconds?
+  answer: "13"
+  accept:
+    num: 13
+  explain: |
+    Place the launching clock edge at time zero. The new word can take up to 3 ns to appear at the sending register's output. Starting from that latest launch time, the shorter logic path can finish by $3+5=8$ ns. The longer path can take until $3+8=11$ ns. A clock that works for both routes must allow for the later arrival at the receiving input.
+
+    The arriving value still needs two full nanoseconds of stable time before the next sampling edge. That places the earliest safe next edge at $11+2=13$ ns. With zero skew, both registers see their corresponding clock edges at the same time, so the edge-to-edge interval on this trace is the clock period. Check a 12 ns period by working backward. Its setup deadline would be 10 ns, one nanosecond earlier than the longer path can guarantee.
+
+    An answer of 18 ns comes from adding both logic delays to the clock-to-output delay and the setup time. Adding the path delays would make sense if a change had to pass through one set of gates and then the other. Here the two paths start at the same register output and the delays can elapse in parallel. In a scoreboard chip, the slowest such route can set the shortest usable clock period even when other routes finish early.
+- code: DLD-15.1
+  q: |
+    A stage-lighting desk has a four-bit scene register that holds decimal 8 and loads its four switches in parallel on each rising edge. At the next rising edge only the switches of weights 4, 2, and 1 are high, and all four inputs meet timing. Later the weight-8 switch turns on too. What unsigned decimal scene number is stored just before the following rising edge?
+  answer: "7"
+  accept:
+    num: 7
+  explain: |
+    Take a snapshot of the switches at the load edge. In order from the largest weight to the smallest, the four levels are zero, one, one, and one. Each position in the register samples its own switch on that same edge. Once the outputs settle, the stored word is therefore `0111`, which has unsigned value $4+2+1=7$.
+
+    Compare this capture with the old scene number. Decimal eight was `1000`, so the highest stored bit goes low and all three lower stored bits go high as a result of this one load. It takes just one active edge to replace all four bits because each switch has a separate path to its own storage bit. Later the highest switch goes high, making the live input word `1111`. By the instant the question asks about, the desk has seen only the one load edge. That edge captured seven.
+
+    An answer of 15 reads the switches at the end of the trace. Those levels can become the next scene if they are still present at the following load edge. In a lighting desk, parallel loading lets an operator prepare a new combination of channels and apply the entire scene with one clocked command.
+
+- code: DLD-15.2
+  q: |
+    A sign's four-stage shift register initially holds `1011` in $Q_3,Q_2,Q_1,Q_0$ order. At each rising edge the serial input enters $Q_3$ and each old bit shifts one stage toward $Q_0$. The next two edges sample serial bits 1 and then 0. What word is stored after the second edge, written as exactly 4 bits in $Q_3,Q_2,Q_1,Q_0$ order (for example `0011`)?
+  answer: "0110"
+  accept:
+    text: ["0110", "0b0110", "0B0110"]
+  explain: |
+    Write one row for the state before either shift and a fresh row for each edge. At the first edge, place the incoming one on the left. Copy the first three bits of the old row, `101`, into the other three positions. The old rightmost bit leaves the register. This gives `1101` after the first edge.
+
+    Use that whole word as the source for the next shift. The new serial bit is zero, so the new leftmost bit is zero. The old first three positions now read `110`, making the completed word `0110`. A check is to follow the two incoming bits individually. The first one has moved to the second position by the end, while the more recent zero is still in the first position. The last two positions contain the original two leftmost bits, one and zero.
+
+    A result of `0000` can come from writing the new zero into the first stage and immediately copying that updated value down the row. Every stage samples its predecessor's value from just before the edge, so one edge advances a bit only one place. A sign driver uses successive shifts like these to move bits from a single serial wire into separate lamp positions.
+
+- code: DLD-15.3
+  q: |
+    A vending machine's four-bit price register has a multiplexer that selects the price switches when load enable is 1 and the register's own output when enable is 0. Starting at 9 cents, the register loads 6 cents on a rising edge with enable high. The switches then move to 13 cents and enable settles low. What unsigned decimal value, in cents, is on the register's data pins just before the next rising edge?
+  answer: "6"
+  accept:
+    num: 6
+  explain: |
+    Trace the stored price first, because that price supplies one of the two multiplexer inputs. Before the first edge it is nine. At that edge enable is high and the price on the switches is six, so the register captures six. After its output settles, the feedback wires carry six back to the multiplexer.
+
+    Now inspect both sources just before the next edge. The switch input to the multiplexer carries thirteen, or `1101` in four bits. The feedback input carries six, or `0110`. With enable low the multiplexer connects the feedback input to the register's data pins. Following the selected wires all the way from the output through the multiplexer gives six cents at those pins. Sampling them on the upcoming edge will simply load the same price again. This is how a register can hold its word even while its clock keeps running.
+
+    An answer of thirteen assumes the switches are connected directly to the data pins. They reach those pins through a selection that currently chooses the stored price. Nine was the starting price and was replaced at the first enabled edge. In a vending machine this circuit lets the operator adjust the switches while the displayed price continues to use the last loaded setting.
+
+- code: DLD-15.4
+  q: |
+    A model railway's four-bit route register holds decimal 9, and its synchronous reset loads default route 3 with priority over load enable. At a rising edge, reset and enable are both high with route 12 on the data input. After that edge reset goes low, with enable still high and route 12 still present. Which decimal route is stored just before the next rising edge?
+  answer: "3"
+  accept:
+    num: 3
+  explain: |
+    Focus on the edge at which both controls are high. There are two candidate words to capture. The reset control requests the default route, three, and the enabled data input requests route twelve. The priority rule gives the choice to reset whenever it is asserted at a rising edge. The old nine is therefore replaced by three. In four bits, the stored word goes from `1001` to `0011` on that capture.
+
+    Now trace what happens when reset falls. With reset low and enable high, the data input would win if an active edge arrived. The input is twelve, so `1100` is ready for that later capture. Between rising edges the register holds the result of the edge it has already seen. At the requested instant, just before the next edge, the stored route is still three. Marking the clock edges on paper helps keep a pending choice distinct from a completed capture.
+
+    Twelve is the tempting answer if you let enable win the simultaneous request or treat the release of reset as a second load event. This register samples its control choice on a rising clock edge. In a railway control panel, reset priority can select a known default route even when a route-load command is also active.
+- code: DLD-16.1
+  q: |
+    An embroidery machine uses a modulo-six up-counter to select stitch positions numbered 0 through 5. It starts at position 4, and its increment enable at the next six rising edges is 1, 0, 1, 1, 0, 1 in that order. A low enable holds the position. What decimal position is stored just after the sixth edge?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Write the starting position, 4, to the left of the first edge. At edge 1 the enable is high, so the counter moves to 5. Edge 2 has a low enable and leaves it at 5. Edge 3 is the interesting one. It asks for an increment while the counter is at the last position, so the next position is 0. Edge 4 advances to 1, edge 5 holds at 1, and edge 6 advances to **2**.
+
+    You can check the trace by drawing the six position numbers around a circle. Four of the six enable values are high, so take four steps forward from 4. You land on 5, then 0, then 1, then 2. Placing zero on the circle explains why reaching 5 and wrapping to 0 take two separate increments when you start at 4. Each number, including the last one, gets a turn as the stored position.
+
+    An answer of 4 comes from taking a step at every clock edge. That would make a full trip around the circle, but two of those edges explicitly request a hold. In the embroidery machine, that hold lets the needle pause without losing its place in a repeating stitch pattern.
+
+- code: DLD-16.2
+  q: |
+    The ones digit of a lap display is a modulo-ten up-counter starting at 8. Its increment enable is 1, 0, 0, 1, 1 at five successive rising edges, and a low enable holds the digit. Its terminal-count output is 1 whenever the digit shows 9, whatever the enable. A probe reads the terminal-count output after each edge has settled. How many of those five readings are high?
+  answer: "3"
+  accept:
+    num: 3
+  explain: |
+    First write down the digit the probe will see after each edge. The first enable advances the digit from 8 to 9. The next two enables are both zero, so the second and third readings are taken with 9 still on the display. The fourth edge advances from 9 to 0, and the fifth advances from 0 to 1. The five stored digits, in order, are 9, 9, 9, 0 and 1.
+
+    The terminal-count decoder answers a question about the stored digit. Has the counter reached the last number in its cycle? There are ten digits starting at zero, so the last one is nine. Comparing the five digits with nine gives high, high, high, low, low. That makes **3** high readings. Another way to count them is to mark the edge that enters nine and the edge that leaves it. All the readings from the first edge up to and including the third fall within that single stay at nine.
+
+    An answer of 1 counts arrivals at nine. The probe can read a high level several times during one arrival and stay. On a physical lap display, the same decoder could keep a “last digit” indicator lit while the operator pauses the count.
+
+- code: DLD-16.3
+  q: |
+    A scrolling sign loads a new column on a rising edge whenever its modulo-six counter holds 5 immediately before that edge. The counter increments on every rising edge and holds 2 just before edge 1. On which numbered edge does the sign load its third new column?
+  answer: "16"
+  accept:
+    num: 16
+  explain: |
+    Give each edge a column on paper and write the count that is available just before it. Edges 1, 2 and 3 see the values 2, 3 and 4. Edge 3 advances the stored count to 5, so the enable is high going into edge 4. Edge 4 is the first time the sign loads a column. That same edge takes the counter back to zero.
+
+    From there the counter has to visit 0, 1, 2, 3, 4 and 5 before the sign can load again. This gives a spacing of six edges between loads. Starting with edge 4, the second load is at edge 10 and the third is at edge **16**. To check the last step, edge 15 begins with 4 and leaves 5 stored. That is exactly the value the sign needs to see when edge 16 arrives.
+
+    An answer of 15 counts the edge that produces the third 5 as the edge that uses it. Both registers sample together, so a value produced by the counter becomes available to the sign for the following edge. A display can use this enable to move its image once every six clocks while all its registers share the same clock wire.
+
+- code: DLD-16.4
+  q: |
+    A seed packer advances its modulo-ten counter only when count enable is high, and its wrap signal is terminal count AND count enable. A GTKWave trace starts with count 8 and shows rising edges at 10, 20, 30, 40 and 50 ns. Count enable is stable at 1, 0, 0, 1 and 1 respectively around those edges. At what time in whole nanoseconds does a register first sample a high wrap signal?
+  answer: "40"
+  accept:
+    num: 40
+  explain: |
+    Read both inputs of the AND gate just before each clock edge. At 10 ns the enable is high, but the counter still holds 8. Terminal count is low, so the register samples a low wrap signal. The increment on that edge leaves 9 stored. The next two edges, at 20 ns and 30 ns, both see a count of 9 and an enable of zero. The count stays at 9 through the pause, while the zero on the enable input keeps the wrap signal low at each sample.
+
+    At **40 ns** the count is still 9 and the enable has returned to one. This is the first edge with both inputs high. The register samples a high wrap signal and the counter advances to zero on that same edge. You can check the timing on the count trace alone by looking for the edge that takes the stored digit from 9 to 0.
+
+    Choosing 20 ns picks the first sampling edge with 9 already stored. That answer overlooks the second input of the AND gate. In a seed packer, gating the signal this way lets the next register record one completed packet even if the mechanism pauses with the last seed in position.
+
+- code: DLD-17.1
+  q: |
+    A recycling kiosk starts with zero credits, adds one per can, and issues a voucher as soon as it has three credits, spending all three. An idle input holds the credits and issues nothing. Four input histories from startup contain 1, 2, 4 and 7 cans respectively, each followed by an idle input. What is the smallest number of states these four histories can end in if histories sharing a state must issue vouchers on the same steps for every possible continuation?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Work out what the next customer inherits. After one can the kiosk has one credit. After two it has two credits. Four cans have already paid for one voucher and left one credit. Seven cans have paid for two vouchers and also left one credit. The final idle input leaves all four balances as they were.
+
+    The histories of one, four and seven cans can all share a state. Give any two of them the same next input. An idle leaves both balances at one, and a can takes both balances to two. They issue the same output and still have equal balances. You can repeat that argument one input at a time for as long as the continuation lasts. The vouchers issued before the final idle have already gone to customers.
+
+    Try merging the two-credit history into that group. A single additional can makes the two-credit kiosk issue a voucher, while the one-credit kiosk just adds a credit. That one continuation separates the histories, so the minimum for the four given histories is **2**. Answering 1 because all four kiosks are quiet on the final idle overlooks what the next can reveals. A physical kiosk can use its credit register to remember exactly how far the customer is from the next voucher.
+
+- code: DLD-17.2
+  q: |
+    A cabinet's Moore fan controller commands one fan on in Quiet, two in Cool and three in Boost. It starts in Quiet, where a warm reading at a rising edge takes it to Cool. That edge samples warm, then halfway to the next edge the reading changes to hot, which will take Cool to Boost when sampled. Once the hot reading has settled and before the next edge, how many fans does the controller command on?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Place a pencil on Quiet to represent the state stored before the first edge. When that edge samples warm, follow the warm arrow once and put the pencil on Cool. The output attached to Cool commands two fans on. Now move along the time axis to the instant the sensor changes to hot. No further rising edge has occurred, so the pencil is still on Cool and its output is still **2**.
+
+    In a Moore diagram the state has two jobs here. Its name lets you find the possible next moves, and its output label tells you what the controller commands during its stay there. The hot reading picks the outgoing arrow that the controller will follow if the reading remains hot until the next edge. You can cover all the outgoing arrows with a sheet of paper and still read the present fan command from the Cool label alone.
+
+    An answer of 3 moves the pencil along the hot arrow as soon as the sensor reading changes. Three fans will be called for once an edge actually places the controller in Boost. A cabinet fan controller can use this arrangement to keep a command steady through sensor changes between clock edges.
+
+- code: DLD-17.3
+  q: |
+    A sensor hub stays in its Poll state from time 0 until a rising edge at 20 ns. Its Mealy arrows out of Poll are labeled `0/0` and `1/1`, with sensor-ready before the slash and read-enable after it. Sensor-ready is high only from 6 ns until 14 ns, and the diagram assumes zero gate delay. For how many whole nanoseconds is read-enable high during this clock period?
+  answer: "8"
+  accept:
+    num: 8
+  explain: |
+    Split the time in Poll wherever the input changes. From 0 to 6 ns the sensor is still busy, so the applicable arrow is labeled `0/0`. Its second digit gives a low read-enable. At 6 ns the sensor becomes ready. The applicable arrow is now `1/1`, which gives a high read-enable. At 14 ns the sensor-ready bit falls, selecting `0/0` again for the rest of the clock period. The interval with a high output has length $14 - 6 = 8$ ns.
+
+    A Mealy output can change during a stay in one state because the logic uses both the stored state and the present input. The clock determines when the hub can commit to the next state. While it waits for that edge, the output on the selected arrow is already available. As a check, draw the ready trace and copy it directly below as the enable trace. The two labels in Poll give equal input and output bits, and the assumed gate delay is zero.
+
+    Answering 0 assumes the output must wait for the edge at 20 ns, by which time the input is low again. A real sensor interface can use a Mealy output to assert a control line during the cycle in which a device signals that data is ready.
+
+- code: DLD-17.4
+  q: |
+    In a cable tester's fault detector, a 1 takes Clear to Watch and a 1 takes Watch to Fault. The arrow for input 0 at Watch loops back to Watch. Starting in Clear, the detector samples 1, then 0, then 0. What state name belongs in the next-state cell of the transition-table row used for the final sample?
+  answer: "Watch"
+  accept:
+    text: ["Watch"]
+  explain: |
+    Start with the name Clear in the current-state column for the first sample. The input is 1, so follow the arrow from Clear to Watch. Carry its destination forward as the current state for the second sample. That sample is 0, so you follow the loop that starts at Watch and ends at Watch. The detector is therefore still in Watch when the third sample arrives.
+
+    Now fill the requested row. Its current state is Watch and its input is 0. Those are the same two entries you used for the second sample, so the next-state entry must again be **Watch**. In the diagram you can check this by placing your pencil at the tail of the zero arrow and tracing the curve all the way around to its tip. A loop describes a complete response to a sample, even though the state name in the two columns is identical.
+
+    Answering Clear gives a zero sample the effect of clearing the detector's memory. The zero arrow drawn at Watch explicitly preserves that memory. In a cable tester, the loop can keep a first fault on record across quiet samples so a later fault can move the tester into its Fault state.
+
+- code: DLD-18.1
+  q: |
+    A washer uses the smallest binary state register that can represent its three states. Fill, Wash and Drain have been assigned the unsigned decimal codes 2, 0 and 3, respectively. What is the unsigned decimal value of the one unused register code?
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    Work out the register width before looking for the gap. One flip-flop offers two possible stored values, so two states would have to share a value if you tried to fit Fill, Wash and Drain into one bit. Two flip-flops offer $2^2 = 4$ different patterns. That is enough room for all three states to have different codes, with one pattern left over.
+
+    Write the four two-bit patterns in order. They are `00`, `01`, `10` and `11`, with unsigned decimal values 0 through 3. Put Wash next to `00`, Fill next to `10` and Drain next to `11`. The entry with no name beside it is `01`, which has decimal value **1**. A quick check is to cross out 2, 0 and 3 on the list of four possible decimal values. Only 1 remains.
+
+    An answer of 3 assumes the designer assigned codes in sequence from zero and left the highest code free. Here the designer chose 3 for Drain. A state code is a label, so its numerical position says nothing by itself about when the washer enters that state. In a washer controller, the logic that opens the drain valve can decode the particular pattern assigned to Drain.
+
+- code: DLD-18.2
+  q: |
+    A one-hot greenhouse controller has four states called Idle, Mist, Soak and Vent. It starts in Idle, and its states just after the next three rising edges are Mist, Mist and Vent. Comparing settled register outputs before and after each edge, how many individual state flip-flop changes occur in total? Count a flip-flop again if it changes on a later edge.
+  answer: "4"
+  accept:
+    num: 4
+  explain: |
+    Give each state its own column on paper. In the starting row, put a one under Idle and zeros under Mist, Soak and Vent. In the row after the first edge, Mist must be the only column containing a one. Two entries changed between the rows. Idle fell from one to zero and Mist rose from zero to one.
+
+    On the second edge the controller stays in Mist, so all four entries keep their values. On the third edge the controller enters Vent. This time Mist falls and Vent rises. Adding the changes for the three edges gives $2 + 0 + 2 = 4$. You can also count down the columns. Idle changes once, Mist changes twice, Soak stays low throughout and Vent changes once. The column totals give the same answer.
+
+    An answer of 2 counts just the two times a new state becomes active. In a one-hot register, entering a different state requires clearing the bit for the state being left as well as setting the bit for the destination. Leaving both bits set would claim that the greenhouse was in two states at once. A one-hot greenhouse controller can use its Mist flip-flop output directly as a misting request.
+
+- code: DLD-18.3
+  q: |
+    A parcel sorter's one-hot controller has three arrows into Divert, one from Scan on input 1, one from Retry on input 0, and a loop from Divert on input 1. Four independent checks supply the (current state, input) pairs (Scan, 1), (Retry, 1), (Divert, 1) and (Retry, 0), each just before a rising edge. In how many checks will the Divert flip-flop load a 1?
+  answer: "3"
+  accept:
+    num: 3
+  explain: |
+    Follow the arrows into the bit you are trying to predict. Each arrow contributes one way for Divert to become the stored state at the next edge. Both parts of an arrow must fit the check. Its source state must be active now, and its input label must match the sampled bit. The controller combines those incoming conditions with OR, so one complete match is enough.
+
+    | Current state | Input | Does an arrow into Divert apply? |
+    | --- | --- | --- |
+    | Scan | 1 | Yes, from Scan |
+    | Retry | 1 | No, the Retry arrow into Divert needs 0 |
+    | Divert | 1 | Yes, the loop |
+    | Retry | 0 | Yes, from Retry |
+
+    The first, third and fourth checks each supply a one to the Divert flip-flop, for a total of **3**. In the second check, the input of 1 would work from Scan, but the one-hot register says Retry is active. An input that happens to match a label on some other state's arrow cannot activate that arrow.
+
+    A common count of 2 includes the arrivals from Scan and Retry and skips the loop. A loop also ends at Divert, so its condition must supply a one to keep the Divert bit set on that edge. Without that input to the OR gate, the register would lose the very state the loop was meant to preserve. In the parcel sorter that path can keep the diverter selected for another clock while a parcel is passing.
+
+- code: DLD-18.4
+  q: |
+    A radio wake-up detector looks for `110` and has already matched the first `1`. Its synchronous reset is asserted for one rising edge whose data input is also 1, and reset takes priority over sampling data. Reset is then released and the following rising edge samples another 1. How many leading bits of `110` are matched just after that first edge with reset released?
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    Put a mark on the two edges mentioned in the question. At the first mark the detector holds the state for one matched bit and sees a data bit that would normally extend that match. Check reset before following any data arrow. Reset is asserted, so the value loaded on this edge is the state for zero matched bits. That state has a specific meaning for the detector. It is ready to compare the next data bit with the first bit of the wake-up pattern.
+
+    At the second mark reset has been released. The sampled bit is 1, and the first bit of `110` is also 1. The detector therefore moves from zero matched bits to **1** matched bit. To check, draw a line through all the data up to and including the reset edge. The entire input history available since that line consists of a single 1, which is exactly the first bit of the pattern.
+
+    An answer of 2 treats the one present on the reset edge as the beginning of a new pair. That edge was used to load the starting state, so only the later one contributes a match. A radio receiver uses a defined starting state so bits received before a reset cannot supply part of a new wake-up command.
+
+- code: DLD-19.1
+  q: |
+    A flip-flop samples an asynchronous tank-level sensor at rising edges at 10, 20, 30 and 40 ns. It requires 2 ns of setup and 1 ns of hold, and the sensor changes only at 8.5, 21.5, 30.5 and 37 ns. At how many of the four edges does a change fall inside the required stability interval, making delayed resolution possible?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Draw a short interval around each rising edge, starting 2 ns before it and ending 1 ns after it. At the 10 ns edge the interval runs from 8 to 11 ns. The change at 8.5 ns is inside, with only 1.5 ns of setup time available. At the 20 ns edge the interval runs from 18 to 21 ns. The change at 21.5 ns comes after that interval has ended.
+
+    For the 30 ns edge the interval is 28 to 31 ns. The change at 30.5 ns is inside because the input held steady for only half a nanosecond after the edge. For the 40 ns edge the interval is 38 to 41 ns, and the sensor had already changed at 37 ns. That leaves **2** edges with a timing violation, one involving setup and one involving hold.
+
+    Answering 1 by checking only the time before each edge misses the hold violation. The flip-flop needs time on both sides of the edge to settle reliably. A change inside either interval can leave its internal voltage temporarily between the levels for zero and one. The listed times identify opportunities for metastability, and the actual resolution time can vary. A tank-level sensor can switch at any point in the controller's clock cycle as liquid passes its probe.
+
+- code: DLD-19.2
+  q: |
+    A door contact feeds the first of two flip-flops connected in series on the same 12 ns rising-edge clock. After a contact change near the edge at 24 ns, the first stage's output settles at 1 at 28 ns and stays there. The second stage requires 2 ns of setup time, and wire delay is zero. How many whole nanoseconds separate that settling time from the latest time its input may settle for the next rising edge?
+  answer: "6"
+  accept:
+    num: 6
+  explain: |
+    Find the sampling edge for the second stage. Both flip-flops see the edge at 24 ns together, so the newly settled value at the first stage will have its next sampling opportunity one clock period later. Adding 12 ns puts that edge at 36 ns. Work back from it by the required 2 ns of setup time. The second stage needs its input stable by 34 ns.
+
+    With zero wire delay, the first stage's settled output reaches the second stage at 28 ns. The time between arrival and the deadline is $34 - 28 = 6$ ns. You can account for the whole period to check. The first stage took 4 ns after the original edge to settle, 6 ns remained spare, and the last 2 ns provided the required setup interval. Those pieces add up to 12 ns.
+
+    An answer of 8 measures all the way from 28 ns to the sampling edge, including the 2 ns already reserved for setup. The benefit of the second flip-flop is that the first stage has time to resolve before the rest of the circuit uses the sampled level. The first stage could take longer on another sample, so this arrangement reduces the chance of passing metastability onward. Door-monitoring hardware can use the second stage as its clocked copy of the contact level.
+
+- code: DLD-19.3
+  q: |
+    A game-show buzzer's debouncer starts with an accepted level of 0 and no pending high samples. It changes the accepted level only after three consecutive synchronized samples of the opposite level. Starting with sample 1, it reads 1, 1, 0, 1, 0, 1, 1, 1, 1. On which numbered sample does the accepted level first become 1?
+  answer: "8"
+  accept:
+    num: 8
+  explain: |
+    While the accepted level is zero, keep a pencil tally of consecutive ones. Samples 1 and 2 bring the tally to one and then two. Sample 3 is zero, so that run ends and the tally returns to zero. Sample 4 starts a fresh run with a single one. The zero at sample 5 ends it. Throughout these five samples the accepted output stays low.
+
+    Samples 6, 7 and 8 are all high. They bring the tally to one, two and three with no interruption, so the accepted output changes at sample **8**. Sample 9 agrees with the newly accepted level. You can check the edge number by sliding a three-sample window along the readings. The first window containing only ones begins at sample 6, and the debouncer has the evidence from that whole window when it reads sample 8.
+
+    A tempting answer is 4 because that is where the third high sample appears if you count every one since startup. The low reading at sample 3 is evidence that the earlier two highs failed the stability test. A physical buzzer button can bounce several times when pressed, and this rule lets the controller recognize a press once the synchronized contact readings hold steady.
+
+- code: DLD-19.4
+  q: |
+    An optical parts sensor feeds a two-flop synchronizer whose rising edges are 10 ns apart, starting at 0 ns. Both stages start low, and the sensor is high only from 2 to 8 ns and from 18 to 23 ns. Assume 1 ns each for setup and hold at the sensor input and an ideal trace with zero clock-to-output delay. At what time in whole nanoseconds does the second stage first go high?
+  answer: "30"
+  accept:
+    num: 30
+  explain: |
+    Mark the receiving edges at 0, 10, 20 and 30 ns. The first sensor pulse starts after the edge at 0 and ends before the one at 10. The input is low for both samples, so the first stage has no record of that pulse to send on. The second pulse spans the edge at 20 ns. It starts 2 ns before that edge and lasts 3 ns beyond it, satisfying the stated setup and hold times.
+
+    At 20 ns the first stage captures a one. The second stage samples the old first-stage value, which is still zero just before the edge. Between 20 and 30 ns the first stage holds its captured one, even as the sensor falls at 23 ns. At **30 ns** the second stage captures that stored one and goes high. On the same edge the first stage samples the sensor low again.
+
+    Answering 20 ns correctly identifies the first edge that sees a high sensor input, but places the high at the second stage one edge too soon. Comparing the two pulses shows why their alignment matters. Even the shorter second pulse was sampled because an edge fell inside it. An optical parts counter can miss a passing object entirely if its sensor pulse fits between receiving edges.
+
+- code: DLD-20.1
+  q: |
+    A diagnostic reader is looking for the serial marker `101`. It has received `110` from left to right, and the next sampled bit is 0. After that sample, what is the length in bits of the longest suffix of the history that is also a proper prefix of `101`? Enter 0 if no nonempty prefix fits.
+  answer: "0"
+  accept:
+    num: 0
+  explain: |
+    Append the new zero on the right to get the full history `1100`. A prefix starts at the beginning of the marker. The word “proper” leaves out the whole marker, so the candidates are the empty prefix, `1` and `10`. A suffix ends at the newest sample. To find the state, look for the longest candidate whose bits line up exactly with the right end of the history.
+
+    Try the two-bit candidate first. The history ends in `00`, which fails the comparison with `10`. Next try the one-bit candidate. The last bit is 0, which fails the comparison with `1`. Only the empty prefix fits, so the length to enter is **0**. You can see the same result directly from the marker. Every nonempty proper prefix contains a one at its start, and neither of the last two possible starting positions contains a one.
+
+    An answer of 2 saves the `10` that ended at the previous sample. The new zero breaks that partial match. A future bit cannot go back and fill the position where a one was needed. In a diagnostic port, a detector can store this prefix length between samples and look for a command marker without keeping the whole stream.
+
+- code: DLD-20.2
+  q: |
+    A data logger raises a flag on the final bit of the serial marker `101` and allows markers to overlap. Starting with no bits matched, it samples `1101` from left to right. Immediately after the flag on the fourth sample, what is the fewest number of additional sampled bits that could produce another flag?
+  answer: "2"
+  accept:
+    num: 2
+  explain: |
+    Number the samples received so far. Samples 2, 3 and 4 are `101`, so sample 4 completes a marker. Circle that last one. It is also the first bit the next marker would need, and the detector is allowed to use one sample in both matches. The next two required bits are therefore a zero and a one. If sample 5 is zero and sample 6 is one, samples 4, 5 and 6 form the next marker. That gives a way to raise the flag again with **2** additional bits.
+
+    To show that two is the minimum, try to make a marker end on sample 5. Its first two bits would already have to be samples 3 and 4. Those samples are `01`, whereas the first two bits of the marker must be `10`. Neither choice for sample 5 can repair that difference. The overlap saves exactly one bit.
+
+    An answer of 3 starts a fresh search after the flag and waits for all three bits again. That throws away the circled one even though it is in the right position to start another match. A serial data logger that keeps this overlap can flag both markers when a device sends them with a shared boundary bit.
+
+- code: DLD-20.3
+  q: |
+    A test jack feeds `01010` and then `110101` to an overlapping Mealy detector for `101`, one bit per rising edge, left to right with no gap. The detector starts with no bits matched, and a counter starting at zero adds one on each sample that completes the marker. What decimal value does the counter hold after all eleven samples?
+  answer: "4"
+  accept:
+    num: 4
+  explain: |
+    Join the two printed groups to make `01010110101` and number the bits from 1 through 11. The leading zero cannot start a marker. The one at sample 2 starts a match, sample 3 supplies the zero, and sample 4 completes `101`. Count one hit and keep the final one as a possible beginning. Samples 5 and 6 then supply a zero and a one, giving the second hit. This match crosses the break between the two printed groups.
+
+    Sample 7 gives another one. The most recent one can begin a marker, so sample 8 extends it to `10` and sample 9 completes the third hit. Keep the one at sample 9, take the zero at 10 and complete the fourth hit at 11. The counter therefore holds **4**. As a check, slide a window three bits wide along the stream, moving it only one place each time. The windows equal to `101` start at samples 2, 4, 7 and 9.
+
+    An answer of 2 can come from crossing out all three bits of each marker as soon as it is found. Crossing out the last one loses the matches starting at 4 and 9. A hardware event counter driven by the detector's match output can count each completion even when two events share a sampled bit.
+
+- code: DLD-20.4
+  q: |
+    A cocotb test resets an overlapping `101` detector before each of two runs, then drives `1010` in the first run and `011` in the second, left to right. The three states record no match (the reset state), a trailing `1`, or a trailing `10`. On each data edge the test logs the state just before the edge and the sampled input bit, skipping reset edges. How many of the six possible (current state, input) pairs are still untested after both runs?
+  answer: "1"
+  accept:
+    num: 1
+  explain: |
+    Make a table with one row per state and one column per input bit. For each sample, put a mark in the cell for the state you are leaving and the bit you are reading. In the first run, the initial 1 marks the no-match row under 1. The zero marks the `1` row under 0. The next one marks the `10` row under 1 and completes the marker. Its final one is kept for overlap, so the final zero visits the `1` row under 0 again.
+
+    Reset puts the second run back in the no-match row. Its initial zero marks that row under 0 and leaves the state there. The following one visits the same row under 1. The last one is sampled from the `1` state, adding a mark under 1 in that row.
+
+    | State before sample | Input 0 | Input 1 |
+    | --- | --- | --- |
+    | No match | Seen | Seen |
+    | Trailing `1` | Seen | Seen |
+    | Trailing `10` | Missing | Seen |
+
+    Only **1** pair is missing. An answer of 0 based on having tried seven bits counts repeated visits as new coverage. Neither run supplies a zero immediately after reaching the `10` state. An engineer testing a hardware detector could add the short sequence `100` from reset to exercise that missing transition.
