@@ -1,5 +1,7 @@
 # Digital Logic Design
 
+▶ **Lectures on YouTube:** [Digital Logic Design playlist](https://www.youtube.com/playlist?list=PLJA81DB3ub8E)
+
 For students entering computer engineering, this course develops digital circuits from voltage levels and truth tables to a clocked controller. You will turn a behavioral specification into logic, trace it across clock edges, and test the implementation against its truth table or state diagram.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Digital design and hardware

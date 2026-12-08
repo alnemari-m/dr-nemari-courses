@@ -1,5 +1,7 @@
 # FPGA Design
 
+▶ **Lectures on YouTube:** [FPGA Design playlist](https://www.youtube.com/playlist?list=PLR6VronQa3cU)
+
 For RTL designers implementing a circuit on a board, this course follows a design from Verilog through a configured FPGA. You will infer fabric resources, interpret routing and timing reports, and bring up a streaming peripheral whose behavior you can observe at the pins.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Digital design and hardware

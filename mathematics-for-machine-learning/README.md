@@ -1,5 +1,7 @@
 # Mathematics for Machine Learning
 
+▶ **Lectures on YouTube:** [Mathematics for Machine Learning playlist](https://www.youtube.com/playlist?list=PLfggTLkgK6nY)
+
 For students preparing to read machine learning derivations, this course connects geometry, uncertainty, and optimization through the problem of fitting a model to noisy observations. You will derive an estimator, implement it with numerical linear algebra, and diagnose when the data make its parameters hard to determine.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Foundations

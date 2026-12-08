@@ -1,5 +1,7 @@
 # AI Hardware Accelerators
 
+▶ **Lectures on YouTube:** [AI Hardware Accelerators playlist](https://www.youtube.com/playlist?list=PLRsOB9ilANVQ)
+
 For architecture students designing inference hardware, this course treats a neural-network layer as a set of loops whose operands must move through a memory hierarchy. You will map those loops to processing elements, implement a quantized arithmetic unit, and estimate which design offers the best throughput within a specified storage budget.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Digital design and hardware

@@ -1,5 +1,7 @@
 # Embedded Systems Programming
 
+▶ **Lectures on YouTube:** [Embedded Systems Programming playlist](https://www.youtube.com/playlist?list=PLc6fBKGzVxGQ)
+
 For students who have integrated a microcontroller system, this course examines the software between reset and the application. You will write a small bare-metal runtime, implement an interrupt-driven driver, and debug the transition to scheduled tasks on a Cortex-M board.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Embedded systems and edge

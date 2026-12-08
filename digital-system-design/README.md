@@ -1,5 +1,7 @@
 # Digital System Design
 
+▶ **Lectures on YouTube:** [Digital System Design playlist](https://www.youtube.com/playlist?list=PLXMsC_PV5x9g)
+
 For students who can design gates and state machines, this course develops the register-transfer level (RTL) description of a complete digital subsystem. You will partition an algorithm into a datapath and controller, connect it to a streaming interface, and verify its behavior when the receiver stalls.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Digital design and hardware
