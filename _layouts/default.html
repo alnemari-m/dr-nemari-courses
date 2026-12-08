@@ -87,7 +87,7 @@ footer a{color:var(--muted)}
 <p class="tracktag">{{ page.code }} · Lecture {{ page.lecture }}: {{ page.lecture_title }}</p>
 <h1>{{ page.title }}</h1>
 <p class="idea"><strong>The one idea.</strong> {{ page.idea }}</p>
-{% if page.youtube %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}" title="{{ page.title }}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+{% if page.youtube and page.youtube != "" %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}" title="{{ page.title }}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 {% else %}<div class="video soon"><img src="{{ site.baseurl }}{{ page.track_img }}" alt=""><p>Video coming soon on <a href="https://www.youtube.com/@DrNemari">YouTube @DrNemari</a></p></div>{% endif %}
 <h2>Lesson summary</h2>
 {{ content }}
