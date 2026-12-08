@@ -1,7 +1,5 @@
 # Embedded System Design
 
-▶ **Lectures on YouTube:** [Embedded System Design playlist](https://www.youtube.com/playlist?list=PLeV5zCO3wuPI)
-
 For students who know processor fundamentals, this course develops a sensor instrument from its physical input to its scheduled output. You will choose peripherals, allocate time and energy budgets, and test whether an implementation on a microcontroller meets a measurable system requirement.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Embedded systems and edge

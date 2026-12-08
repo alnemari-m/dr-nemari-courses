@@ -1,7 +1,5 @@
 # Data Structures and Algorithms
 
-▶ **Lectures on YouTube:** [Data Structures and Algorithms playlist](https://www.youtube.com/playlist?list=PLPNADhpnm2jI)
-
 This course is for programmers who can write a working solution and want to predict how it will behave as its input grows. You will implement core data structures, prove when an algorithm returns the right answer, and use measurements to check the cost predicted by your analysis.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Foundations

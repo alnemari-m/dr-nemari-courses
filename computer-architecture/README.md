@@ -1,7 +1,5 @@
 # Computer Architecture
 
-▶ **Lectures on YouTube:** [Computer Architecture playlist](https://www.youtube.com/playlist?list=PLV5sOn3PSWuE)
-
 For students familiar with clocked datapaths, this course follows a RISC-V instruction from its encoding through execution, memory access, and retirement. You will design a small processor, explain how a pipeline preserves the instruction-set contract, and estimate the cost of a program from its instruction and memory traces.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Digital design and hardware

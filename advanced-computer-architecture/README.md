@@ -1,7 +1,5 @@
 # Advanced Computer Architecture
 
-▶ **Lectures on YouTube:** [Advanced Computer Architecture playlist](https://www.youtube.com/playlist?list=PLbjPJWe3_Q7k)
-
 For students who can trace a scalar pipeline, this course asks which dependencies a modern processor can hide and what the hardware pays to hide them. You will reason about speculative execution and shared memory, design controlled simulator experiments, and use bottleneck measurements to justify an architectural change.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Digital design and hardware

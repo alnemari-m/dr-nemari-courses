@@ -1,7 +1,5 @@
 # VLSI Design
 
-▶ **Lectures on YouTube:** [VLSI Design playlist](https://www.youtube.com/playlist?list=PLT9wRhmtOtiM)
-
 For digital designers moving from RTL to chip implementation, this course follows a CMOS gate from transistor behavior through layout and timing characterization to its use in a placed and routed block. You will estimate delay and energy, interpret physical design checks, and identify which implementation changes can meet a timing constraint.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Digital design and hardware

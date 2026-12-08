@@ -1,7 +1,5 @@
 # Edge AI
 
-▶ **Lectures on YouTube:** [Edge AI playlist](https://www.youtube.com/playlist?list=PLHL3uWGiI1Io)
-
 For embedded programmers who want to put a classifier beside a sensor, this course follows a gesture-recognition task from windowed accelerometer data to integer inference on a microcontroller. You will build the classifier, fit its working memory into SRAM, and decide whether its accuracy, response time, and energy use meet the application budget.
 
 20 lectures × 90 minutes · 30 hours · English · Track: Embedded systems and edge
