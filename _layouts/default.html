@@ -40,7 +40,9 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:1em 0;display:bl
 th,td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
 th{color:var(--ink);border-bottom:2px solid var(--line);white-space:nowrap;font-weight:600}
 tbody tr:hover{background:var(--panel)}
-td:first-child{font:600 14px/1.7 "JetBrains Mono",monospace;color:var(--amber)}
+td:first-child:not(:has(a)){font:600 14px/1.7 "JetBrains Mono",monospace;color:var(--amber)}
+td:first-child a{font-weight:600;text-decoration:none}td:first-child a:hover{text-decoration:underline}
+.brand{white-space:nowrap}
 code{font:.88em "JetBrains Mono",monospace;background:var(--panel);border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--ink)}
 hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
 ul{padding-inline-start:1.2em}li::marker{color:var(--amber)}
