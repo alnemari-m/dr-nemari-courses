@@ -14,11 +14,11 @@ tries:
   q: 'A museum case sounds its alarm if the door is open ($D=1$) with the service key out ($K=0$), or whenever vibration is detected ($V=1$). A technician holds the key in ($K=1$) and labels the four remaining input rows by the binary word $DV$, with $D$ as the high bit. Which decimal row numbers sound the alarm with the key held in? Enter them in increasing order, separated by commas.
 
     '
-  answer: 1,3
+  answer: '1,3'
   accept:
     text:
-    - 1,3
-    - 1, 3
+    - '1,3'
+    - '1, 3'
   explain: 'Hold $K$ at one before testing either sensor. For the door to sound the alarm, the door must be open and the key must be out. The technician has made the second condition false. Vibration still sounds the alarm regardless of the key. The rule that remains after fixing an input this way is called a cofactor. With the key fixed, only the door and vibration bits contribute to the new row numbers.
 
 

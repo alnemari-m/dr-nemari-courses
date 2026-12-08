@@ -14,13 +14,13 @@ tries:
   q: 'A three-seat ride car has a lamp that lights when exactly one seat is free. Each seat bit $A,B,C$ is 1 for occupied, and a row''s number is the unsigned value of $ABC$, with $A$ most significant. Which minterm numbers belong in the lamp''s canonical sum of products? Enter the decimal numbers in increasing order, separated by commas.
 
     '
-  answer: 3,5,6
+  answer: '3,5,6'
   accept:
     text:
-    - 3,5,6
-    - 3, 5, 6
-    - 3, 5,6
-    - 3,5, 6
+    - '3,5,6'
+    - '3, 5, 6'
+    - '3, 5,6'
+    - '3,5, 6'
   explain: 'Start with the free seat. If $A$ is free, its bit is 0 and the other two are 1. This gives row $011$, whose number is $2+1=3$. If $B$ is free, the bits are $101$, giving $4+1=5$. Finally, if $C$ is free, the bits are $110$, giving $4+2=6$. Choosing the free seat accounts for every way exactly two of the seats can be occupied. In increasing order the answer is **3,5,6**.
 
 
