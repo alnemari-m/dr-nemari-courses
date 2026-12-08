@@ -94,7 +94,7 @@ footer a{color:var(--muted)}
 // "Try it": 5 tries, then the answer and its explanation open by themselves
 document.querySelectorAll('.try').forEach(b => {
   const cell = [...document.querySelectorAll('main td:first-child')].find(td => td.textContent.trim() === b.dataset.code);
-  if (cell) cell.closest('table').after(b);   // sits under its lecture's table
+  if (cell) { let at = cell.closest('table'); while (at.nextElementSibling?.classList.contains('try')) at = at.nextElementSibling; at.after(b); }   // under its lecture's table, in video order
   const f = b.querySelector('form'), inp = f.querySelector('input'), msg = b.querySelector('.try-msg'), ans = b.querySelector('.try-ans');
   const num = b.dataset.num === '' ? null : +b.dataset.num, tol = +b.dataset.tol || 1e-9;
   const texts = JSON.parse(b.dataset.text || 'null') || [], norm = s => s.toLowerCase().replace(/[\s$]/g, '');
