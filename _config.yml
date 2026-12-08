@@ -1,0 +1,10 @@
+title: Dr. Nemari courses
+description: University-style courses in computer science and engineering, 20 lectures × 90 minutes each, free on YouTube.
+url: https://alnemari-m.github.io
+baseurl: /dr-nemari-courses
+lang: en
+plugins: [jekyll-relative-links, jekyll-readme-index, jekyll-titles-from-headings, jekyll-seo-tag]
+titles_from_headings: { strip_title: true }
+relative_links: { enabled: true, collections: false }
+exclude: [LICENSE]
+defaults: [{ scope: { path: "" }, values: { layout: default } }]

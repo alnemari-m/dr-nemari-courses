@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{% seo %}
+<style>
+:root{--ink:#211B2C;--chalk:#F4F4EE;--green:#2F4A3A;--line:#D9D7CE;--soft:#574F63}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--chalk);color:var(--ink);font:17px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--green);color:var(--chalk)}
+header .in,main,footer{max-width:860px;margin:0 auto;padding:0 22px}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;font-weight:700}
+header a{color:var(--chalk);text-decoration:none}header nav a{font-weight:500;opacity:.85;margin-inline-start:18px}
+.cover{display:block;width:100%;max-height:340px;object-fit:cover;object-position:50% 34%}
+main{padding-block:28px 40px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:.2em 0 .5em}
+h2{font-size:24px;margin:1.8em 0 .5em;padding-top:.6em;border-top:2px solid var(--ink)}
+h3{font-size:19px;margin:1.4em 0 .3em}
+a{color:var(--green);text-underline-offset:3px}a:hover{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:1em 0;display:block;overflow-x:auto}
+th,td{text-align:start;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);white-space:nowrap}
+tbody tr:nth-child(even){background:rgba(47,74,58,.05)}
+td:first-child{font-variant-numeric:tabular-nums;font-weight:700}
+code{font-size:.9em;background:#E9E8E0;padding:1px 5px;border-radius:4px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+footer{color:var(--soft);font-size:14px;padding-block:22px 40px;border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header><div class="in"><a href="{{ site.baseurl }}/">Dr. Nemari · Courses</a>
+<nav><a href="https://www.youtube.com/@mohammedalnemari7225">YouTube</a><a href="https://nawahmedia.com/channels/dr-nemari/">نواة</a><a href="https://github.com/alnemari-m/dr-nemari-courses">GitHub</a></nav></div></header>
+{% if page.url == "/" %}<img class="cover" src="{{ site.baseurl }}/assets/cover.jpg" alt="">{% endif %}
+<main>{% unless page.url == "/" %}<p><a href="{{ site.baseurl }}/">← All courses</a></p>{% endunless %}
+<h1>{{ page.title }}</h1>
+{{ content }}</main>
+<footer>Dr. Mohammed Alnemari · CC BY-NC-SA 4.0 · <a href="https://github.com/alnemari-m/dr-nemari-courses/edit/main/{{ page.path }}">Suggest a fix</a></footer>
+</body></html>
